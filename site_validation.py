@@ -56,8 +56,8 @@ def validate_page(source: str, canonical: str) -> None:
     robots = {part.strip() for part in page.meta.get("robots", "").lower().split(",")}
     if not {"index", "follow"} <= robots or {"noindex", "nofollow"} & robots:
         raise ValueError("page is not indexable")
-    if not page.title or page.title != page.title.upper() or "· v11" in page.title:
-        raise ValueError("tab title is not uppercase and title-only")
+    if not page.title or page.title != page.title.strip() or "· v11" in page.title:
+        raise ValueError("tab title is missing or not title-only")
     for key in ("description", "author", "og:title", "og:description", "og:type",
                 "og:site_name", "og:image", "twitter:card", "twitter:title",
                 "twitter:description", "twitter:image", "twitter:creator"):

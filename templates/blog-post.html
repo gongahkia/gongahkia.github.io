@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set eden_page = true %}
+{% set reading_page = true %}
 {% block structured_data %}
   <script type="application/ld+json">
   {
@@ -19,11 +19,11 @@
   </script>
 {% endblock %}
 {% block content %}
-<article class="eden-content eden-article">
-  <header class="eden-article-header">
+<article class="reading-content reading-article">
+  <header class="reading-article-header">
     <h1 data-toc>{{ title }}</h1>
     {% if post_type == 'tech-writeup' %}
-    <dl class="eden-details">
+    <dl class="reading-details">
       <dt>Timeline</dt><dd>{{ metadata.date_range }}</dd>
       <dt>Tech stack</dt><dd>{{ metadata.tech_stack }}</dd>
       <dt>Status</dt><dd>{{ metadata.status }}</dd>

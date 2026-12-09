@@ -544,8 +544,8 @@ def parse_html_wiki_note(filepath: Path) -> dict:
 
 
 def browser_title(title: str) -> str:
-    """Format detail-page browser titles in the site's compact all-caps style."""
-    return str(title).strip().upper()
+    """Format detail-page browser titles exactly as their source writes them."""
+    return str(title).strip()
 
 
 def render_wiki_note(

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-font="editorial" data-palette="paper" data-theme="light" data-intro="writeup" data-corners="soft" data-accent="moss" data-motion="true" data-sticky="false" data-highlights="true" data-emojis="true" data-logos="true" data-navigation="dan">
+<html lang="en" data-font="editorial" data-palette="paper" data-theme="light" data-intro="writeup" data-corners="soft" data-accent="moss" data-motion="true" data-sticky="false" data-highlights="true" data-emojis="true" data-logos="true" data-navigation="minimal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +33,7 @@
   <!-- build:math-css -->
   {% endif %}
 </head>
-<body{% if eden_page %} class="eden-page"{% endif %}{% if toc_enabled %} data-heading-anchors="true"{% endif %} data-root="{{ root_path }}">
+<body{% if reading_page %} class="reading-page"{% endif %}{% if toc_enabled %} data-heading-anchors="true"{% endif %} data-root="{{ root_path }}">
   <div id="click-container" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav">

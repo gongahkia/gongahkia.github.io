@@ -288,7 +288,7 @@ def sort_date(value: str) -> datetime:
 
 
 def browser_title(title: str) -> str:
-    return str(title).strip().upper()
+    return str(title).strip()
 
 
 FENCE_START_RE = re.compile(r"^(?P<fence>`{3,}|~{3,})(?P<info>[^\r\n]*)")
@@ -402,12 +402,12 @@ def load_works() -> list[dict]:
 def build_home(output: Path) -> dict[str, list[Path]]:
     profile = {key: load_profile_entries(title) for key, title in (
         ("education", "Education"), ("experience", "Experience"),
-        ("awards", "Awards"), ("certifications", "Licenses & Certifications"),
+        ("awards", "Awards"),
     )}
     write_template(
         output, "index.html", "home.html", **profile,
         **page_context(
-            "GABRIEL ONG", ".", route="/", meta_description=HOME_DESCRIPTION,
+            "Gabriel Ong", ".", route="/", meta_description=HOME_DESCRIPTION,
             og_title="Gabriel Ong - Product-minded Full Stack Engineer", og_type="website",
         ),
     )
@@ -422,7 +422,7 @@ def build_portfolio(output: Path, works: list[dict]) -> dict[str, list[Path]]:
     write_template(
         output, "work/index.html", "work-index.html", works=portfolio,
         **page_context(
-            "WORK", "..", route="/work/",
+            "Work", "..", route="/work/",
             meta_description="Projects and the stories behind them, by Gabriel Ong.",
             og_title="Work | Gabriel Ong", og_type="website",
             has_math=v9.html_uses_mathjax(portfolio_content),
@@ -488,7 +488,7 @@ def build_blog(output: Path) -> dict[str, list[Path]]:
         "blog-index.html",
         posts=posts,
         **page_context(
-            "BLOG",
+            "Writing",
             "..",
             route="/blog/",
             meta_description="Gabriel Ong's blog - thoughts, notes, and project writeups.",
@@ -567,7 +567,7 @@ def build_wiki(output: Path) -> dict[str, list[Path]]:
         "wiki-index.html",
         notes=notes,
         **page_context(
-            "PERSONAL WIKI",
+            "Wiki",
             "..",
             route="/personal-wiki/",
             meta_description=(
