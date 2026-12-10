@@ -320,7 +320,7 @@
       anchors.download = [ax, 0.34, az];
       return {anchors, az: 0.32, el: [0.62, 0.38], fitAll: true};
     },
-    // about: a graduation cap, a briefcase and a trophy, with a rolled certificate in front
+    // about: a graduation cap, a briefcase and a trophy, with a rolled certificate in front that links to LinkedIn
     about() {
       const anchors = {}, k = 1.6;
       anchors.education = RECORD.cap(G.education, -0.85, 0.15, 0.35, k);
@@ -328,8 +328,10 @@
       anchors.awards = RECORD.trophy(G.awards, 0.85, 0.2, -0.3, k);
       // the certificate, rolled and tied with a ribbon
       const R = mul(Ry(0.25), Rz(Math.PI / 2));
-      cyl(G.decor, "scroll", "paper", 0.95, [-0.05, 0.05, 0.75], [0.05, 0.3], R);
-      cyl(G.decor, "ribbon", "red", 0.5, [-0.05, 0.05, 0.75], [0.054, 0.02], R);
+      const roll = G.linkedin ?? G.decor;
+      cyl(roll, "scroll", "paper", 0.95, [-0.05, 0.05, 0.75], [0.05, 0.3], R);
+      cyl(roll, "ribbon", "red", 0.5, [-0.05, 0.05, 0.75], [0.054, 0.02], R);
+      if (G.linkedin) anchors.linkedin = [-0.05, 0.1, 0.75];
       return {anchors, az: 0.2};
     },
   };

@@ -23,23 +23,16 @@
   <div class="desk-stage" data-scene="about" aria-hidden="true">
     <div class="desk-frame"><canvas class="desk-canvas px"></canvas><div class="desk-tags"></div></div>
   </div>
-  <nav class="desk-links" aria-label="Sections">
+  <nav class="desk-links" aria-label="On my desk">
     <ul>
       {% for id, name, items in groups %}
       <li><a data-group="{{ id }}" href="#{{ id }}">{{ id }}</a></li>
       {% endfor %}
+      <li><a data-group="linkedin" href="https://www.linkedin.com/in/gabriel-zmong/">linkedin</a></li>
     </ul>
   </nav>
 </section>
 <article class="reading-content" id="record">
-  {#- the bio that used to open the home page, word for word #}
-  <section class="about-bio prose" aria-label="About me">
-    <p>Hi! I’m <a href="https://www.linkedin.com/in/gabriel-zmong/">Gabriel</a> 👋. I’m a full stack engineer in <a href="https://www.timeanddate.com/worldclock/singapore/singapore">Singapore</a> 🇸🇬, studying <a href="https://computing.smu.edu.sg/bsc-computing-law">Computing and Law</a> ⚖️. I like <a href="https://github.com/gongahkia">building</a> useful <a href="{{ root_path }}/work/">things</a> for humans 🙋 and am currently focused on <a href="https://github.com/gongahkia/hot-cross-buns">production AI agents</a> 🤖.</p>
-    <p>My work has taken me through various startups like <a href="https://elefant.net.ai/">Elefant</a> and <a href="https://foremarklegal.com/">Foremark Legal</a> and into AI engineering at the <a href="https://www.mha.gov.sg/">Ministry of Home Affairs</a> and <a href="https://www.temasek.com.sg/">Temasek</a>.</p>
-    <p>Outside of code, I enjoy <a href="https://www.cruxapp.ca/app/users/119044">climbing</a> 🧗, <a href="https://www.strava.com/athletes/55721380">running</a> 🏃, <a href="https://www.goodreads.com/user/show/198498126-gongahkia">reading</a> 📚 and <a href="https://letterboxd.com/gongahkia/">watching</a> films 🎬. Very occasionally, I <a href="{{ root_path }}/blog/">write</a> prose ✏️ and make notes in my <a href="{{ root_path }}/personal-wiki/">personal wiki</a> 🌱. I'm also trying to <a href="https://x.com/gongahkia">scroll</a> on X less.</p>
-    <p>Here's my <a href="{{ root_path }}/resume/main.pdf">resume</a> 📝 and <a href="mailto:gabrielzmong@gmail.com">email</a> ✉️ also!</p>
-    <p class="about-signature">Gabriel Ong <span lang="zh">王哲勉</span></p>
-  </section>
   {% for id, name, items in groups %}
   <section class="list-group" id="{{ id }}" aria-labelledby="{{ id }}-title">
     <div class="list-head"><h2 id="{{ id }}-title"><span class="chip">{{ name }}</span></h2></div>

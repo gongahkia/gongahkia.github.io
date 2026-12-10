@@ -213,10 +213,6 @@ body {overflow-x:clip}
 :root:root {--code-background:#efede7;--code-border:#dcd9d0;--codehilite:#f3f1ec}
 .codehilite {border-color:#dcd9d0}
 /* the bio at the top of the about page */
-.about-bio {margin-bottom:calc(var(--reading-unit)*3)}
-.about-bio p {margin:0 0 1em}
-.about-signature {margin-top:1.4em;color:#666c63}
-:root[data-lights="on"] .about-signature {color:#5b6157}
 /* the skip link is a pixel chip like the back button, so pages without prose never need the reading face */
 .skip-link {padding:6px 8px 5px;font:calc(var(--px)*8)/1 var(--pixel);color:var(--paper);background:var(--ink);-webkit-font-smoothing:none}
 /* the home page shows only pixel type (the desk's labels, the heading, the footer): with the reading face as its base
