@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set reading_page = true %}
+{% set scene = "about" %}
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": {{ (canonical_url ~ "#profile")|tojson }},
+    "url": {{ canonical_url|tojson }},
+    "name": "About Gabriel Ong",
+    "description": {{ meta_description|tojson }},
+    "isPartOf": {"@id": {{ (root_site_url ~ "#website")|tojson }}},
+    "mainEntity": {"@type": "Person", "@id": {{ person_id|tojson }}, "name": "Gabriel Ong", "url": {{ root_site_url|tojson }}}
+  }
+  </script>
+{% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="{{ root_path }}/" aria-label="back to desk">back</a></nav>{% endblock %}
+{% block content %}
+{% set groups = [("education", "Education", education), ("experience", "Experience", experience), ("awards", "Awards", awards)] %}
+<section class="desk" aria-labelledby="page-title">
+  <h1 class="hello" id="page-title" data-text="About"><span class="hello-text">About</span><canvas class="hello-art" aria-hidden="true"></canvas></h1>
+  <div class="desk-stage" data-scene="about" aria-hidden="true">
+    <div class="desk-frame"><canvas class="desk-canvas px"></canvas><div class="desk-tags"></div></div>
+  </div>
+  <nav class="desk-links" aria-label="Sections">
+    <ul>
+      {% for id, name, items in groups %}
+      <li><a data-group="{{ id }}" href="#{{ id }}">{{ id }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</section>
+<article class="reading-content" id="record">
+  {#- the bio that used to open the home page, word for word #}
+  <section class="about-bio prose" aria-label="About me">
+    <p>Hi! I’m <a href="https://www.linkedin.com/in/gabriel-zmong/">Gabriel</a> 👋. I’m a full stack engineer in <a href="https://www.timeanddate.com/worldclock/singapore/singapore">Singapore</a> 🇸🇬, studying <a href="https://computing.smu.edu.sg/bsc-computing-law">Computing and Law</a> ⚖️. I like <a href="https://github.com/gongahkia">building</a> useful <a href="{{ root_path }}/work/">things</a> for humans 🙋 and am currently focused on <a href="https://github.com/gongahkia/hot-cross-buns">production AI agents</a> 🤖.</p>
+    <p>My work has taken me through various startups like <a href="https://elefant.net.ai/">Elefant</a> and <a href="https://foremarklegal.com/">Foremark Legal</a> and into AI engineering at the <a href="https://www.mha.gov.sg/">Ministry of Home Affairs</a> and <a href="https://www.temasek.com.sg/">Temasek</a>.</p>
+    <p>Outside of code, I enjoy <a href="https://www.cruxapp.ca/app/users/119044">climbing</a> 🧗, <a href="https://www.strava.com/athletes/55721380">running</a> 🏃, <a href="https://www.goodreads.com/user/show/198498126-gongahkia">reading</a> 📚 and <a href="https://letterboxd.com/gongahkia/">watching</a> films 🎬. Very occasionally, I <a href="{{ root_path }}/blog/">write</a> prose ✏️ and make notes in my <a href="{{ root_path }}/personal-wiki/">personal wiki</a> 🌱. I'm also trying to <a href="https://x.com/gongahkia">scroll</a> on X less.</p>
+    <p>Here's my <a href="{{ root_path }}/resume/main.pdf">resume</a> 📝 and <a href="mailto:gabrielzmong@gmail.com">email</a> ✉️ also!</p>
+    <p class="about-signature">Gabriel Ong <span lang="zh">王哲勉</span></p>
+  </section>
+  {% for id, name, items in groups %}
+  <section class="list-group" id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <div class="list-head"><h2 id="{{ id }}-title"><span class="chip">{{ name }}</span></h2></div>
+    <ul class="record-list">
+      {% for entry in items %}
+      <li>
+        <div class="record-main">
+          <span class="list-title">{{ entry.title }}</span>
+          {% for detail in entry.details %}<span class="record-detail">{{ detail }}</span>{% endfor %}
+        </div>
+        <span class="list-meta">{{ entry.date }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

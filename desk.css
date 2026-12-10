@@ -1,0 +1,226 @@
+/* Silkscreen (SIL Open Font License; licence beside it), a self-hosted copy of Google Fonts' file; block: headings and tags wait for it rather than
+   flash a stand-in, and it is preloaded and tiny, so the wait is short */
+@font-face {font-family:Silkscreen;src:url("fonts/silkscreen/silkscreen.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* text faces: optional, so a page never swaps from a stand-in to them part-way through; both under the SIL Open Font License (licences sit beside the files):
+   iA Writer Quattro by Information Architects for reading, Departure Mono by Helena Zhang for lists and code */
+@font-face {font-family:Quattro;src:url("fonts/quattro/quattro-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+@font-face {font-family:Quattro;src:url("fonts/quattro/quattro-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:optional}
+@font-face {font-family:Quattro;src:url("fonts/quattro/quattro-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:optional}
+@font-face {font-family:Quattro;src:url("fonts/quattro/quattro-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:optional}
+@font-face {font-family:Departure;src:url("fonts/departure/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+.hello {margin:4px 0 0;padding:0 12px;text-align:center;font:400 20px/1.3 Silkscreen,var(--mono)}
+.hello-art {display:none;margin:0 auto;image-rendering:crisp-edges;image-rendering:pixelated}
+.hello.drawn .hello-art {display:block}
+.hello.drawn .hello-text {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.desk-stage {touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.desk-stage.dragging {cursor:grabbing}
+.desk-stage.pointing {cursor:pointer}
+.desk-frame {position:relative;margin:0 auto}
+.desk-canvas {display:block;width:100%;height:100%}
+.desk-canvas.px {image-rendering:crisp-edges;image-rendering:pixelated}
+.no-js .desk-stage,.no-js .pull {display:none}
+/* the pull cord hangs from the top right corner of the page */
+.pull {position:absolute;top:0;right:0;width:240px;overflow:hidden;pointer-events:none;z-index:5}
+.pull-art {position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+.pull-knob {
+  position:absolute;left:0;top:0;width:36px;height:34px;margin:0;padding:0;border:0;background:none;
+  pointer-events:auto;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;
+}
+.pull-knob:active {cursor:grabbing}
+.pull-knob:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+
+.desk-tags {position:absolute;inset:0;pointer-events:none}
+.desk-tag {
+  position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;
+  padding:4px 6px 3px;font:var(--tag-fs,16px)/1 Silkscreen,var(--mono);color:var(--paper);background:var(--ink);text-decoration:none;
+  border:0;border-radius:0;cursor:pointer;-webkit-font-smoothing:none;
+  transition:background-color .12s,opacity .15s;
+}
+.desk-tag::before {content:"";position:absolute;inset:-8px -4px}
+.desk-tag.on {background:var(--accent)}
+.desk-tag.gone {opacity:0;pointer-events:none}
+/* the objects are the links; this list is for screen readers, keyboards and browsers without JS */
+.js .desk-links:not(:focus-within) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.desk-links ul {display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;list-style:none;margin:8px auto 0;padding:0 12px;max-width:640px}
+.desk-links a {display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);font:14px/1 var(--mono);text-decoration:underline dotted;text-underline-offset:4px}
+.desk-links a:is(:hover,:focus-visible) {color:var(--accent);text-decoration-style:solid}
+.desk-links a:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- the pixel language every page shares ---------- */
+:root {
+  --paper:#faf9f6; --ink:#242a24; --accent:#506447;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --pixel:Silkscreen,var(--mono);
+  /* one pixel of the font; desk.js snaps it to whole device pixels */
+  --px:2px;
+}
+.desk {width:100%;max-width:1100px;margin:0 auto}
+/* chips: the same black labels as the tags on the desk */
+.chip {display:inline-block;padding:4px 6px 3px;font:calc(var(--px)*8)/1 var(--pixel);color:var(--paper);background:var(--ink);
+  text-decoration:none;-webkit-font-smoothing:none;white-space:nowrap}
+
+/* the way back, where the menu used to be */
+.crumbs {width:min(1160px,calc(100% - 40px));margin:0 auto;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  font:calc(var(--px)*8)/1 var(--pixel)}
+.crumbs a {padding:4px 6px 3px;color:var(--paper);background:var(--ink);-webkit-font-smoothing:none}
+.crumbs .sep {color:var(--muted,#666c63)}
+.crumbs [aria-current] {background:none;color:var(--ink);padding-inline:2px}
+
+/* pages with a scene: heading, scene, then the list */
+.scene-page .reading-content {margin-top:calc(var(--reading-unit)*1)}
+.scene-page .hello {margin-top:14px}
+.list-tools {display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 calc(var(--reading-unit)*1.25)}
+.list-filter {flex:1 1 220px;min-width:0;padding:8px 10px 7px;border:calc(var(--px)) solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);
+  font:calc(var(--px)*8)/1 var(--pixel);-webkit-font-smoothing:none}
+.list-filter::placeholder {color:#8b9087}
+.list-filter:focus-visible {outline:calc(var(--px)) solid var(--accent);outline-offset:2px}
+.list-group {margin:0 0 calc(var(--reading-unit)*2)}
+.list-group:target .list-head .chip,.portfolio-project:target h2 .chip {background:var(--accent)}
+.list-head {display:flex;align-items:center;gap:8px;margin:0 0 calc(var(--reading-unit)*.75)!important;font:inherit!important}
+.list-head h2 {margin:0!important;font:inherit!important;line-height:1}
+.list-empty {font:calc(var(--px)*8)/1.6 var(--pixel);color:#666c63}
+.pixel-list {list-style:none;margin:0;padding:0}
+.pixel-list li {margin:0}
+.pixel-list a {display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 8px 11px;margin:0 -8px;
+  color:var(--ink);text-decoration:none!important;line-height:1.3}
+.list-title {min-width:0}
+/* the about page: each entry its title and details, the date to the right (above, on phones) */
+.record-list {list-style:none;margin:0;padding:0}
+.record-list li {display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0 12px;margin:0}
+.record-main {display:flex;flex-direction:column;gap:3px;min-width:0}
+.record-detail {color:#666c63;line-height:1.45}
+:root[data-lights="on"] .record-detail {color:#5b6157}
+@media (max-width:639px) {
+  .record-list li {flex-direction:column;gap:5px}
+  .record-list .list-meta {order:-1}
+}
+.list-meta {flex:none;font:calc(var(--px)*8)/1 var(--pixel);color:#666c63;-webkit-font-smoothing:none;white-space:nowrap}
+/* lights on: the list picks up the colours of the scene */
+:root[data-lights="on"] #general .chip {background:#a33b2b}
+:root[data-lights="on"] #tech .chip {background:#315d78}
+
+/* work: each project under a pixel heading */
+/* no rules between projects: space alone sets them apart */
+.portfolio-project {margin-top:calc(var(--reading-unit)*3.5)}
+.portfolio-project header {text-align:left!important}
+.portfolio-project h2 {margin:0 0 .5em!important;font:inherit!important;letter-spacing:normal!important}
+.portfolio-project h2 .chip {font-size:calc(var(--px)*16);padding:6px 9px 5px}
+.portfolio-project .reading-meta {font:calc(var(--px)*8)/1.6 var(--pixel);color:#666c63;letter-spacing:normal}
+
+/* reading pages: pixel headings over the same readable text */
+.reading-article-header h1,.reading-content.reading-article h1 {font:calc(var(--px)*16)/1.35 var(--pixel)!important;letter-spacing:normal!important;
+  -webkit-font-smoothing:none;padding-top:.9em!important}
+/* no heading is ever smaller than the text around it, whatever its level: sections a step up, everything below
+   them the same size as the text, all under the page title */
+.reading-content .prose h2 {font:max(calc(var(--px)*14),1.15em)/1.35 var(--pixel);letter-spacing:normal;-webkit-font-smoothing:none}
+.reading-content .prose :is(h3,h4,h5,h6) {font:max(calc(var(--px)*12),1em)/1.45 var(--pixel);color:var(--ink);letter-spacing:normal;-webkit-font-smoothing:none}
+.reading-content :is(h5,h6) {font-size:max(1em,calc(var(--px)*12))}
+.reading-details dt {font:calc(var(--px)*8)/1.6 var(--pixel)}
+.page-footer {font:calc(var(--px)*8)/1.6 var(--pixel)!important;-webkit-font-smoothing:none}
+@media (prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+html {scroll-padding-top:16px!important}
+
+/* Quattro for reading, Departure Mono for list titles and code, Silkscreen for labels */
+:root {--text-font:Quattro,Georgia,serif;--list-font:Departure,var(--mono)}
+body,body.reading-page {--body-font:var(--text-font);--display-font:var(--text-font);--ui-font:var(--text-font)}
+body {font-family:var(--text-font)}
+.reading-content {font-size:.94em}
+/* Departure Mono is drawn on an 11px grid: 11 font pixels per em keeps it sharp */
+.list-title {font-family:var(--list-font);font-size:calc(var(--px)*11);line-height:1.2;-webkit-font-smoothing:none;-moz-osx-font-smoothing:auto}
+/* code in iA Writer Mono, Quattro's monospaced sibling (SIL OFL, subset to Latin, punctuation and arrows). Browsers only
+   fetch it on pages that show code; box-drawing characters fall back to the system mono, which is the same width */
+@font-face {font-family:"Quattro Mono";src:url("fonts/mono/mono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+25A0-25FF,U+2713,U+2717}
+@font-face {font-family:"Quattro Mono";src:url("fonts/mono/mono-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+25A0-25FF,U+2713,U+2717}
+@font-face {font-family:"Quattro Mono";src:url("fonts/mono/mono-Bold.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+25A0-25FF,U+2713,U+2717}
+.reading-content :is(code,pre,kbd) {font-family:"Quattro Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+/* the words that pop up on click use the list face; they last a second, so it may swap in whenever it arrives */
+@font-face {font-family:"Departure Click";src:url("fonts/departure/departure-mono.woff2") format("woff2");font-display:swap}
+.click-animation {font:400 11px/1 "Departure Click",var(--mono);-webkit-font-smoothing:none;-moz-osx-font-smoothing:auto}
+
+/* the home page: greeting and desk sit in the middle of the window, the footer at its foot */
+.home-page {display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.home-page {position:relative}
+/* equal room above and below, so the desk centres on the window itself; the footer sits in the bottom band */
+.home-page main {flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-block:56px}
+.home-page .page-footer {position:absolute;left:0;right:0;bottom:0;padding:0 0 20px}
+/* the desk's frame is sized for every angle but only its resting view takes up room, so when it turns it can reach
+   behind the heading above and the text below: both stay on top, and their links stay clickable */
+.hello {position:relative;z-index:1;pointer-events:none}
+.hello :is(canvas,.hello-text) {pointer-events:auto}
+/* every desk page waits for its art: nothing shows until the heading and the desk are drawn and sized, then the
+   art comes in first and what sits below it follows, so nothing is ever pushed down. if the script never gets
+   that far, everything shows anyway after a moment */
+@keyframes desk-reveal {to {opacity:1}}
+.js :is(.home-page main, main.scene-page > *) {opacity:0;animation:desk-reveal .2s 2.5s forwards}
+.js .desk-ready :is(main, main.scene-page > *) {opacity:1;animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  .js .desk-ready :is(main, main.scene-page > *) {transition:opacity .22s}
+  .js .desk-ready main.scene-page > :not(.desk) {transition:opacity .3s .16s}
+}
+
+/* ---------- links: pixel underlines that come alive, rather than colour changes and inverted rows ---------- */
+:root {--hot:var(--ink)}
+:root[data-lights="on"] {--hot:#c2410c}
+@keyframes march {to {background-position-x:calc(var(--px)*4)}}
+/* in text: a dotted line one font pixel thick that marches along under the link while you point at it */
+.reading-content a:not(.chip, .pixel-list a) {text-decoration:none;color:inherit;padding-bottom:calc(var(--px)*1.5);
+  background:linear-gradient(90deg,currentColor 50%,transparent 0) 0 100%/calc(var(--px)*2) var(--px) repeat-x}
+.reading-content a:not(.chip, .pixel-list a):is(:hover,:focus-visible) {color:var(--hot);
+  background-image:linear-gradient(90deg,currentColor 50%,transparent 0);background-size:calc(var(--px)*4) calc(var(--px)*2);
+  animation:march .5s steps(4) infinite}
+/* in lists: a pixel arrow steps in front of the title and the row's dotted rule turns solid */
+.pixel-list a::before {content:"→";font:400 calc(var(--px)*11)/1 var(--list-font);-webkit-font-smoothing:none;color:var(--hot);
+  flex:none;width:0;overflow:hidden;align-self:center;transition:width .18s steps(3)}
+.pixel-list a {justify-content:flex-start;gap:0}
+.pixel-list .list-meta {margin-left:auto;padding-left:16px}
+.pixel-list a:is(:hover,:focus-visible)::before {width:2ch}
+.pixel-list a:is(:hover,:focus-visible) {color:var(--hot)}
+.pixel-list a:is(:hover,:focus-visible) .list-meta {color:var(--hot)}
+.pixel-list a:focus-visible {outline:none}
+/* chips and the back button: the black label turns into its outline */
+:is(a.chip,.crumbs a) {box-shadow:inset 0 0 0 calc(var(--px)) var(--ink);transition:background-color .1s steps(2),color .1s steps(2)}
+:is(a.chip,.crumbs a):is(:hover,:focus-visible) {background:var(--paper);color:var(--ink)}
+:root[data-lights="on"] :is(a.chip,.crumbs a):is(:hover,:focus-visible) {color:var(--hot);box-shadow:inset 0 0 0 calc(var(--px)) var(--hot)}
+.crumbs a:focus-visible,a.chip:focus-visible {outline:calc(var(--px)) solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce) {
+  .reading-content a:not(.chip, .pixel-list a):is(:hover,:focus-visible) {animation:none;background-size:100% calc(var(--px)*2)}
+  .pixel-list a::before {transition:none}
+}
+.desk-stage {position:relative;z-index:0}
+/* the way back always sits above the desk, however far the desk reaches */
+.crumbs {position:relative;z-index:2}
+.scene-page .reading-content {position:relative;z-index:1}
+
+/* phones: the desk runs the full width of the screen */
+@media (max-width:639px) {
+  /* out to the screen's edges: the page's side margin is 20px on the home page and one reading unit elsewhere */
+  .desk-stage {margin-inline:calc(-1 * var(--gutter,20px))}
+  .reading-page {--gutter:var(--reading-unit)}
+}
+/* nothing should ever make the page scroll sideways */
+body {overflow-x:clip}
+
+/* the back button and chips are small to look at but easy to tap */
+:is(.crumbs a,a.chip) {position:relative}
+:is(.crumbs a,a.chip)::after {content:"";position:absolute;inset:-10px -10px 0}
+.crumbs + main h1 {position:relative}
+
+/* tables: words wrap whole, so a narrow column never shrinks to one letter per line; a wide table scrolls sideways */
+.reading-content :is(td,th) {overflow-wrap:break-word;min-width:6em}
+.reading-content table {-webkit-overflow-scrolling:touch}
+/* inline code sits on a warm grey, like the paper, instead of the old blue */
+:root:root {--code-background:#efede7;--code-border:#dcd9d0;--codehilite:#f3f1ec}
+.codehilite {border-color:#dcd9d0}
+/* the bio at the top of the about page */
+.about-bio {margin-bottom:calc(var(--reading-unit)*3)}
+.about-bio p {margin:0 0 1em}
+.about-signature {margin-top:1.4em;color:#666c63}
+:root[data-lights="on"] .about-signature {color:#5b6157}
+/* the skip link is a pixel chip like the back button, so pages without prose never need the reading face */
+.skip-link {padding:6px 8px 5px;font:calc(var(--px)*8)/1 var(--pixel);color:var(--paper);background:var(--ink);-webkit-font-smoothing:none}
+/* the home page shows only pixel type (the desk's labels, the heading, the footer): with the reading face as its base
+   font, browsers would fetch it just to lay out the spaces between elements */
+body.home-page {font-family:var(--pixel)}
+/* the writing and wiki lists set every line in the list face: as the base font it keeps the reading face from loading there */
+body[data-scene="writing"], body[data-scene="wiki"] {font-family:var(--list-font)}

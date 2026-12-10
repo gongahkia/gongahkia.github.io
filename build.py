@@ -7,6 +7,7 @@ import argparse
 import html
 import re
 import shutil
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -81,7 +82,7 @@ def copy_static_files(output: Path) -> None:
         source = SOURCE_ROOT / section / "asset"
         if source.exists():
             copy_tree(source, output / section / "asset")
-    for filename in ("style.css", "content.css", "site.js"):
+    for filename in ("style.css", "content.css", "site.js", "desk.css", "desk.js"):
         shutil.copy2(STATIC / filename, output / filename)
     # Keep the editable SVG sources, but remove network waits on first hover.
     stylesheet = (output / "style.css").read_text(encoding="utf-8")
@@ -206,7 +207,7 @@ def page_context(
         "toc_enabled": toc_enabled,
         "has_math": has_math,
         "has_mermaid": has_mermaid,
-        "active_section": next((section for section in ("work", "blog", "personal-wiki")
+        "active_section": next((section for section in ("work", "blog", "personal-wiki", "about")
                                 if route.startswith(f"/{section}/")), "home" if route == "/" else ""),
     }
 
@@ -399,13 +400,29 @@ def load_works() -> list[dict]:
     return works
 
 
-def build_home(output: Path) -> dict[str, list[Path]]:
-    profile = {key: load_profile_entries(title) for key, title in (
+def load_profile() -> dict[str, list[dict]]:
+    return {key: load_profile_entries(title) for key, title in (
         ("education", "Education"), ("experience", "Experience"),
         ("awards", "Awards"),
     )}
+
+
+def build_about(output: Path) -> dict[str, list[Path]]:
+    """Education, experience and awards: the trophy on the home desk leads here."""
     write_template(
-        output, "index.html", "home.html", **profile,
+        output, "about/index.html", "about-index.html", **load_profile(),
+        **page_context(
+            "About", "..", route="/about/",
+            meta_description="Gabriel Ong's education, experience and awards.",
+            og_title="About | Gabriel Ong", og_type="profile",
+        ),
+    )
+    return {"about/index.html": [HOME_SOURCE, TEMPLATES / "about-index.html", TEMPLATES / "base.html"]}
+
+
+def build_home(output: Path) -> dict[str, list[Path]]:
+    write_template(
+        output, "index.html", "home.html",
         **page_context(
             "Gabriel Ong", ".", route="/", meta_description=HOME_DESCRIPTION,
             og_title="Gabriel Ong - Product-minded Full Stack Engineer", og_type="website",
@@ -453,6 +470,7 @@ def build_blog(output: Path) -> dict[str, list[Path]]:
                 "date": date,
                 "filename": filename,
                 "filter_category": "project" if post_type == "tech-writeup" else "general",
+                "year": sort_date(date).year,
                 "status": str(metadata.get("status", "")),
                 "date_range": str(metadata.get("date_range", "")),
             }
@@ -595,22 +613,56 @@ def build_wiki(output: Path) -> dict[str, list[Path]]:
     }
 
 
+# the scripts and stylesheets every page loads, shrunk in the built site only (the sources stay commented and readable)
+MINIFIED_ASSETS = ("desk.js", "site.js", "mermaid.js", "desk.css", "style.css", "content.css", "tiempos.css")
+
+
+def minify_assets(output: Path) -> None:
+    """Minify the built scripts and stylesheets with esbuild, installed by `npm ci`; without it they ship as they are."""
+    esbuild = SOURCE_ROOT / "node_modules" / ".bin" / "esbuild"
+    if not esbuild.is_file():
+        print("esbuild not installed (run npm ci): scripts and stylesheets left unminified")
+        return
+    before = after = 0
+    for name in MINIFIED_ASSETS:
+        path = output / name
+        if not path.is_file():
+            continue
+        try:
+            result = subprocess.run(
+                # stylesheets only lose whitespace and comments: esbuild's rule rewriting made browsers fetch fonts
+                # no element uses, and gzip makes up the difference anyway
+                [str(esbuild), str(path), "--minify" if name.endswith(".js") else "--minify-whitespace",
+                 "--charset=utf8", "--log-level=error"],
+                capture_output=True, text=True, check=True, timeout=120,
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f"could not minify {name}, shipping it as it is: {error}")
+            continue
+        before += path.stat().st_size
+        path.write_text(result.stdout, encoding="utf-8")
+        after += path.stat().st_size
+    print(f"minified scripts and stylesheets: {before // 1024}KB -> {after // 1024}KB")
+
+
 def build_site(output: Path) -> None:
     clean_output(output)
     copy_static_files(output)
     works = load_works()
     sitemap_sources = build_home(output)
+    sitemap_sources.update(build_about(output))
     sitemap_sources.update(build_portfolio(output, works))
     sitemap_sources.update(build_blog(output))
     sitemap_sources.update(build_wiki(output))
     math_pages, equations = render_static_math(output)
     print(f"rendered {equations} equations on {math_pages} pages at build time")
     optimize_site_html(output, BASE_URL)
+    minify_assets(output)
     build_sitemap(output, sitemap_sources)
     verify_build_output(output, sitemap_sources)
     verify_seo_output(output, BASE_URL)
     print(
-        f"built v11 site: {len(works)} projects on /work/, "
+        f"built v12 site: {len(works)} projects on /work/, "
         f"{len(list((SOURCE_ROOT / 'blog' / 'posts').glob('*.md')))} posts, "
         f"{len(list((SOURCE_ROOT / 'personal-wiki' / 'notes').glob('*.md')))} notes"
     )

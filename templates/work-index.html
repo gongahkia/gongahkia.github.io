@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set reading_page = true %}
+{% set scene = "work" %}
 {% block structured_data %}
   <script type="application/ld+json">
   {
@@ -23,14 +24,25 @@
   }
   </script>
 {% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="{{ root_path }}/" aria-label="back to desk">back</a></nav>{% endblock %}
 {% block content %}
+<section class="desk" aria-labelledby="page-title">
+  <h1 class="hello" id="page-title" data-text="Work"><span class="hello-text">Work</span><canvas class="hello-art" aria-hidden="true"></canvas></h1>
+  <div class="desk-stage" data-scene="work" aria-hidden="true">
+    <div class="desk-frame"><canvas class="desk-canvas px"></canvas><div class="desk-tags"></div></div>
+  </div>
+  <nav class="desk-links" aria-label="Projects">
+    <ul>
+      {% for work in works %}<li><a data-group="{{ work.slug }}" href="#project-{{ work.slug }}">{{ work.title }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+</section>
 <article class="reading-content portfolio-page">
-  <h1>Work</h1>
   <p class="portfolio-intro">My projects cover legaltech, developer tooling and any other rabbit holes that have momentarily captured my attention. Here are a few things I’ve built and what I learned along the way.</p>
   {% for work in works %}
-  <section class="portfolio-project" aria-labelledby="project-{{ work.slug }}">
+  <section class="portfolio-project" id="project-{{ work.slug }}" aria-labelledby="project-title-{{ work.slug }}">
     <header>
-      <h2 id="project-{{ work.slug }}"><a href="{{ work.href }}">{{ work.title }}</a></h2>
+      <h2 id="project-title-{{ work.slug }}"><a class="chip" href="{{ work.href }}">{{ work.title }}</a></h2>
       <p class="reading-meta">{{ work.summary }}</p>
     </header>
     <div class="portfolio-prose">{{ work.prose }}</div>

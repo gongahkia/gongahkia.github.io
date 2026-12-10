@@ -5,6 +5,7 @@
   window.addEventListener("pageswap", event => {
     if (!event.viewTransition) return;
     const header = document.querySelector(".site-nav");
+    if (!header) return;
     try {
       sessionStorage.setItem(headerStateKey, String(header.getBoundingClientRect().bottom <= 0));
     } catch (_) { /* the page transition still works when storage is disabled. */ }

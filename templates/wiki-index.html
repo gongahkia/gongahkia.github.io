@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set reading_page = true %}
+{% set scene = "wiki" %}
 {% block structured_data %}
   <script type="application/ld+json">
   {
@@ -19,13 +20,33 @@
   }
   </script>
 {% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="{{ root_path }}/" aria-label="back to desk">back</a></nav>{% endblock %}
 {% block content %}
-<article class="reading-content">
-  <h1><a class="wiki-download" href="https://github.com/gongahkia/gongahkia.github.io/releases" title="Download the personal wiki">Personal Wiki</a></h1>
-  <ul class="reading-list">
-    {% for note in notes %}
-    <li><a href="pages/{{ note.filename }}"><span class="reading-list-title">{{ note.title }}</span><span class="reading-meta">{{ note.size }}</span></a></li>
-    {% endfor %}
-  </ul>
+{% set groups = [("general", "General", notes|selectattr("category", "equalto", "general")|list),
+                 ("tech", "Tech", notes|selectattr("category", "equalto", "tech")|list)] %}
+<section class="desk" aria-labelledby="page-title">
+  <h1 class="hello" id="page-title" data-text="Wiki"><span class="hello-text">Wiki</span><canvas class="hello-art" aria-hidden="true"></canvas></h1>
+  <div class="desk-stage" data-scene="wiki" aria-hidden="true">
+    <div class="desk-frame"><canvas class="desk-canvas px"></canvas><div class="desk-tags"></div></div>
+  </div>
+  <nav class="desk-links" aria-label="Shelves">
+    <ul>
+      <li><a data-group="general" href="#general">general</a></li>
+      <li><a data-group="tech" href="#tech">tech</a></li>
+      <li><a data-group="download" href="https://github.com/gongahkia/gongahkia.github.io/releases">download</a></li>
+    </ul>
+  </nav>
+</section>
+<article class="reading-content" id="notes">
+  {% for id, name, items in groups %}
+  <section class="list-group" id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <div class="list-head"><h2 id="{{ id }}-title"><span class="chip">{{ name }}</span></h2></div>
+    <ul class="pixel-list">
+      {% for note in items %}
+      <li><a href="pages/{{ note.filename }}"><span class="list-title">{{ note.title }}</span><span class="list-meta">{{ note.size }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 </article>
 {% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% macro company(name, slug, url, extension='svg') -%}
+<a class="company-link company-{{ slug }}" href="{{ url }}" aria-label="{{ name }}"><img class="company-logo" src="assets/logos/{{ slug }}.{{ extension }}" alt="" decoding="async"><span class="company-name">{{ name }}</span></a>
+{%- endmacro %}
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": {{ (canonical_url ~ "#website")|tojson }},
+        "url": {{ canonical_url|tojson }},
+        "name": "Gabriel Ong",
+        "publisher": {"@id": {{ person_id|tojson }}}
+      },
+      {
+        "@type": "Person",
+        "@id": {{ person_id|tojson }},
+        "name": "Gabriel Ong",
+        "alternateName": "王哲勉",
+        "url": {{ canonical_url|tojson }},
+        "image": {{ default_image_url|tojson }},
+        "mainEntityOfPage": {{ canonical_url|tojson }},
+        "jobTitle": "Product-minded Full Stack Engineer",
+        "description": {{ meta_description|tojson }},
+        "sameAs": [
+          "https://github.com/gongahkia",
+          "https://www.linkedin.com/in/gabriel-zmong/",
+          "https://x.com/gongahkia",
+          "https://www.goodreads.com/user/show/198498126-gongahkia"
+        ]
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+{% block content %}
+<section class="intro" aria-label="Introduction">
+  <div class="intro-copy">
+    <p class="eyebrow location"><span class="status-dot"></span> <a href="https://www.timeanddate.com/worldclock/singapore/singapore">Singapore</a><span class="inline-emoji" aria-hidden="true">🇸🇬</span> <span class="location-separator">/</span> <time id="singapore-time">GMT+8</time></p>
+    <div class="intro-headline">
+    <h1 id="intro-title">Hello, I’m Gabriel<span class="intro-period">.</span><span class="inline-emoji" aria-hidden="true">👋</span><br>I build <span class="word-highlight underline-orange">things</span><br>for <span class="serif-accent word-highlight underline-wave">people.</span></h1>
+    <p class="intro-description">A product-minded full stack engineer working at the intersection of <span>AI, software, and law.</span></p>
+    <p class="intro-aside">This is a little home for what I make, what I learn, and the things that stay with me.</p>
+    <p class="intro-companies">Experience at {{ company('Temasek', 'temasek', 'https://www.temasek.com.sg/') }} and {{ company('Elefant', 'elefant', 'https://elefant.net.ai/') }}.</p>
+    </div>
+    <div class="intro-writeup">
+      <h1 id="writeup-title">Hi! I’m <a data-underline="pencil" href="https://www.linkedin.com/in/gabriel-zmong/">Gabriel</a><button class="inline-emoji wave-hand" type="button" aria-label="Wave hello"><span class="wave-hand-glyph" aria-hidden="true">👋</span></button>. I’m a full stack engineer in <a data-underline="taper" href="https://www.timeanddate.com/worldclock/singapore/singapore">Singapore</a><span class="inline-emoji" aria-hidden="true">🇸🇬</span>, studying <a data-underline="double" href="https://computing.smu.edu.sg/bsc-computing-law">Computing and Law</a><span class="inline-emoji" aria-hidden="true">⚖️</span>. I like <a data-underline="zigzag" href="https://github.com/gongahkia">building</a> useful <a data-underline="brush" href="work/">things</a> for humans<span class="inline-emoji" aria-hidden="true">🙋</span> and am currently focused on <a data-underline="swoosh" href="https://github.com/gongahkia/hot-cross-buns">production AI agents</a><span class="inline-emoji" aria-hidden="true">🤖</span>.</h1>
+      <p>My work has taken me through various startups like {{ company('Elefant', 'elefant', 'https://elefant.net.ai/') }} and {{ company('Foremark Legal', 'foremark', 'https://foremarklegal.com/', 'png') }} and into AI engineering at the {{ company('Ministry of Home Affairs', 'mha', 'https://www.mha.gov.sg/', 'png') }} and {{ company('Temasek', 'temasek', 'https://www.temasek.com.sg/') }}.</p>
+      <p>Outside of code, I enjoy <a data-underline="footholds" href="https://www.cruxapp.ca/app/users/119044">climbing</a><span class="inline-emoji" aria-hidden="true">🧗</span>, <a data-underline="footsteps" href="https://www.strava.com/athletes/55721380">running</a><span class="inline-emoji" aria-hidden="true">🏃</span>, <a data-underline="hatch" href="https://www.goodreads.com/user/show/198498126-gongahkia">reading</a><span class="inline-emoji" aria-hidden="true">📚</span> and <a data-underline="wave" href="https://letterboxd.com/gongahkia/">watching</a> films<span class="inline-emoji" aria-hidden="true">🎬</span>. Very occasionally, I <a data-underline="loops" href="blog/">write</a> prose<span class="inline-emoji" aria-hidden="true">✏️</span> and make notes in my <a data-underline="swoosh" href="personal-wiki/">personal wiki</a><span class="inline-emoji" aria-hidden="true">🌱</span>. I'm also trying to <a data-underline="zigzag" href="https://x.com/gongahkia">scroll</a> on <img class="x-logo" src="assets/logos/x.svg" alt="X"> less.</p>
+      <p>Here's my <a data-underline="double" href="resume/main.pdf">resume</a><span class="inline-emoji" aria-hidden="true">📝</span> and <a data-underline="loops" href="mailto:gabrielzmong@gmail.com">email</a><span class="inline-emoji" aria-hidden="true">✉️</span> also!</p>
+    </div>
+    <p class="signature">Gabriel Ong <span>王哲勉</span></p>
+  </div>
+
+</section>
+
+{% for section_id, title, entries in [('education', 'Education', education), ('experience', 'Experience', experience), ('awards', 'Awards', awards)] %}
+<section class="experience-section" id="{{ section_id }}" aria-labelledby="{{ section_id }}-title">
+  <h2 id="{{ section_id }}-title">{{ title }}</h2>
+  <ul class="experience-list">
+    {% for entry in entries %}
+    <li>
+      <h3 class="experience-company">{{ entry.title }}</h3>
+      <span class="experience-date">{{ entry.date }}</span>
+      {% for detail in entry.details %}<p class="experience-role">{{ detail }}</p>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}
