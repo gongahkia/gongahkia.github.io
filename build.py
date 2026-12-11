@@ -31,6 +31,9 @@ HOME_SOURCE = ROOT / "content" / "home.html"
 BASE_URL = v9.BASE_URL.rstrip("/")
 PERSON_ID = f"{BASE_URL}/#person"
 DEFAULT_SOCIAL_IMAGE_URL = f"{BASE_URL}/asset/portrait/gong-2-og.png"
+# what chat apps and social sites show when a link is shared: the home desk, dithered (the portrait above stays as
+# the person's image in the structured data)
+SHARE_IMAGE_URL = f"{BASE_URL}/asset/share/desk.png"
 HOME_DESCRIPTION = (
     "Gabriel Ong is a Product-minded Full Stack Engineer in Singapore "
     "specialising in Production AI Agents."
@@ -105,6 +108,8 @@ def copy_static_files(output: Path) -> None:
     portrait = output / "asset" / "portrait"
     portrait.mkdir(exist_ok=True)
     shutil.copy2(SOURCE_ROOT / "asset" / "portrait" / "gong-2-og.png", portrait / "gong-2-og.png")
+    (output / "asset" / "share").mkdir(exist_ok=True)
+    shutil.copy2(SOURCE_ROOT / "asset" / "share" / "desk.png", output / "asset" / "share" / "desk.png")
     (output / "asset" / "favicon-dark.svg").unlink(missing_ok=True)
     (output / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -201,6 +206,7 @@ def page_context(
         "og_title": og_title,
         "og_type": og_type,
         "default_image_url": DEFAULT_SOCIAL_IMAGE_URL,
+        "share_image_url": SHARE_IMAGE_URL,
         "person_id": PERSON_ID,
         "date_published": date_published,
         "date_modified": date_modified,
