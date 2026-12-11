@@ -1,23 +1,22 @@
 "use strict";
 // Shared by every page of the site: the desk scenes, the pull cord, the pixel headings and the list filter.
 (() => {
-  // the lights stay as they are while you move between pages, but every new visit starts with them off (dither);
-  // ?mode=ansi still links straight to colour
-  const MODES = ["ansi", "dither"], root = document.documentElement;
-  let carried = null;
-  try { carried = sessionStorage.getItem("desk-carry"); sessionStorage.removeItem("desk-carry"); localStorage.removeItem("desk-style"); } catch (e) {}
+  // the lights stay as they were left for as long as the tab is open: on every page, going back and forward, and on
+  // reload; a new visit (a new tab) starts with them off (dither). ?mode=ansi still links straight to colour
+  const MODES = ["ansi", "dither"], root = document.documentElement, KEY = "desk-lights";
+  const stored = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };
+  try { sessionStorage.removeItem("desk-carry"); localStorage.removeItem("desk-style"); } catch (e) {}
   const askedMode = new URLSearchParams(location.search).get("mode");
-  let lights = MODES.includes(askedMode) ? askedMode : MODES.includes(carried) ? carried : "dither";
-  const setLights = m => { lights = m; root.dataset.lights = m === "ansi" ? "on" : "off"; };
+  let lights = MODES.includes(askedMode) ? askedMode : MODES.includes(stored()) ? stored() : "dither";
+  const setLights = m => { lights = m; root.dataset.lights = m === "ansi" ? "on" : "off"; try { sessionStorage.setItem(KEY, m); } catch (e) {} };
   setLights(lights);
+  // a page brought back from the browser's memory (back, forward) shows the lights as they were when it was left:
+  // match it to how they are now (the desk, once set up, redraws itself in the new style)
+  let restyle = setLights;
+  addEventListener("pageshow", e => { const m = stored(); if (e.persisted && MODES.includes(m) && m !== lights) restyle(m); });
   // one pixel of the pixel font, as a whole number of device pixels
   const dpr0 = window.devicePixelRatio || 1;
   root.style.setProperty("--px", (Math.max(2, Math.round(1.4 * dpr0)) / dpr0).toFixed(3) + "px");
-  const carry = () => { try { if (lights === "ansi") sessionStorage.setItem("desk-carry", lights); } catch (e) {} };
-  document.addEventListener("click", e => {
-    const a = e.target.closest && e.target.closest("a[href]");
-    if (a && a.origin === location.origin) carry();
-  });
 
   // long lists can be narrowed by typing
   for (const input of document.querySelectorAll("[data-filter]")) {
@@ -1019,7 +1018,7 @@
     S.vel = 0;
     if (e.type === "pointercancel" || e.target.classList.contains("desk-tag")) return;
     const g = groupAt(e);
-    if (g > 0) { setHover(g); draw(); carry(); location.href = HREFS[GROUPS[g]]; }
+    if (g > 0) { setHover(g); draw(); location.href = HREFS[GROUPS[g]]; }
   };
   stage.addEventListener("pointerup", end);
   stage.addEventListener("pointercancel", end);
@@ -1034,6 +1033,12 @@
   }
 
   // the pull cord switches style: lights on is colour (ANSI), lights off is one-bit dither
+  function setStyle(m) {
+    S.mode = m;
+    setLights(m);
+    labelCord(); layout(); trace(); draw(); redrawHello(); drawCord(); wake();
+  }
+  restyle = setStyle;
   function toggleStyle() {
     S.mode = S.mode === "dither" ? "ansi" : "dither";
     setLights(S.mode);
