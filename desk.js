@@ -1079,12 +1079,21 @@
     HAND_SPRITE.forEach((row, y) => [...row].forEach((ch, x) => { if (cols[ch]) { h.fillStyle = cols[ch]; h.fillRect(x, y, 1, 1); } }));
   }
   // the letters are drawn at the font's native 8px, where each font pixel is one canvas pixel, then doubled
-  const textCv = document.createElement("canvas"), tctx = textCv.getContext("2d", {willReadFrequently: true});
-  let textMask = null, textW = 0, textH = 0;
+  let textMask = null, textW = 0, textH = 0, fontTries = 0;
   const HELLO_TEXT = hello ? (hello.dataset.text || hello.querySelector(".hello-text").textContent).trim() : "";
   const HAS_HAND = !!hello && hello.hasAttribute("data-wave");
+  // Safari can report the pixel font as loaded before canvas text can use it, and a canvas that once drew the fallback
+  // can keep drawing it, which garbles the greeting until a reload. So the letters are only drawn once measuring shows
+  // the pixel font's own widths, each time on a fresh canvas
+  function pixelFontReady() {
+    const c = document.createElement("canvas").getContext("2d"), probe = "Hi! I'm 0123 ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const width = f => { c.font = f; return c.measureText(probe).width; };
+    const a = width("8px Silkscreen, monospace"), b = width("8px Silkscreen, serif");
+    return a === b && (a !== width("8px monospace") || b !== width("8px serif"));
+  }
   function buildText() {
     const TEXT = HELLO_TEXT;
+    const textCv = document.createElement("canvas"), tctx = textCv.getContext("2d", {willReadFrequently: true});
     tctx.font = "8px Silkscreen";
     const w = Math.ceil(tctx.measureText(TEXT).width) + 2;
     textCv.width = w; textCv.height = 12;
@@ -1099,8 +1108,12 @@
     textMask = rows; textW = w; textH = rows.length;
   }
   function drawHello(angle = 0) {
-    if (!hctx || (document.fonts && !document.fonts.check("8px Silkscreen"))) return;
-    if (!textMask) buildText();
+    if (!hctx) return;
+    if (!textMask) {
+      // not there yet: look again shortly (the font's load event also redraws), for up to about ten seconds
+      if (!pixelFontReady()) { if (fontTries++ < 60) setTimeout(() => { if (!textMask) redrawHello(); }, 160); return; }
+      buildText();
+    }
     // the grid: letters at two pixels per font pixel, then the hand, which turns about its wrist
     const PAD = 4, GAP = 8, F2 = 2, tw = textW * F2, th = textH * F2, gw = PAD + tw + (HAS_HAND ? GAP + 20 : 0) + PAD, gh = 24;
     const ty = Math.round((gh - th) / 2) + 1, ansi = S.mode === "ansi";
