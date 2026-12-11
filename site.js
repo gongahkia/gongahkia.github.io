@@ -31,7 +31,7 @@
       return {
         // v10's short, quiet click
         click: render(ctx, 0.006, (t, i, n) => (Math.sin(2 * Math.PI * 3400 * (i / n)) * 0.6 + noise() * 0.4) * (1 - i / n) ** 3),
-        // the light switch: the chain's rattle, then the switch's two-part snap
+        // the light switch: a soft tick, then a muffled, wooden thock (a touch lower for off)
         switchOn: normalise(makeSwitch(ctx, 1)),
         switchOff: normalise(makeSwitch(ctx, 0)),
       };
@@ -43,13 +43,17 @@
       return buffer;
     }
     function makeSwitch(ctx, on) {
-      const rattle = filteredNoise(0.85), body = filteredNoise(0.3), latch = on ? 0.05 : 0.06;
-      const links = [0.004, 0.011, 0.017, 0.022];
-      return render(ctx, 0.16, t => {
-        let v = 0;
-        for (const at of links) if (t >= at) v += rattle() * 0.18 * Math.exp(-(t - at) * 1400);
-        if (t >= latch) { const u = t - latch; v += (body() * 0.7 + tone(u, on ? 260 : 200) * 0.6) * Math.exp(-u * 70); }
-        if (t >= latch + 0.012) { const u = t - latch - 0.012; v += (tone(u, on ? 2600 : 2100) * 0.5 + rattle() * 0.5) * Math.exp(-u * 380) * 0.8; }
+      const tick = filteredNoise(0.45), thud = filteredNoise(0.12), at = 0.007;
+      // the thock's pitch falls quickly, like a small wooden block struck once
+      const [f0, f1] = on ? [230, 150] : [195, 125];
+      let phase = 0;
+      return render(ctx, 0.1, t => {
+        let v = tick() * 0.35 * Math.exp(-t * 900);
+        if (t >= at) {
+          const u = t - at, f = f1 + (f0 - f1) * Math.exp(-u * 60);
+          phase += 2 * Math.PI * f / ctx.sampleRate;
+          v += (Math.sin(phase) * 0.9 + thud() * 0.5) * Math.min(1, u * 1500) * Math.exp(-u * 55);
+        }
         return v;
       });
     }
@@ -77,9 +81,23 @@
     }
 
     // the pull cord has its own sound, a little different for on and off
-    document.addEventListener("lightswitch", event => play(event.detail?.on ? "switchOn" : "switchOff", 0.22));
-    // wake the audio on the first touch, so a switch pulled by dragging can still be heard
-    document.addEventListener("pointerdown", () => { try { audio(); } catch (_) {} }, {once: true, capture: true});
+    document.addEventListener("lightswitch", event => play(event.detail?.on ? "switchOn" : "switchOff", 0.3));
+    // browsers only let a page start sound inside a press, release, tap or key press, and Safari on phones not on the
+    // press itself: so every one of those tries to wake the audio, until it is awake. A switch pulled by dragging
+    // before then is heard as the finger lifts
+    const wake = () => {
+      try {
+        const ctx = audio();
+        if (!ctx) return;
+        // an empty sound started inside the gesture is what wakes it on older iPhones
+        const blank = ctx.createBufferSource();
+        blank.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+        blank.connect(ctx.destination); blank.start();
+        if (ctx.state === "running") for (const type of WAKE_ON) document.removeEventListener(type, wake, true);
+      } catch (_) {}
+    };
+    const WAKE_ON = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+    for (const type of WAKE_ON) document.addEventListener(type, wake, true);
 
     // A single click listener covers mouse clicks and completed touch taps,
     // without triggering on touch scrolling or playing twice for one tap.
