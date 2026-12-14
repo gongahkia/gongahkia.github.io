@@ -69,7 +69,6 @@ Or at least, how [Randy](https://www.youtube.com/@randyprime) thinks you should 
 * [John Carmack on Functional Programming in C++](http://sevangelatos.com/john-carmack-on/)
 * [A better point light attenuation function](https://lisyarus.github.io/blog/posts/point-light-attenuation.html) by lisyarus blog
 * [Confronting Combinatorics](https://www.rfleury.com/p/ui-part-3-the-widget-building-language?open=false#%C2%A7confronting-combinatorics) by Ryan Fleury
-* [UI Series](https://www.rfleury.com/p/ui-series-table-of-contents) by Ryan Fleury
 
 ## More on
 

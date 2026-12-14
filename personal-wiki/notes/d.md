@@ -246,6 +246,5 @@ int twoSum(int a, int b) {
 * function templates
 * templates
 * contracts
-* [uniform function call syntax](https://www.drdobbs.com/cpp/uniform-function-call-syntax/232700394)
 * [learn d in y minutes](https://learnxinyminutes.com/docs/d/)
 * [d-lang documentation](https://dlang.org/)

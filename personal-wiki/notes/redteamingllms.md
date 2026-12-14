@@ -958,6 +958,5 @@ class SecurityReportGenerator:
 * [DeepTeam Red Teaming Framework](https://github.com/confident-ai/deepteam)
 * [PromptFoo Red Teaming Guide](https://www.promptfoo.dev/docs/red-team/)
 * [Lakera LLM Security Research](https://www.lakera.ai/blog/llm-security)
-* [Anthropic Constitutional AI](https://www.anthropic.com/constitutional-ai)
+* [Anthropic Constitutional AI](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback)
 * [OpenAI GPT-4 System Card](https://cdn.openai.com/papers/gpt-4-system-card.pdf)
-* [AI Red Teaming Community](https://redteam.ai/)

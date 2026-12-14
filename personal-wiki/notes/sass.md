@@ -173,4 +173,3 @@ $main-content: calculate-percentage(600px, 960px);
 * [sass-lang.com](https://sass-lang.com/)
 * [sass documentation](https://sass-lang.com/documentation/)
 * [learn sass in y minutes](https://learnxinyminutes.com/docs/sass/)
-* [try sass with sassmeister](https://www.sassmeister.com/)

@@ -287,5 +287,5 @@ println(counter())  // prints 2
 * foreign function interface
 * concurrency
 * [onyx documentation](https://onyxlang.io/docs)
-* [onyx language guide](https://onyxlang.io/guide)
+* [onyx language guide](https://onyxlang.io/docs)
 * [onyx github](https://github.com/onyx-lang/onyx)

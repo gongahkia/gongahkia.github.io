@@ -62,7 +62,6 @@ target_link_libraries(hello_world PRIVATE Boost::Boost)
 ## More on
 
 * [cmake packages](https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html)
-* [cmake project structure](https://cliutils.gitlab.io/modern-cmake/chapters/basics/structure.html)
 * [testing with ctest](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Testing%20With%20CMake%20and%20CTest.html)
 * [cmake.org](https://cmake.org/)
 * [cmake documentation](https://cmake.org/documentation/)

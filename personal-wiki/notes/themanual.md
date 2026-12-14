@@ -16,7 +16,6 @@ Here are a collection of things I would ask my people to read if I were to ever 
 
 ## Mindset
 
-* [*10 Skills Necessary for Coding*](https://www.computersciencezone.org/10-skills-necessary-coding/) by computersciencezone.org
 * [*Rubber Duck Debugging*](https://rubberduckdebugging.com/) by rubberduckdebugging.com
 * [*Ikigai: The Japanese Secret to a Joyful Life*](https://www.japan.go.jp/kizuna/2022/03/ikigai_japanese_secret_to_a_joyful_life.html) by japan.go.jp
 * [*The XY Problem*](https://xyproblem.info/) by xyproblem.info

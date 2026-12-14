@@ -23,12 +23,11 @@ On how to use LLMs to write code.
 ## Resources
 
 * [Here’s how I use LLMs to help me write code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/)
-* [JavaScript OCR application that combines Tesseract.js and PDF.js](https://simonwillison.net/2023/Oct/26/ocr-is-a-solved-problem/)
-* [Everything I built with Claude Artifacts this week](https://simonwillison.net/2023/Oct/23/claude-artifacts/)
+* [JavaScript OCR application that combines Tesseract.js and PDF.js](https://simonwillison.net/2024/Mar/30/ocr-pdfs-images/)
+* [Everything I built with Claude Artifacts this week](https://simonwillison.net/2024/Oct/21/claude-artifacts/)
 * [tools.simonwillison.net](https://tools.simonwillison.net/)
 * [Colophon for the tools](https://tools.simonwillison.net/colophon)
 * [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#using-a-custom-github-actions-workflow)
-* [Ralph Wiggum Plugin](https://github.com/anthropics/claude-code/blob/main/plugins/ralph-wiggum/README.md)
 * [monolith](https://github.com/Y2Z/monolith)
 * [files-to-prompt](https://github.com/simonw/files-to-prompt)
 * [LLM tool](https://llm.datasette.io/)

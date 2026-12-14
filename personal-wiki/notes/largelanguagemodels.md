@@ -99,7 +99,7 @@ In 2024, there are many existing LLM implementations to choose from. The more pr
   * Meta-developed *(Facebook AI Research (FAIR))*
   * sequence-to-sequence learning toolkit for training and deploying models
   * used for translation, summarization and language modeling
-* [AllenNLP](https://allenai.org/allennlp)
+* [AllenNLP](https://github.com/allenai/allennlp)
   * Allen Institute for AI-developed
   * open-source library built on PyTorch
   * used for NLP research and deploying NLP-focused models
@@ -121,7 +121,7 @@ In 2024, there are many existing LLM implementations to choose from. The more pr
 * [GPT-NeoX](https://huggingface.co/docs/transformers/en/model_doc/gpt_neox)
   * EleutherAI-developed
   * designed to replicate GPT-3 architecture for various NLP tasks
-* [Pythia](https://www.eleuther.ai/papers-blog/pythia-a-suite-for-analyzing-large-language-modelsacross-training-and-scaling)
+* [Pythia](https://github.com/EleutherAI/pythia)
   * EleutherAI-developed
   * family of models for large-scale NLP tasks
 * [OpenAssistant](https://huggingface.co/OpenAssistant)

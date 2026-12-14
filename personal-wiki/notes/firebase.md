@@ -84,6 +84,4 @@ docRef.get().then((doc) => {
 * [firebase console](https://console.firebase.google.com)
 * [firebase documentation](https://firebase.google.com/docs)
 * [firestore documentation](https://firebase.google.com/docs/firestore)
-* [firebase cli](https://firebaseopensource.com/projects/firebase/firebase-tools/)
-* [firebase open source](https://firebaseopensource.com/)
 * [app development in firebase](https://firebase.google.com/)

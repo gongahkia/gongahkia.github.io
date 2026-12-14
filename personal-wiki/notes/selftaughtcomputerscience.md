@@ -188,9 +188,7 @@ Many people on the internet have made awesome resources free and publicly availa
 * [regexhq](https://github.com/regexhq) Github organisation
 * [Time, Clocks and the Ordering of Events in a Distributed System](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Flamport%2Fpubs%2Ftime-clocks.pdf) by Leslie Lamport
 * [There is No Now: *Problems with simultaneity in distributed systems*](https://queue.acm.org/detail.cfm?id=2745385) by Justin Sheehy
-* [Fallacies of Distributed Computing Explained *(The more things change the more they stay the same)*](https://pages.cs.wisc.edu/~zuyu/files/fallacies.pdf) by Arnon Rotem-Gal-Oz
 * [Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability](https://www.goodreads.com/book/show/18197267-don-t-make-me-think-revisited) by Steve Krug
-* [What Every Programmer Should Know About SEO](https://katemats.com/blog/what-every-programmer-should-know-about-seo) by Kate Matsudaira
 * [Evolutionary Software Architectures Lecture](https://youtu.be/CglSFhwbI3s?si=ZU6mc8-7d4i2Jqex) by Neal Ford
 * [Programming Principles Wiki](http://www.principles-wiki.net/)
 * [The Debugging Mindset: *Understanding the psychology of learning strategies leads to effective problem-solving skills*](https://queue.acm.org/detail.cfm?id=3068754) by Devon H O'Dell

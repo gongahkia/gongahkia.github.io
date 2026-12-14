@@ -122,7 +122,7 @@ Full-stack architecture diagram.
   * [Celery](https://docs.celeryproject.org/en/stable/)
   * [RabbitMQ](https://www.rabbitmq.com/documentation.html)
   * [Apache Kafka](https://kafka.apache.org/documentation/)
-  * [Sidekiq](https://sidekiq.org/documentation.html)
+  * [Sidekiq](https://github.com/sidekiq/sidekiq/wiki)
 * Error Handling and Logging
   * [Sentry](https://docs.sentry.io/)
   * [Logstash](https://www.elastic.co/guide/en/logstash/current/index.html)
@@ -155,7 +155,7 @@ Full-stack architecture diagram.
 * Data Security
   * [SSL/TLS](https://www.openssl.org/docs/)
   * [Password Hashing](https://password-hashing.net/)
-  * [Secure APIs](https://owasp.org/www-project-secure-coding-practices/)
+  * [Secure APIs](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/)
 * State Management
   * [Redux](https://redux.js.org/)
   * [MobX](https://mobx.js.org/README.html)

@@ -292,6 +292,5 @@ plusCommutes (S k) m = rewrite plusCommutes k m in Refl
 * modules
 * effects
 * [idris documentation](https://docs.idris-lang.org/)
-* [learn idris in y minutes](https://learnxinyminutes.com/docs/idris/)
 * [type-driven development with idris](https://www.manning.com/books/type-driven-development-with-idris)
 * [idris tutorial](https://docs.idris-lang.org/en/latest/tutorial/index.html)

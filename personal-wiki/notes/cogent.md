@@ -129,10 +129,8 @@ module ExampleIntegration {
 
 ## More on
 
-* [download cogent](https://cogenttools.org/download.html)
 * [cogent project](https://github.com/au-ts/cogent)
 * [cogent documentation](https://cogent.readthedocs.io/en/latest/)
-* [cogent language reference](https://cogentlang.org/docs/reference.pdf)
 * [unsw.edu.au](https://www.unsw.edu.au/)
 * [trustworthy systems](https://trustworthy.systems/projects/OLD/cogent/)
 * [what is co-design](https://www.beyondstickynotes.com/what-is-codesign)

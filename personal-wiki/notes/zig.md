@@ -211,7 +211,6 @@ const result = multiply(3, 4); // calling the anonymous function
 
 * [download zig](https://ziglang.org/download/)
 * [generics in zig](https://www.openmymind.net/learning_zig/generics/)
-* [error handling in zig](https://www.aolium.com/karlseguin/4013ac14-2457-479b-e59b-e603c04673c8)
 * [zig documentation](https://ziglang.org/documentation/0.7.0/)
 * [learn zig in y minutes](https://learnxinyminutes.com/docs/zig/)
 * [my zig experiences](https://youtu.be/SBe8DgBCjTc?si=nREZs0J3JRDFBdQA) by theprimeagen

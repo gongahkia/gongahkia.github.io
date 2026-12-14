@@ -268,4 +268,3 @@ async fn async_computation() -> Int:
 * autotuning
 * [mojo documentation](https://docs.modular.com/mojo/)
 * [mojo programming manual](https://docs.modular.com/mojo/manual/)
-* [mojo playground](https://playground.modular.com/)

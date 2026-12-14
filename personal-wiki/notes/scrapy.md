@@ -77,10 +77,8 @@ You can further customize your spider within the `settings.py` file.
 * [Scrapy documentation](https://docs.scrapy.org/en/latest/)
 * [Scrapy Spiders documentation](https://docs.scrapy.org/en/latest/topics/spiders.html)
 * [Download Scrapy](https://scrapy.org/download/)
-* [Scrapy resources](https://scrapy.org/resources/)
 * [Scrapy Course – Python Web Scraping for Beginners](https://youtu.be/mBoX_JCKZTE?si=0CbkuRH5xegUs0zw) by freeCodeCamp.org
 * [What are your thoughts on scrapy](https://www.reddit.com/r/webscraping/comments/wypsg4/what_are_your_thoughts_on_scrapy/) by r/webscraping
 * [Scrapy at a glance](https://docs.scrapy.org/en/latest/intro/overview.html)
 * [Difference between BeautifulSoup and Scrapy crawler?](https://stackoverflow.com/questions/19687421/difference-between-beautifulsoup-and-scrapy-crawler) by Stack Overflow
-* [When should you use Scrapy over BeautifulSoup *(...and what's the difference anyway?)*](https://hexfox.com/p/scrapy-vs-beautifulsoup/) by Hexfox
 * [twisted.org](https://twisted.org/)

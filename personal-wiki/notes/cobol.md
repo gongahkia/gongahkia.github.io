@@ -171,6 +171,5 @@ END-PERFORM
 
 ## More on
 
-* [subroutines in cobol](https://www.tutorialspoint.com/cobol/cobol_subroutines.html)
 * [cobol documentation](https://devdocs.io/gnu_cobol/)
 * [learn cobol in y minutes](https://learnxinyminutes.com/docs/cobol/)

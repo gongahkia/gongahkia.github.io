@@ -476,7 +476,6 @@ squareList xs = [x * x | x <- xs] -- list comprehension can also be used with fu
 * show
 * enumeration
 * [haskell mooc](https://haskell.mooc.fi/)
-* [learn you a haskell for great good](https://learnyouahaskell.com/chapters)
 * [a gentle introduction to haskell version 98](https://www.haskell.org/tutorial/)
 * [install haskell](https://www.haskell.org/downloads/)
 * [haskell.org](https://www.haskell.org/)

@@ -93,7 +93,6 @@ Common carpentry terminology.
 
 ## More on
 
-* [*A Woodworkers guide to Woodwork*](http://www.woodworkbasics.com/) by woodworkbasics.com
 * [*Saving $10k by building an office from old desks*](https://youtu.be/8QpFFB1QHto?feature=shared) by Beau Miles
 * [*I went on TV and gave away junk*](https://youtu.be/OdgNcoVzl2o?feature=shared) by Beau Miles
 * [*Secretly building my wife a $60 cabin*](https://youtu.be/BzSeGJF6RhM?feature=shared) by Beau Miles

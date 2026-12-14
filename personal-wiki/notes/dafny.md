@@ -173,7 +173,6 @@ function add(a: int, b: int): int {
 ## More on
 
 * [install dafny](https://dafny.org/dafny/Installation)
-* [methods in dafny](https://marcfrappier.espaceweb.usherbrooke.ca/IFT734/ref/dafny/documents/Dafny%20tutorial-web.pdf)
 * [object-oriented programming in dafny](https://trepo.tuni.fi/bitstream/handle/10024/96327/GRADU-1416392953.pdf?sequence=1&isAllowed=y)
 * [dafny documentation](https://dafny.org/dafny/DafnyRef/DafnyRef.html)
 * [dafny cheatsheet](https://webcms3.cse.unsw.edu.au/static/uploads/course/SENG2011/16s1/bf5522d15159428494b373f49f10021645fbbe94724e8dc6fed13d08c1919b85/DafnyCheatsheet.pdf)

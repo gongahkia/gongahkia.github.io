@@ -72,6 +72,5 @@ curl -v http://example.com
 ## More on
 
 * [curl documentation](https://curl.se/docs/tutorial.html)
-* [curl cheatsheet](https://github.com/eooploo/curl-cheat-sheet)
 * [learn httpie in y minutes](https://learnxinyminutes.com/docs/httpie/)
 * [wget documentation](https://www.gnu.org/software/wget/manual/wget.html)
