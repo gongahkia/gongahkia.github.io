@@ -2,14 +2,17 @@
 """Generate Latin WOFF2 faces; full fonts remain available for every other glyph.
 
 Run: uv run --with 'fonttools[woff]' python scripts/subset_fonts.py
-FontTools is not needed by the site build. Keep hinting, variation axes, shaping
-features, and metrics; change only the glyph coverage of the additional faces.
+FontTools is not needed by the site build. Keep hinting, shaping features, and
+metrics; change only the glyph coverage of the additional faces, plus the axis
+ranges listed in AXIS_LIMITS. Each limit must cover every weight and width the
+stylesheets can request for that family, so rendering stays pixel-identical.
 """
 
 from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parents[1]
 UNICODE_RANGE = (
@@ -18,10 +21,31 @@ UNICODE_RANGE = (
     "U+2212,U+2215,U+FEFF,U+FFFD"
 )
 FACES = [
+    ("fraunces-300", "Fraunces", "300", ""),
+    ("fraunces-400", "Fraunces", "400", ""),
     ("inter-400", "Inter", "400", ""),
     ("inter-600", "Inter", "600", ""),
     ("zalando-sans", '"Zalando Sans"', "200 900", "font-stretch:75% 125%;"),
 ]
+
+# The site never sets Zalando Sans wider than 100%. Ranges must end on the font's
+# own masters: moving an end (e.g. wdth 92 or wght 700) recalculates deltas and
+# shifts antialiasing at the weights and widths in between.
+AXIS_LIMITS = {"zalando-sans": {"wdth": (75, 100)}}
+
+
+def fill_gvar(font):
+    """Give zero-width glyphs an empty gvar record, which subsetting expects."""
+    if "gvar" in font:
+        variations = font["gvar"].variations
+        full = {}
+        for glyph in font.getGlyphOrder():
+            try:
+                full[glyph] = variations[glyph]
+            except KeyError:
+                full[glyph] = []
+        font["gvar"].variations = full
+    return font
 
 
 def unicode_ranges(codepoints):
@@ -49,6 +73,8 @@ def main():
         options.recalc_timestamp = False
         with TTFont(ROOT / f"fonts/{stem}.ttf", recalcTimestamp=False) as font:
             original = font.getBestCmap().copy()
+            if stem in AXIS_LIMITS:
+                font = fill_gvar(instancer.instantiateVariableFont(font, AXIS_LIMITS[stem]))
             metrics = font["hmtx"].metrics.copy()
             subsetter = subset.Subsetter(options=options)
             subsetter.populate(unicodes=subset.parse_unicodes(UNICODE_RANGE))

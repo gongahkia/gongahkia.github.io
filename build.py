@@ -99,7 +99,7 @@ def copy_static_files(output: Path) -> None:
         shutil.copy2(SOURCE_ROOT / filename, output / filename)
     copy_tree(STATIC / "fonts", output / "fonts")
     copy_tree(STATIC / "assets", output / "assets")
-    write_tiempos_css(output)
+    append_tiempos_faces(output)
     # social crawlers need the image referenced by every page's metadata.
     portrait = output / "asset" / "portrait"
     portrait.mkdir(exist_ok=True)
@@ -132,8 +132,11 @@ def load_profile_entries(section_name):
     return entries
 
 
-def write_tiempos_css(output: Path):
-    """Prefer supplied web/desktop fonts, then installed faces, without remote loads."""
+def append_tiempos_faces(output: Path):
+    """Prefer supplied web/desktop fonts, then installed faces, without remote loads.
+
+    The faces go at the end of style.css, which saves a render-blocking request.
+    """
     faces = [
         ("Complete", "Headline", "Regular", "400", "normal"),
         ("Headline", "Headline", "Light", "300 400", "normal"),
@@ -165,7 +168,8 @@ def write_tiempos_css(output: Path):
             f'@font-face {{font-family:"V11 Tiempos {alias}";'
             f'src:{",".join(sources)};font-weight:{weight};font-style:{font_style};font-display:swap;}}'
         )
-    (output / "tiempos.css").write_text("\n".join(rules) + "\n", encoding="utf-8")
+    with (output / "style.css").open("a", encoding="utf-8") as stylesheet:
+        stylesheet.write("\n" + "\n".join(rules) + "\n")
 
 
 def display_date(value):
@@ -595,6 +599,21 @@ def build_wiki(output: Path) -> dict[str, list[Path]]:
     }
 
 
+def build_not_found_page(output: Path) -> None:
+    """GitHub Pages serves 404.html at any depth, so its links are root-absolute.
+
+    It is written after the sitemap and SEO checks, which cover indexable pages only.
+    """
+    write_template(
+        output, "404.html", "404.html", robots="noindex",
+        **page_context(
+            "Page not found", "", route="/404.html",
+            meta_description="This page doesn't exist on Gabriel Ong's site.",
+            og_title="Page not found", og_type="website",
+        ),
+    )
+
+
 def build_site(output: Path) -> None:
     clean_output(output)
     copy_static_files(output)
@@ -609,6 +628,7 @@ def build_site(output: Path) -> None:
     build_sitemap(output, sitemap_sources)
     verify_build_output(output, sitemap_sources)
     verify_seo_output(output, BASE_URL)
+    build_not_found_page(output)
     print(
         f"built v11 site: {len(works)} projects on /work/, "
         f"{len(list((SOURCE_ROOT / 'blog' / 'posts').glob('*.md')))} posts, "

@@ -116,7 +116,7 @@ def verify_seo_output(output: Path, base_url: str) -> None:
         raise ValueError("missing social-preview image")
     if (output / "asset/favicon-dark.svg").exists():
         raise ValueError("dark favicon was included in the deployment")
-    for stylesheet in ("style.css", "content.css", "tiempos.css"):
+    for stylesheet in ("style.css", "content.css"):
         for url in re.findall(r'url\(["\']?([^"\')]+)', (output / stylesheet).read_text()):
             if not urlsplit(url).scheme and not (output / url).is_file():
                 raise ValueError(f"missing stylesheet asset: {url}")
