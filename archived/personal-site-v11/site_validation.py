@@ -73,7 +73,7 @@ def validate_page(source: str, canonical: str) -> None:
     route = urlsplit(canonical).path
     if route.startswith("/work/") and route != "/work/":
         raise ValueError("individual work pages must not be generated; use /work/")
-    expected = {"WebSite", "Person"} if route == "/" else {"CollectionPage"} if route.endswith("/") else {"Article"} if route.startswith("/personal-wiki/") else {"BlogPosting", "TechArticle"}
+    expected = {"WebSite", "Person"} if route == "/" else {"ProfilePage"} if route == "/about/" else {"CollectionPage"} if route.endswith("/") else {"Article"} if route.startswith("/personal-wiki/") else {"BlogPosting", "TechArticle"}
     if not any(node.get("@type") in expected for node in nodes):
         raise ValueError("incorrect structured-data type")
     if route == "/" and not {"WebSite", "Person"} <= {node.get("@type") for node in nodes}:
@@ -112,11 +112,12 @@ def verify_seo_output(output: Path, base_url: str) -> None:
         raise ValueError("robots.txt is missing the production sitemap")
     if (output / "CNAME").read_text().strip() != urlsplit(base_url).hostname:
         raise ValueError("CNAME differs from canonical host")
-    if not (output / "asset/portrait/gong-2-og.png").is_file():
-        raise ValueError("missing social-preview image")
+    for image in ("asset/portrait/gong-2-og.png", "asset/share/desk.png"):
+        if not (output / image).is_file():
+            raise ValueError(f"missing social-preview image {image}")
     if (output / "asset/favicon-dark.svg").exists():
         raise ValueError("dark favicon was included in the deployment")
-    for stylesheet in ("style.css", "content.css", "tiempos.css"):
+    for stylesheet in ("style.css", "content.css", "tiempos.css", "desk.css"):
         for url in re.findall(r'url\(["\']?([^"\')]+)', (output / stylesheet).read_text()):
             if not urlsplit(url).scheme and not (output / url).is_file():
                 raise ValueError(f"missing stylesheet asset: {url}")

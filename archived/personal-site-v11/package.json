@@ -1,9 +1,14 @@
 {
   "name": "gabrielongzm-site-build",
   "private": true,
-  "description": "Build-time equation rendering for the v11 static site",
-  "engines": { "node": ">=22" },
+  "description": "Build-time equation rendering and asset minification for the v12 static site",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "mathjax-full": "3.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

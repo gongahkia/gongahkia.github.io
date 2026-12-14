@@ -113,9 +113,6 @@ h3 {letter-spacing:-.025em;font-weight:600}
 :root[data-palette="dark"] .intro .intro-writeup h1,
 :root[data-palette="dark"] .intro .intro-writeup p {color:#a8b0a4}
 .intro-writeup a,.writeup-emphasis {color:var(--text)}
-@media (hover:hover) and (pointer:fine) {
-  a[data-external] {cursor:url("assets/cursors/curly-arrow.svg") 27 4,pointer}
-}
 .inline-emoji {font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:.85em;letter-spacing:0;white-space:nowrap;margin-inline:.08em .02em}
 :root[data-emojis="true"] .inline-emoji {display:inline}
 .wave-hand {padding:0;background:none;color:inherit;vertical-align:baseline;appearance:none}

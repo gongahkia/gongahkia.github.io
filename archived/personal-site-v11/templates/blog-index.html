@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set reading_page = true %}
+{% set scene = "writing" %}
 {% block structured_data %}
   <script type="application/ld+json">
   {
@@ -19,13 +20,30 @@
   }
   </script>
 {% endblock %}
+{% block crumbs %}<nav class="crumbs"><a href="{{ root_path }}/" aria-label="back to desk">back</a></nav>{% endblock %}
 {% block content %}
+{% set years = posts|groupby("year")|reverse|list %}
+<section class="desk" aria-labelledby="page-title">
+  <h1 class="hello" id="page-title" data-text="Writing"><span class="hello-text">Writing</span><canvas class="hello-art" aria-hidden="true"></canvas></h1>
+  <div class="desk-stage" data-scene="writing" aria-hidden="true">
+    <div class="desk-frame"><canvas class="desk-canvas px"></canvas><div class="desk-tags"></div></div>
+  </div>
+  <nav class="desk-links" aria-label="Years">
+    <ul>
+      {% for year, items in years %}<li><a data-group="y{{ year }}" href="#y{{ year }}">{{ year }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+</section>
 <article class="reading-content">
-  <h1>Writing</h1>
-  <ul class="reading-list">
-    {% for post in posts %}
-    <li><a href="posts/{{ post.filename }}"><span class="reading-list-title">{{ post.title }}</span><time class="reading-meta" datetime="{{ post.date|iso_date }}">{{ post.date|display_date }}</time></a></li>
-    {% endfor %}
-  </ul>
+  {% for year, items in years %}
+  <section class="list-group" id="y{{ year }}" aria-labelledby="y{{ year }}-title">
+    <div class="list-head"><h2 id="y{{ year }}-title"><span class="chip">{{ year }}</span></h2></div>
+    <ul class="pixel-list">
+      {% for post in items %}
+      <li><a href="posts/{{ post.filename }}"><span class="list-title">{{ post.title }}</span><time class="list-meta" datetime="{{ post.date|iso_date }}">{{ post.date|display_date }}</time></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 </article>
 {% endblock %}

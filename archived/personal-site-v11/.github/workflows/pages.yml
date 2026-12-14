@@ -40,7 +40,7 @@ jobs:
           node-version: "22"
           cache: npm
 
-      - name: Install math renderer
+      - name: Install math renderer and minifier
         run: npm ci --ignore-scripts
 
       - name: Install dependencies

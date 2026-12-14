@@ -1,6 +1,6 @@
 # Version 11 archive
 
-Source snapshot of `c435189488672952efc006cc35605dd00678a43a` before the v12 promotion. All 278 tracked
+Source snapshot of `c82990569a1f04cb259213168c9d3df9dc801f98` before the v12 promotion. All 294 tracked
 production source files are preserved, excluding older archives.
 
 Build from this directory with Python 3.12 and `requirements.txt` installed:
