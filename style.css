@@ -1,6 +1,4 @@
-@font-face{font-family:Fraunces;src:url("fonts/fraunces-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Fraunces;src:url("fonts/fraunces-300.woff2") format("woff2");font-weight:300;font-display:swap}
-/* Inter and Zalando Sans faces are added from fonts/latin/faces.css at build time. */
+/* Fraunces, Inter and Zalando Sans faces are added from fonts/latin/faces.css at build time. */
 
 :root {
   color-scheme:light;
@@ -17,7 +15,13 @@
 :root[data-font="tiempos"] {--body-font:"V11 Tiempos Complete",Georgia,serif;--display-font:var(--body-font)}
 :root[data-font="tiempos-split"] {--body-font:"V11 Tiempos Text","V11 Tiempos Complete",Georgia,serif;--display-font:"V11 Tiempos Headline","V11 Tiempos Complete",Georgia,serif}
 :root[data-palette="white"] {--paper:#fff;--card:#f5f5f5;--panel:#fff;--line:#e5e5e5}
-:root[data-palette="dark"] {--paper:#171c19;--text:#e6e9dd;--secondary:#a8b0a4;--line:#384139;--card:#252e28;--panel:#242c26;--accent:#b5c89b;--accent-soft:#35432f}
+:root[data-palette="dark"] {color-scheme:dark;--paper:#171c19;--text:#e6e9dd;--secondary:#a8b0a4;--line:#384139;--card:#252e28;--panel:#242c26;--accent:#b5c89b;--accent-soft:#35432f}
+/* content.css's dark theme is a cool blue; keep code, tables and rules in this warm palette. */
+:root[data-palette="dark"][data-theme="dark"] {
+  --background:var(--paper);--ink:var(--text);--link:var(--accent);--muted:var(--secondary);--rule:var(--line);
+  --surface:var(--card);--toc-hover:var(--accent-soft);--subtle-text:#c9cebf;--click-text-color:var(--text);
+  --code-background:#1f2621;--code-border:#344036;--codehilite:#1f2621;--shadow:rgb(0 0 0 / 35%);
+}
 :root[data-accent="blue"] {--accent:#315d78;--accent-soft:#e1eaf0}
 :root[data-accent="rust"] {--accent:#944d34;--accent-soft:#f1e4dc}
 :root[data-palette="dark"][data-accent="blue"] {--accent:#a3cbe3;--accent-soft:#293d48}
@@ -253,6 +257,7 @@ h3 {letter-spacing:-.025em;font-weight:600}
   font:400 var(--reading-unit)/1.6 "V11 Tiempos Text","V11 Tiempos Complete",Georgia,serif;
   letter-spacing:normal;color:oklch(14.5% .008 326);
 }
+:root[data-palette="dark"][data-navigation="minimal"] .site-nav {color:var(--text)}
 :root[data-navigation="minimal"] .nav-shell {display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,calc(var(--reading-unit)*33)) minmax(0,1fr);gap:calc(var(--reading-unit)*.563)}
 :root[data-navigation="minimal"] .site-nav nav {font:inherit;gap:calc(var(--reading-unit)*.75)}
 :root[data-navigation="minimal"] .site-nav nav>a {padding:0}
@@ -275,3 +280,30 @@ h3 {letter-spacing:-.025em;font-weight:600}
 @keyframes page-out {to {opacity:0;scale:.985}}
 @keyframes page-in {from {opacity:0;scale:1.015}}
 @keyframes header-in {from {opacity:0;translate:0 -4px}}
+
+/* The pull cord (added by site.js): a ceiling pull switch with a braided cord and a wooden acorn. */
+.pull {position:absolute;top:0;right:0;z-index:30;overflow:hidden;pointer-events:none}
+.pull-art {position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.5px 1.2px rgb(60 45 20 / 22%))}
+.pull-box-body {stroke:#cbc6b8;stroke-width:.75}
+.pull-box-nozzle {fill:#ebe8df;stroke:#c3bdaf;stroke-width:.75}
+.pull-rope-edge,.pull-rope,.pull-rope-twist,.pull-rope-shine {fill:none;stroke-linejoin:round}
+.pull-rope-edge {stroke:#a59d8b;stroke-width:2.8;stroke-linecap:round}
+.pull-rope {stroke:#ece5d6;stroke-width:1.8;stroke-linecap:round}
+.pull-rope-twist {stroke:#d3c9b5;stroke-width:1.8;stroke-dasharray:.55 1.25}
+.pull-rope-shine {stroke:#fffdf8;stroke-width:.55;stroke-opacity:.85;stroke-linecap:round}
+.pull-connector rect {stroke:#6f7378;stroke-width:.5}
+.pull-connector line {stroke:#7d8186;stroke-width:.5}
+.pull-acorn-body {stroke:#4e2c12;stroke-width:.6}
+.pull-acorn-cap {stroke:#3f230d;stroke-width:.6}
+.pull-acorn-neck {stroke:#6f7378;stroke-width:.4}
+.pull-acorn-groove {fill:none;stroke:#5a3417;stroke-opacity:.55;stroke-width:.6}
+.pull-acorn-shine {fill:none;stroke:#fff;stroke-opacity:.4;stroke-width:1.1;stroke-linecap:round}
+.pull-acorn {transition:filter .2s}
+.pull:has(.pull-knob:hover) .pull-acorn,.pull.held .pull-acorn {filter:brightness(1.12)}
+.pull-knob {position:absolute;left:0;top:0;width:44px;height:40px;padding:0;margin:0;border:0;background:none;
+  pointer-events:auto;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.pull.held .pull-knob {cursor:grabbing}
+.pull-knob:focus-visible {outline:2px solid var(--accent);outline-offset:-4px}
+/* With the lights off, the switch box and cord sit in shadow. */
+:root[data-palette="dark"] .pull-box,:root[data-palette="dark"] :is(.pull-rope-edge,.pull-rope,.pull-rope-twist,.pull-rope-shine) {filter:brightness(.72)}
+:root[data-palette="dark"] .pull-art {filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0 / 45%))}
