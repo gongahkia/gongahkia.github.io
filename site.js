@@ -217,16 +217,21 @@
     const defs = svgElement("defs", {});
     const gradient = (id, stops) => {
       const g = svgElement("linearGradient", {id, x1: 0, y1: 0, x2: 1, y2: 0});
-      for (const [offset, color] of stops) g.append(svgElement("stop", {offset, "stop-color": color}));
+      stops.forEach(([offset, color], i) => g.append(svgElement("stop", {offset, "stop-color": color, class: `${id}-${i}`})));
       defs.append(g);
     };
     gradient("pull-wood", [[0, "#7a4b24"], [0.28, "#c58a4e"], [0.45, "#d9a36a"], [0.75, "#a0683a"], [1, "#5e3618"]]);
     gradient("pull-wood-cap", [[0, "#5a3417"], [0.35, "#a4703f"], [1, "#4a2a12"]]);
     gradient("pull-chrome", [[0, "#8d9196"], [0.3, "#f4f5f6"], [0.55, "#babec3"], [1, "#6c7075"]]);
     gradient("pull-box", [[0, "#ffffff"], [0.7, "#f3f1ea"], [1, "#e2ded3"]]);
+    // Shadows are offset copies of each part, not a drop-shadow filter: a filter has to be redrawn
+    // on every frame the cord moves, which makes the swing stutter on phones.
+    const SHADOW = "translate(0.5 1.5)";
     const box = svgElement("g", {class: "pull-box"});
-    box.append(svgElement("rect", {class: "pull-box-body", fill: "url(#pull-box)", x: -14, y: -6, width: 28, height: 16, rx: 3}),
+    box.append(svgElement("rect", {class: "pull-shadow", x: -13.5, y: -4.5, width: 28, height: 16, rx: 3}),
+               svgElement("rect", {class: "pull-box-body", fill: "url(#pull-box)", x: -14, y: -6, width: 28, height: 16, rx: 3}),
                svgElement("rect", {class: "pull-box-nozzle", x: -3.5, y: 9, width: 7, height: 4, rx: 1.5}));
+    const ropeShadow = svgElement("path", {class: "pull-rope-shadow", transform: SHADOW});
     const ropeEdge = svgElement("path", {class: "pull-rope-edge"});
     const rope = svgElement("path", {class: "pull-rope"});
     const ropeTwist = svgElement("path", {class: "pull-rope-twist"});
@@ -234,16 +239,19 @@
     const connector = svgElement("g", {class: "pull-connector"});
     connector.append(svgElement("rect", {fill: "url(#pull-chrome)", x: -2, y: -5, width: 4, height: 10, rx: 2}),
                      svgElement("line", {x1: -2, y1: 0, x2: 2, y2: 0}));
+    const ACORN = "M-3.4 6 C-6.6 7.4 -6.8 15.6 -4.4 18.8 C-2.7 21.2 2.7 21.2 4.4 18.8 C6.8 15.6 6.6 7.4 3.4 6 Z";
+    const acornShadow = svgElement("path", {class: "pull-shadow", d: ACORN});
     const acorn = svgElement("g", {class: "pull-acorn"});
     acorn.append(
       // A turned wooden pull: a collar, then a rounded body with one groove.
-      svgElement("path", {class: "pull-acorn-body", fill: "url(#pull-wood)",
-        d: "M-3.4 6 C-6.6 7.4 -6.8 15.6 -4.4 18.8 C-2.7 21.2 2.7 21.2 4.4 18.8 C6.8 15.6 6.6 7.4 3.4 6 Z"}),
+      svgElement("path", {class: "pull-acorn-body", fill: "url(#pull-wood)", d: ACORN}),
       svgElement("path", {class: "pull-acorn-groove", d: "M-5.3 9.6 Q0 10.8 5.3 9.6"}),
       svgElement("rect", {class: "pull-acorn-cap", fill: "url(#pull-wood-cap)", x: -3.8, y: 1.6, width: 7.6, height: 5, rx: 2.2}),
       svgElement("rect", {class: "pull-acorn-neck", fill: "url(#pull-chrome)", x: -1.5, y: -1, width: 3, height: 3, rx: 1}),
-      svgElement("path", {class: "pull-acorn-shine", d: "M-3.6 11.5 C-4 14 -3.6 16.2 -2.4 17.8"}));
-    art.append(defs, box, ropeEdge, rope, ropeTwist, ropeShine, connector, acorn);
+      svgElement("path", {class: "pull-acorn-shine", d: "M-3.6 11.5 C-4 14 -3.6 16.2 -2.4 17.8"}),
+      // Lit on hover and while held: a pale overlay, cheaper to redraw than a brightness filter.
+      svgElement("path", {class: "pull-acorn-glow", d: ACORN}));
+    art.append(defs, box, ropeShadow, acornShadow, ropeEdge, rope, ropeTwist, ropeShine, connector, acorn);
     const knob = document.createElement("button");
     knob.className = "pull-knob";
     knob.type = "button";
@@ -253,7 +261,7 @@
 
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
     const C = {pts: [], n: 14, seg: 0, ext: 0, extV: 0, held: null, dragged: false, clicked: false,
-               raf: 0, last: 0, acc: 0, calm: 0, w: 0, h: 0, mx: 0, my: 0};
+               raf: 0, last: 0, acc: 0, calm: 0, w: 0, h: 0, mx: 0, my: 0, phone: false, grav: 0};
     const PULL_AT = 26, MAX_EXT = 40, GRAV = 1500, STEP = 1 / 120;
 
     function toggleLights() {
@@ -267,6 +275,10 @@
 
     function layoutCord(swingIn) {
       const phone = window.innerWidth < 640, length = phone ? 44 : 92;
+      C.phone = phone;
+      // A pendulum's pace depends on its length over gravity: scaling gravity with the length
+      // gives the short phone cord the same unhurried swing as the desktop one.
+      C.grav = GRAV * length / 92;
       // Wide enough that the cord, stretched as far as it goes, can't swing past the left edge.
       C.w = phone ? 140 : 240;
       C.h = length + MAX_EXT + 60;
@@ -305,7 +317,7 @@
         if (i === C.n && C.held) { p.px = p.x; p.py = p.y; p.x = C.held.x; p.y = C.held.y; continue; }
         const vx = (p.x - p.px) * 0.992, vy = (p.y - p.py) * 0.992;
         p.px = p.x; p.py = p.y;
-        p.x += vx; p.y += vy + GRAV * STEP * STEP;
+        p.x += vx; p.y += vy + C.grav * STEP * STEP;
         moved = Math.max(moved, Math.abs(vx) + Math.abs(vy));
       }
       const seg = C.seg + C.ext / C.n;
@@ -322,8 +334,11 @@
       return moved + Math.abs(C.extV) * STEP + Math.abs(C.ext) * 0.05;
     }
 
-    function drawCord() {
-      const pts = C.pts, f = v => v.toFixed(2);
+    // alpha blends the last two physics steps by how far the clock is between them, so motion is
+    // even whatever the screen's refresh rate, instead of stepping 1 or 2 physics steps a frame.
+    function drawCord(alpha = 1) {
+      const pts = C.pts.map(p => ({x: p.px + (p.x - p.px) * alpha, y: p.py + (p.y - p.py) * alpha}));
+      const f = v => v.toFixed(2);
       // A smooth line through the rope's points: curves to each midpoint, then to the end.
       let d = `M${f(pts[0].x)} ${f(pts[0].y)}`;
       for (let i = 1; i < C.n; i += 1) {
@@ -331,12 +346,13 @@
       }
       const end = pts[C.n], before = pts[C.n - 1];
       d += ` L${f(end.x)} ${f(end.y)}`;
-      for (const path of [ropeEdge, rope, ropeTwist, ropeShine]) path.setAttribute("d", d);
+      for (const path of [ropeShadow, ropeEdge, rope, ropeTwist, ropeShine]) path.setAttribute("d", d);
       // The connector sits halfway down and the acorn hangs from the end, each in line with the cord.
       const along = (a, b) => (Math.atan2(b.x - a.x, b.y - a.y) * -180 / Math.PI).toFixed(1);
       const m = C.n >> 1, mid = pts[m];
       connector.setAttribute("transform", `translate(${f(mid.x)} ${f(mid.y)}) rotate(${along(pts[m - 1], pts[m + 1])})`);
       acorn.setAttribute("transform", `translate(${f(end.x)} ${f(end.y)}) rotate(${along(before, end)})`);
+      acornShadow.setAttribute("transform", `translate(${f(end.x + 0.5)} ${f(end.y + 1.5)}) rotate(${along(before, end)})`);
       knob.style.transform = `translate(${Math.round(end.x - 22)}px,${Math.round(end.y - 8)}px)`;
     }
 
@@ -348,12 +364,43 @@
       C.acc += dt;
       let motion = 0;
       while (C.acc >= STEP) { motion = Math.max(motion, stepCord()); C.acc -= STEP; }
-      drawCord();
+      drawCord(C.acc / STEP);
       // Sleep once the cord has settled.
       C.calm = motion < 0.02 && !C.held ? C.calm + 1 : 0;
       if (C.calm < 30) C.raf = requestAnimationFrame(cordTick); else C.last = 0;
     }
     const wakeCord = () => { C.calm = 0; if (!C.raf) C.raf = requestAnimationFrame(cordTick); };
+
+    // The swing carries across pages and reloads: leaving saves the cord's motion for this tab, and
+    // the next page picks it up and plays on the time it spent loading, as if it never stopped.
+    const CORD_KEY = "cord";
+    function saveCord() {
+      if (reduceMotion.matches || !C.pts.length) return;
+      const r = v => Math.round(v * 100) / 100;
+      try {
+        sessionStorage.setItem(CORD_KEY, JSON.stringify({
+          t: Date.now(), phone: C.phone, ext: r(C.ext), extV: r(C.extV), clicked: C.clicked,
+          pts: C.pts.map(p => [r(p.x - C.mx), r(p.y - C.my), r(p.px - C.mx), r(p.py - C.my)]),
+        }));
+      } catch (_) { /* storage off: each page starts the cord afresh. */ }
+    }
+    function restoreCord() {
+      if (reduceMotion.matches) return false;
+      let saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem(CORD_KEY)); } catch (_) { return false; }
+      // The phone and desktop cords differ in length, so only the same kind carries over.
+      if (!saved || saved.phone !== C.phone || !Array.isArray(saved.pts) || saved.pts.length !== C.n + 1) return false;
+      saved.pts.forEach(([x, y, px, py], i) => Object.assign(C.pts[i], {x: x + C.mx, y: y + C.my, px: px + C.mx, py: py + C.my}));
+      C.ext = saved.ext || 0; C.extV = saved.extV || 0; C.clicked = Boolean(saved.clicked);
+      C.held = null; C.last = 0; C.acc = 0;
+      // Play on through the time between pages (up to a few seconds, by when it has all but settled).
+      const steps = Math.round(clamp((Date.now() - saved.t) / 1000, 0, 4) / STEP);
+      for (let i = 0; i < steps; i += 1) stepCord();
+      return true;
+    }
+    window.addEventListener("pageswap", saveCord);
+    window.addEventListener("pagehide", saveCord);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) saveCord(); });
 
     // Dragging the pull moves the end of the cord; a tap, a click or the keyboard gives it a short tug.
     let suppressClick = false;
@@ -414,11 +461,13 @@
       const stored = storedLights();
       if (stored) { lightsOn = stored !== "off"; showLights(); }
       knob.setAttribute("aria-pressed", String(lightsOn));
+      // Back to this page: pick the swing up from the page just left.
+      if (restoreCord()) { drawCord(); wakeCord(); }
     });
     knob.setAttribute("aria-pressed", String(lightsOn));
+    // The first page of a visit drops the cord in; every page after carries on its swing.
     layoutCord(!reduceMotion.matches);
-    drawCord();
-    window.setTimeout(wakeCord, 250);
+    if (restoreCord()) { drawCord(); wakeCord(); } else { drawCord(); window.setTimeout(wakeCord, 250); }
 
     const year = document.querySelector("#current-year");
     if (year) year.textContent = new Date().getFullYear();
