@@ -1,13 +1,13 @@
 ---
-slug: hot-cross-buns
-title: "Hot Cross Buns"
+slug: bag-of-noids
+title: "Bag of Noids"
 date: "May 2026"
 summary: "One General-purpose, Local AI Agent for Everything"
-href: "https://github.com/gongahkia/hot-cross-buns"
+href: "https://github.com/gongahkia/bag-of-noids"
 order: 1
 ---
 
-Thoroughly inspired by [@0xSero](https://x.com/0xSero), `Hot Cross Buns` was the first project where I thoroughly owned, iterated on and agonised over every layer of the project. Between owning the systems *(model steering, backend, fault tolerance, optimization)*, product *(UI/UX and frontend)*, and infra *(deployment, observability)*, I've gained so much from working on `Hot Cross Buns` and I'll always be grateful for the opportunity.
+Thoroughly inspired by [@0xSero](https://x.com/0xSero), `Bag of Noids` was the first project where I thoroughly owned, iterated on and agonised over every layer of the project. Between owning the systems *(model steering, backend, fault tolerance, optimization)*, product *(UI/UX and frontend)*, and infra *(deployment, observability)*, I've gained so much from working on `Bag of Noids` and I'll always be grateful for the opportunity.
 
 My main takeaway from building it out was that thinking about software is the easy part (probably only about 35%) of the overall work. The real work is talking to users, getting formal *(and informal)* feedback, and working towards something people will actually use. Nothing is quite as humbling as watching a real person stumble around your app unguided, but I guess that's what it takes to build software for humans.
 
