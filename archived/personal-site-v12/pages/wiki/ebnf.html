@@ -1,0 +1,23 @@
+<p>Extended Backus-Naur Form is a notation <em>(metalanguage)</em> used to define a programming language's syntax.</p>
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="cm">(* ---------- QUICKSTART ---------- *)</span>
+    <span class="cm">(* every widely used programming language today has an .ebnf file as universally-understandable documentation to describe language grammer *)</span>
+    <span class="cm">(* ebnf syntax shares many similarities with regular expressions *)</span>
+    <span class="cm">(* ::= =&gt; definition operator that functions similarly to the assignment operator in other languages *)</span>
+    <span class="cm">(* | =&gt; alternative operator that functions similarly to the or operator *)</span>
+    <span class="cm">(* * =&gt; repetition operator for ZERO or MORE instances of a specified clause *)</span>
+    <span class="cm">(* + =&gt; repetition operator for ONE or MORE instances of a specified clause *)</span>
+    <span class="cm">(* ? =&gt; repetition operator for ZERO or ONE instances of a specified clause *)</span>
+    <span class="cm">(* () =&gt; grouping operator to specify the order of operations *)</span>
+    <span class="cm">(* .. =&gt; range operator to denote the full range of characters between the specified start and stop point *)</span>
+
+<span class="k">expression </span><span class="err">::</span><span class="o">=</span> <span class="k">term </span><span class="p">|</span> <span class="k">term </span><span class="p">(</span><span class="s1">'+'</span> <span class="p">|</span> <span class="s1">'-'</span><span class="p">)</span> <span class="k">expression</span>
+<span class="k">term </span><span class="err">::=</span> <span class="k">factor </span><span class="p">|</span> <span class="k">factor </span><span class="s1">'*'</span> <span class="k">term</span>
+<span class="k">factor </span><span class="err">::=</span> <span class="s1">'('</span> <span class="k">expression </span><span class="s1">')'</span> <span class="p">|</span> <span class="k">number</span>
+<span class="k">number </span><span class="err">::=</span> <span class="s2">"0"</span> <span class="p">.</span><span class="err">.</span> <span class="err">"9"</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.freecodecamp.org/news/what-are-bnf-and-ebnf/">ebnf extended syntax</a></li>
+</ul>

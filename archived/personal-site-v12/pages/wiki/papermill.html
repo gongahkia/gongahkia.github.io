@@ -1,0 +1,121 @@
+<p>If Jupyter notebooks were functions.</p>
+<h2>Introduction</h2>
+<ul>
+<li>Python library</li>
+<li>CLI tool</li>
+<li>tool for parameterizing and executing of Jupyter Notebooks programatically</li>
+<li>affords the easy replacement of inputs, which allows the reexecution of Jupyter notebooks with different parameters</li>
+<li>used for batch processing, pipeline automation, and report generation</li>
+<li>transpilation outputs include</li>
+<li><code>.ipynb</code> <em>(Jupyter notebooks)</em>: native Jupyter notebook format that allows execution of cells and evaluation of results</li>
+<li><code>.html</code> <em>(HTML)</em> : web-friendly format for viewing executed notebooks in the browser</li>
+<li><code>.pdf</code> <em>(PDF)</em> : universal printable document format of the executed notebook for formal reports</li>
+<li><code>.md</code> <em>(Markdown)</em>: markdown format for simpler text-based documentation and inclusion in Markdown-based systems</li>
+<li><code>.tex</code> <em>(LaTeX)</em> : LaTeX format for high-quality typesetting of academic documents</li>
+</ul>
+<h2>Quickstart</h2>
+<p>A sample Python file that uses Papermill will look like this.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">papermill</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pm</span>
+
+<span class="c1"># define input and output Jupyter notebook paths</span>
+<span class="n">input_notebook</span> <span class="o">=</span> <span class="s1">'input_notebook.ipynb'</span>
+<span class="n">output_notebook</span> <span class="o">=</span> <span class="s1">'output_notebook.ipynb'</span>
+
+<span class="c1"># define parameters to inject into the Jupyter notebook</span>
+<span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'param1'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="s1">'param2'</span><span class="p">:</span> <span class="s1">'some_value'</span>
+<span class="p">}</span>
+
+<span class="c1"># execute the Jupyter notebook with the provided parameters</span>
+<span class="n">pm</span><span class="o">.</span><span class="n">execute_notebook</span><span class="p">(</span>
+    <span class="n">input_path</span><span class="o">=</span><span class="n">input_notebook</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">output_notebook</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<p>Then the sample Jupyter notebook which will be executed via Papermill will look like this.</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+    <span class="s2">"cells"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"cell_type"</span><span class="p">:</span> <span class="s2">"code"</span><span class="p">,</span>
+            <span class="s2">"execution_count"</span><span class="p">:</span> <span class="n">null</span><span class="p">,</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"a1b2c3d4"</span><span class="p">,</span>
+            <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"outputs"</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s2">"source"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">"import papermill as pm</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"import matplotlib.pyplot as plt</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"import numpy as np</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"# Define parameters</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"param1 = 10</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"param2 = 'some_value'</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"# Display the parameters</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"print(f'Parameter 1: </span><span class="si">{param1}</span><span class="s2">')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"print(f'Parameter 2: </span><span class="si">{param2}</span><span class="s2">')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"# Generate some data</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"x = np.linspace(0, 10, 100)</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"y = param1 * np.sin(x)</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"# Create a plot</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.figure(figsize=(10, 6))</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.plot(x, y, label=f'Sin curve with param1=</span><span class="si">{param1}</span><span class="s2">')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.xlabel('x')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.ylabel('y')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.title('Plot of y = param1 * sin(x)')</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.legend()</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.grid(True)</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"plt.show()"</span>
+            <span class="p">]</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+            <span class="s2">"cell_type"</span><span class="p">:</span> <span class="s2">"markdown"</span><span class="p">,</span>
+            <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"source"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">"# Analysis</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"This notebook demonstrates the use of Papermill to parameterize and execute a Jupyter notebook. The parameters `param1` and `param2` are injected into the notebook, affecting the output. The plot above shows the effect of `param1` on the sine curve."</span>
+            <span class="p">]</span>
+        <span class="p">}</span>
+    <span class="p">],</span>
+    <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"kernelspec"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"display_name"</span><span class="p">:</span> <span class="s2">"Python 3"</span><span class="p">,</span>
+            <span class="s2">"language"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"python3"</span>
+        <span class="p">},</span>
+        <span class="s2">"language_info"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"codemirror_mode"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ipython"</span><span class="p">,</span>
+                <span class="s2">"version"</span><span class="p">:</span> <span class="mi">3</span>
+            <span class="p">},</span>
+            <span class="s2">"file_extension"</span><span class="p">:</span> <span class="s2">".py"</span><span class="p">,</span>
+            <span class="s2">"mimetype"</span><span class="p">:</span> <span class="s2">"text/x-python"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
+            <span class="s2">"nbconvert_exporter"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
+            <span class="s2">"pygments_lexer"</span><span class="p">:</span> <span class="s2">"ipython3"</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"3.8.5"</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">"nbformat"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="s2">"nbformat_minor"</span><span class="p">:</span> <span class="mi">4</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://papermill.io/#why-papermill">papermill.io</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/nteract/papermill">papermill</a> Github repository</li>
+<li><a target="_blank" rel="noopener" href="https://papermill.readthedocs.io/en/latest/">Papermill documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://towardsdatascience.com/introduction-to-papermill-2c61f66bea30">Introduction to Papermill</a> by Gabriel dos Santos Gonçalves</li>
+<li><a target="_blank" rel="noopener" href="https://medium.com/y-data-stories/automating-jupyter-notebooks-with-papermill-4b8543ece92f">Automating Jupyter notebooks with Papermill</a> by Gleb Ivashkevich</li>
+<li><a target="_blank" rel="noopener" href="https://docs.nersc.gov/jobs/workflow/papermill/">Papermill strengths and weaknesses</a> by National Energy Research Scientific Computing Center</li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/3FmBJ847_y8?si=qzoQtZlfx4vbwxJD">Notebooks as Functions with Papermill | Netflix</a> by Data Council</li>
+<li><a target="_blank" rel="noopener" href="https://jupyter.org/">jupyter.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.jupyter.org/en/latest/">Jupyter notebook documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/jupyter/nbconvert">nbconvert</a></li>
+</ul>

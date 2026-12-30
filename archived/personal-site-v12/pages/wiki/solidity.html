@@ -1,0 +1,226 @@
+<p>High-level programming language for writing smart contracts on the Ethereum blockchain.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- COMMENT ----------</span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is a</span>
+<span class="cm">multi-line</span>
+<span class="cm">comment</span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- PRINT ----------</span>
+<span class="w">    </span><span class="c1">// console.log() =&gt; prints a string to the console, requires importing console from hardhat</span>
+<span class="w">    </span><span class="c1">// emit =&gt; emits events that can be logged by external applications</span>
+
+<span class="kt">import</span><span class="w"> </span><span class="s2">"hardhat/console.sol"</span><span class="p">;</span>
+
+console<span class="p">.</span>log<span class="p">(</span><span class="s2">"this prints to the console during development"</span><span class="p">);</span>
+console<span class="p">.</span>log<span class="p">(</span><span class="s2">"value:"</span><span class="p">,</span><span class="w"> </span><span class="m m-Decimal">42</span><span class="p">);</span><span class="w"> </span><span class="c1">// prints with value</span>
+
+<span class="c1">// Event declaration and emission for production logging</span>
+<span class="kt">event</span><span class="w"> </span><span class="nv">LogMessage</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="nv">message</span><span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">value</span><span class="p">);</span>
+emit<span class="w"> </span>LogMessage<span class="p">(</span><span class="s2">"Transaction completed"</span><span class="p">,</span><span class="w"> </span><span class="m m-Decimal">100</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- QUICKSTART ----------</span>
+<span class="w">    </span><span class="c1">// Solidity is a curly-bracket language similar to JavaScript and C++</span>
+<span class="w">    </span><span class="c1">// all smart contracts must specify SPDX license and pragma version</span>
+<span class="w">    </span><span class="c1">// contract =&gt; declares a smart contract, similar to a class in OOP languages</span>
+<span class="w">    </span><span class="c1">// constructor =&gt; initializes contract state when deployed</span>
+<span class="w">    </span><span class="c1">// payable =&gt; allows functions to receive Ether</span>
+<span class="w">    </span><span class="c1">// view =&gt; functions that read state without modifying it</span>
+<span class="w">    </span><span class="c1">// pure =&gt; functions that don't read or modify state</span>
+
+<span class="c1">// SPDX-License-Identifier: MIT</span>
+<span class="k">pragma solidity</span><span class="w"> </span><span class="o">^</span><span class="k">0.8.0</span><span class="p">;</span>
+
+<span class="k">contract</span><span class="w"> </span><span class="ni">SimpleContract</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint256</span><span class="w"> </span><span class="k">public </span><span class="nv">value</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">constructor</span><span class="p">(</span><span class="kt">uint256</span><span class="w"> </span><span class="nv">_initialValue</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span>value<span class="w"> </span><span class="o">=</span><span class="w"> </span>_initialValue<span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- TYPE ----------</span>
+<span class="w">    </span><span class="c1">// bool =&gt; true, false</span>
+<span class="w">    </span><span class="c1">// uint =&gt; unsigned integer, uint8 to uint256 (in steps of 8)</span>
+<span class="w">    </span><span class="c1">// int =&gt; signed integer, int8 to int256 (in steps of 8)</span>
+<span class="w">    </span><span class="c1">// address =&gt; Ethereum address (20 bytes)</span>
+<span class="w">    </span><span class="c1">// bytes =&gt; dynamic byte array</span>
+<span class="w">    </span><span class="c1">// bytesN =&gt; fixed-size byte array, bytes1 to bytes32</span>
+<span class="w">    </span><span class="c1">// string =&gt; dynamic UTF-8 string</span>
+<span class="w">    </span><span class="c1">// enum =&gt; user-defined type with finite set of values</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="k">public </span><span class="nv">isActive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">true</span><span class="p">;</span>
+<span class="kt">uint256</span><span class="w"> </span><span class="k">public </span><span class="nv">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m m-Decimal">1000</span><span class="p">;</span>
+<span class="kt">int256</span><span class="w"> </span><span class="k">public </span><span class="nv">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m m-Decimal">10</span><span class="p">;</span>
+<span class="kt">address</span><span class="w"> </span><span class="k">public </span><span class="nv">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1234567890123456789012345678901234567890</span><span class="p">;</span>
+<span class="kt">bytes32</span><span class="w"> </span><span class="k">public </span><span class="nv">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0x1234..."</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="k">public </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MyContract"</span><span class="p">;</span>
+
+<span class="kt">enum</span><span class="w"> </span><span class="nv">Status</span><span class="w"> </span><span class="p">{</span><span class="w"> </span>Pending<span class="p">,</span><span class="w"> </span>Active<span class="p">,</span><span class="w"> </span>Inactive<span class="w"> </span><span class="p">}</span>
+Status<span class="w"> </span><span class="kt">public</span><span class="w"> </span>currentStatus<span class="w"> </span><span class="o">=</span><span class="w"> </span>Status<span class="p">.</span>Pending<span class="p">;</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- OPERATOR ----------</span>
+
+<span class="c1">// ARITHMETIC OPERATORS</span>
+<span class="w">    </span><span class="c1">// + =&gt; addition</span>
+<span class="w">    </span><span class="c1">// - =&gt; subtraction  </span>
+<span class="w">    </span><span class="c1">// * =&gt; multiplication</span>
+<span class="w">    </span><span class="c1">// / =&gt; division</span>
+<span class="w">    </span><span class="c1">// % =&gt; modulo</span>
+<span class="w">    </span><span class="c1">// ** =&gt; exponentiation</span>
+
+<span class="c1">// COMPARISON OPERATORS</span>
+<span class="w">    </span><span class="c1">// == =&gt; equality</span>
+<span class="w">    </span><span class="c1">// != =&gt; inequality</span>
+<span class="w">    </span><span class="c1">//  = =&gt; comparison operators</span>
+
+<span class="c1">// LOGICAL OPERATORS</span>
+<span class="w">    </span><span class="c1">// &amp;&amp; =&gt; logical and</span>
+<span class="w">    </span><span class="c1">// || =&gt; logical or</span>
+<span class="w">    </span><span class="c1">// ! =&gt; logical not</span>
+
+<span class="c1">// BITWISE OPERATORS</span>
+<span class="w">    </span><span class="c1">// &amp; =&gt; bitwise and</span>
+<span class="w">    </span><span class="c1">// | =&gt; bitwise or</span>
+<span class="w">    </span><span class="c1">// ^ =&gt; bitwise xor</span>
+<span class="w">    </span><span class="c1">// ~ =&gt; bitwise not</span>
+<span class="w">    </span><span class="c1">// &gt; =&gt; left and right shift</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- CONTROL STRUCTURE ----------</span>
+
+<span class="c1">// CONDITIONALS</span>
+
+<span class="c1">// IF ELSE IF ELSE</span>
+<span class="kt">uint256</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m m-Decimal">10</span><span class="p">;</span>
+<span class="kt">if</span><span class="w"> </span><span class="p">(</span>x<span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m m-Decimal">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// execute if x &gt; 10</span>
+<span class="p">}</span><span class="w"> </span><span class="kt">else</span><span class="w"> </span><span class="kt">if</span><span class="w"> </span><span class="p">(</span>x<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m m-Decimal">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// execute if x equals 10</span>
+<span class="p">}</span><span class="w"> </span><span class="kt">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// execute if x  validates conditions and reverts with error message if false</span>
+<span class="w">    </span><span class="c1">// assert() =&gt; checks for internal errors, should never fail</span>
+<span class="w">    </span><span class="c1">// revert() =&gt; unconditionally reverts with error message</span>
+
+<span class="kt">require</span><span class="p">(</span><span class="k">msg.value</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m m-Decimal">0</span><span class="p">,</span><span class="w"> </span><span class="s2">"Must send Ether"</span><span class="p">);</span>
+assert<span class="p">(</span>balance<span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span>amount<span class="p">);</span>
+revert<span class="p">(</span><span class="s2">"Custom error message"</span><span class="p">);</span>
+
+<span class="c1">// LOOPS</span>
+
+<span class="c1">// FOR LOOPS</span>
+<span class="kt">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint256</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m m-Decimal">0</span><span class="p">;</span><span class="w"> </span>i<span class="w">  </span><span class="m m-Decimal">0</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- DATA STRUCTURE ----------</span>
+
+<span class="c1">// ARRAYS</span>
+<span class="w">    </span><span class="c1">// dynamic arrays can change size</span>
+<span class="w">    </span><span class="c1">// fixed arrays have predetermined size</span>
+<span class="w">    </span><span class="c1">// [] =&gt; declares dynamic array</span>
+<span class="w">    </span><span class="c1">// [n] =&gt; declares fixed array of size n</span>
+
+<span class="kt">uint256</span><span class="p">[]</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>dynamicArray<span class="p">;</span>
+<span class="kt">uint256</span><span class="w"> </span><span class="k">public </span><span class="nv">fixedArray</span><span class="p">;[</span><span class="m m-Decimal">9</span><span class="p">]</span>
+
+<span class="c1">// MAPPINGS</span>
+<span class="w">    </span><span class="c1">// mapping() =&gt; creates key-value store</span>
+<span class="w">    </span><span class="c1">// mappings are not iterable by default</span>
+
+<span class="kt">mapping</span><span class="p">(</span><span class="kt">address</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kt">uint256</span><span class="p">)</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>balances<span class="p">;</span>
+<span class="kt">mapping</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>permissions<span class="p">;</span>
+
+<span class="c1">// STRUCTS</span>
+<span class="w">    </span><span class="c1">// struct =&gt; creates custom data type with multiple fields</span>
+
+<span class="kt">struct</span><span class="w"> </span><span class="nv">User</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="nv">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">age</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nv">isActive</span><span class="p">;</span>
+<span class="p">}</span>
+
+User<span class="w"> </span><span class="kt">public</span><span class="w"> </span>user<span class="w"> </span><span class="o">=</span><span class="w"> </span>User<span class="p">(</span><span class="s2">"Alice"</span><span class="p">,</span><span class="w"> </span><span class="m m-Decimal">25</span><span class="p">,</span><span class="w"> </span><span class="kt">true</span><span class="p">);</span>
+
+<span class="c1">// ENUMS</span>
+<span class="w">    </span><span class="c1">// enum =&gt; creates type with finite set of named values</span>
+
+<span class="kt">enum</span><span class="w"> </span><span class="nv">OrderStatus</span><span class="w"> </span><span class="p">{</span><span class="w"> </span>Created<span class="p">,</span><span class="w"> </span>Paid<span class="p">,</span><span class="w"> </span>Shipped<span class="p">,</span><span class="w"> </span>Delivered<span class="w"> </span><span class="p">}</span>
+OrderStatus<span class="w"> </span><span class="kt">public</span><span class="w"> </span>status<span class="w"> </span><span class="o">=</span><span class="w"> </span>OrderStatus<span class="p">.</span>Created<span class="p">;</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- FUNCTION ----------</span>
+<span class="w">    </span><span class="c1">// function =&gt; declares a function</span>
+<span class="w">    </span><span class="c1">// public/private/internal/external =&gt; visibility modifiers</span>
+<span class="w">    </span><span class="c1">// view =&gt; function reads state but doesn't modify it</span>
+<span class="w">    </span><span class="c1">// pure =&gt; function doesn't read or modify state</span>
+<span class="w">    </span><span class="c1">// payable =&gt; function can receive Ether</span>
+<span class="w">    </span><span class="c1">// returns =&gt; specifies return types</span>
+
+<span class="c1">// BASIC FUNCTION</span>
+<span class="kt">function</span><span class="w"> </span><span class="nv">add</span><span class="p">(</span><span class="kt">uint256</span><span class="w"> </span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>pure<span class="w"> </span><span class="kt">returns</span><span class="w"> </span><span class="p">(</span><span class="kt">uint256</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">return</span><span class="w"> </span>a<span class="w"> </span><span class="o">+</span><span class="w"> </span>b<span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// PAYABLE FUNCTION</span>
+<span class="kt">function</span><span class="w"> </span><span class="nv">deposit</span><span class="p">()</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span><span class="kt">payable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>balances<span class="p">[</span><span class="k">msg.sender</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">msg.value</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// VIEW FUNCTION</span>
+<span class="kt">function</span><span class="w"> </span><span class="nv">getBalance</span><span class="p">(</span><span class="kt">address</span><span class="w"> </span><span class="nv">user</span><span class="p">)</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>view<span class="w"> </span><span class="kt">returns</span><span class="w"> </span><span class="p">(</span><span class="kt">uint256</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">return</span><span class="w"> </span>balances<span class="p">[</span>user<span class="p">];</span>
+<span class="p">}</span>
+
+<span class="c1">// MODIFIERS</span>
+<span class="w">    </span><span class="c1">// modifier =&gt; reusable code that can modify function behavior</span>
+
+<span class="kt">modifier</span><span class="w"> </span>onlyOwner<span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">require</span><span class="p">(</span><span class="k">msg.sender</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>owner<span class="p">,</span><span class="w"> </span><span class="s2">"Not the owner"</span><span class="p">);</span>
+<span class="w">    </span>_<span class="p">;</span><span class="w"> </span><span class="c1">// placeholder for function body</span>
+<span class="p">}</span>
+
+<span class="kt">function</span><span class="w"> </span><span class="nv">sensitiveFunction</span><span class="p">()</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span>onlyOwner<span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// only owner can call this</span>
+<span class="p">}</span>
+
+<span class="c1">// EVENTS</span>
+<span class="w">    </span><span class="c1">// event =&gt; declares an event for logging</span>
+<span class="w">    </span><span class="c1">// emit =&gt; triggers an event</span>
+
+<span class="kt">event</span><span class="w"> </span><span class="nv">Transfer</span><span class="p">(</span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>from<span class="p">,</span><span class="w"> </span><span class="kt">address</span><span class="w"> </span><span class="nv">indexed</span><span class="w"> </span>to<span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">value</span><span class="p">);</span>
+
+<span class="kt">function</span><span class="w"> </span><span class="nv">transfer</span><span class="p">(</span><span class="kt">address</span><span class="w"> </span><span class="nv">to</span><span class="p">,</span><span class="w"> </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">amount</span><span class="p">)</span><span class="w"> </span><span class="kt">public</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span>emit<span class="w"> </span>Transfer<span class="p">(</span><span class="k">msg.sender</span><span class="p">,</span><span class="w"> </span>to<span class="p">,</span><span class="w"> </span>amount<span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>inheritance</li>
+<li>interfaces</li>
+<li>libraries</li>
+<li>fallback functions</li>
+<li>receive functions</li>
+<li>gas optimization</li>
+<li>security patterns</li>
+<li><a target="_blank" rel="noopener" href="https://docs.soliditylang.org/">solidity documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/solidity/">learn solidity in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://solidity-by-example.org/">solidity by example</a></li>
+<li><a target="_blank" rel="noopener" href="https://ethereum.org/en/developers/">ethereum development</a></li>
+<li><a target="_blank" rel="noopener" href="https://remix.ethereum.org/">remix IDE</a></li>
+</ul>

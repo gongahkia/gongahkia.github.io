@@ -1,0 +1,289 @@
+<p>JavaScript with type safety.</p>
+<h2>Installation and Usage</h2>
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="o">----------</span><span class="w"> </span><span class="nx">INSTALLATION</span><span class="w"> </span><span class="o">----------</span>
+<span class="w">    </span><span class="err">#</span><span class="w"> </span><span class="nx">always</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">local</span><span class="w"> </span><span class="nx">dependancy</span>
+
+<span class="nx">npm</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="o">--</span><span class="nx">save</span><span class="o">-</span><span class="nx">dev</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">installs</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">local</span><span class="w"> </span><span class="nx">dependancy</span><span class="w"> </span><span class="nx">within</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">project</span><span class="w"> </span><span class="nx">directory</span>
+<span class="nx">npx</span><span class="w"> </span><span class="nx">tsc</span><span class="w"> </span><span class="o">--</span><span class="nx">init</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">initializes</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">tsconfig</span><span class="p">.</span><span class="nx">json</span><span class="w"> </span><span class="nx">file</span>
+
+<span class="err">#</span><span class="w"> </span><span class="o">----------</span><span class="w"> </span><span class="nx">USAGE</span><span class="w"> </span><span class="o">----------</span>
+
+<span class="nx">npx</span><span class="w"> </span><span class="nx">tsc</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">transpiles</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">javascript</span>
+<span class="nx">npx</span><span class="w"> </span><span class="nx">tsc</span><span class="w"> </span><span class="o">-</span><span class="nx">w</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">puts</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="nx">compiler</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">watchmode</span><span class="w"> </span><span class="nx">and</span><span class="w"> </span><span class="nx">it</span><span class="w"> </span><span class="nx">will</span><span class="w"> </span><span class="nx">recompile</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">typescript</span><span class="w"> </span><span class="nx">project</span><span class="w"> </span><span class="nx">whenever</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">change</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">detected</span>
+<span class="nx">node</span><span class="w"> </span><span class="nx">helloWorld</span><span class="p">.</span><span class="nx">js</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">node</span><span class="w"> </span><span class="nx">runs</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">compiled</span><span class="w"> </span><span class="nx">javascript</span><span class="w"> </span><span class="nx">file</span>
+</code></pre></div>
+
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- COMMENT ----------</span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is </span>
+<span class="cm">a multi-line</span>
+<span class="cm">comment</span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- PRINT ----------</span>
+<span class="w">    </span><span class="c1">// console.log =&gt; prints a string to the stdout and appends a newline to the output</span>
+<span class="w">    </span><span class="c1">// process.stdout.write() =&gt; prints a string to the stdout and does not include a newline</span>
+
+<span class="nx">process</span><span class="p">.</span><span class="nx">stdout</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="s2">"this does not include a newline by default and we must explicitly specify it\n"</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"this prints to the stdout and automatically includes a newline"</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- QUICKSTART ----------</span>
+<span class="w">    </span><span class="c1">// let =&gt; declares and creates a variable with a mutable value, whose value can be reassigned after initial assignment</span>
+<span class="w">    </span><span class="c1">// const =&gt; declares and creates a constant with an immutable value, whose value cannot be reassigned after initial assignment</span>
+<span class="w">    </span><span class="c1">// : =&gt; used to specify the type of a variable or constant upon declaration</span>
+
+<span class="c1">// ---------- CALLING API ----------</span>
+<span class="w">    </span><span class="c1">// await fetch() =&gt; fetches a specified url and waits for the values stored at said url to be determined prior to advancing with the code</span>
+<span class="w">    </span><span class="c1">// await response.json() =&gt; parses the retrieved data as a typescript object, similarly waits for values to be read in as an object before proceeding</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">getData</span><span class="w"> </span><span class="p">(</span><span class="nx">targetUrl</span><span class="o">:</span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">targetUrl</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- TYPE ----------</span>
+<span class="w">    </span><span class="c1">// typescript can infer datatypes, but it is good practice to declare them for readibility</span>
+<span class="w">    </span><span class="c1">// typeof =&gt; returns the datatype of the specified value</span>
+<span class="w">    </span><span class="c1">// string =&gt; declared with "" double quotation marks</span>
+<span class="w">    </span><span class="c1">// number =&gt; covers int, float and double </span>
+<span class="w">    </span><span class="c1">// boolean =&gt; true, false</span>
+<span class="w">    </span><span class="c1">// any =&gt; flexible datatype that ignores type checking for the specified value</span>
+<span class="w">    </span><span class="c1">// null, undefined =&gt; special value representing absence of a value</span>
+<span class="w">    </span><span class="c1">// | =&gt; declares and creates a union datatype with the | pipe separating each possible type, a variable with multiple possible datatypes with different behaviours for each</span>
+<span class="w">        </span><span class="c1">// never =&gt; when all possible options in a union are eliminated</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">numOfDoors</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w"> </span><span class="c1">// declares a union datatype, where numOfDoors can either hold a string or an array of strings</span>
+
+<span class="nx">onReceiveData</span><span class="p">(</span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">data</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"number"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">12</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"string"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// union datatypes can also be applied to function parameters within the function definition</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- OPERATOR ----------</span>
+
+<span class="c1">// ARITHMETIC OPERATORS</span>
+<span class="w">    </span><span class="c1">// + =&gt; addition</span>
+<span class="w">    </span><span class="c1">// - =&gt; subtraction</span>
+<span class="w">    </span><span class="c1">// * =&gt; multiplication</span>
+<span class="w">    </span><span class="c1">// / =&gt; division</span>
+<span class="w">    </span><span class="c1">// % =&gt; modulo operator</span>
+
+<span class="c1">// LOGICAL OPERATORS</span>
+<span class="w">    </span><span class="c1">// &amp;&amp; =&gt; logical and</span>
+<span class="w">    </span><span class="c1">// || =&gt; logical or</span>
+<span class="w">    </span><span class="c1">// ! =&gt; logical not</span>
+
+<span class="c1">// COMPARISON OPERATORS</span>
+<span class="w">    </span><span class="c1">// == =&gt; partial equality check for value</span>
+<span class="w">    </span><span class="c1">// != =&gt; partial inequality check for value</span>
+<span class="w">    </span><span class="c1">// === =&gt; complete equality check for value and type</span>
+<span class="w">    </span><span class="c1">// !== =&gt; complete inequality check for value and type</span>
+<span class="w">    </span><span class="c1">// &gt; &lt; &gt;= &lt;= are also comparison operators</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- CONTROL STRUCTURE ----------</span>
+
+<span class="c1">// CONDITIONALS</span>
+<span class="w">    </span><span class="c1">// break and continue operate as you'd expect in other programming languages</span>
+
+<span class="c1">// IF ELSE IF ELSE</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">x</span><span class="o">:</span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"x is greater than 5"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"x is smaller than 5"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"x is equals to 5"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// SWITCH CASE DEFAULT BREAK </span>
+<span class="w">    </span><span class="c1">// remember to include break below each case statement, otherwise logic will fall through to the next condition</span>
+<span class="w">    </span><span class="c1">// default =&gt; specifies the default case if all other cases fall through</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">day</span><span class="o">:</span><span class="kt">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Monday"</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">day</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"Monday"</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Monday"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"Tuesday"</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Tuesday"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">default</span><span class="o">:</span>
+<span class="w">        </span><span class="kt">console.log</span><span class="p">(</span><span class="s2">"not Monday or Tuesday"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// LOOPS</span>
+
+<span class="c1">// FOR LOOP</span>
+<span class="w">    </span><span class="c1">// rudimentary for loop implementation as in other languages</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="o">:</span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// FOR OF LOOP</span>
+<span class="w">    </span><span class="c1">// used to iterate over elements within an iterable data structure</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">numbers</span><span class="o">:</span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">num</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">numbers</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">num</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// FOREACH LOOP</span>
+<span class="w">    </span><span class="c1">// also used to iterate over elements within an iterable data structure</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">numbers</span><span class="o">:</span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">];</span>
+<span class="nx">numbers</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">num</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">num</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="c1">// WHILE LOOP</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">counter</span><span class="o">:</span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">counter</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">counter</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">counter</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// DO WHILE LOOP</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">num</span><span class="o">:</span><span class="kt">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">num</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">num</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">num</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">5</span><span class="p">);</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- DATA STRUCTURE ----------</span>
+
+<span class="c1">// ARRAY</span>
+<span class="w">    </span><span class="c1">// [] =&gt; declares and creates an array of a specified data type, a dynamically-sized ordered sequence of elements of multiple types</span>
+<span class="w">    </span><span class="c1">// Array&lt;{ELEMENT TYPE}&gt; =&gt; this is an alternative syntax to initialize an array</span>
+<span class="w">    </span><span class="c1">// Any =&gt; used to specify an array that stores elements of multiple datatypes</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">myArray</span><span class="o">:</span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">5</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">myArray2</span><span class="o">:</span><span class="kt">Array</span><span class="o">&lt;</span><span class="kt">number</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2.13</span><span class="p">,</span><span class="mf">4.50</span><span class="p">,</span><span class="mf">1</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">anyArray</span><span class="o">:</span><span class="w"> </span><span class="kt">Array</span><span class="o">&lt;</span><span class="nx">any</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">12</span><span class="p">,</span><span class="s2">"thirteen"</span><span class="p">,</span><span class="kc">false</span><span class="p">];</span><span class="w"> </span><span class="c1">// initializes an array with multiple data types</span>
+
+<span class="c1">// TUPLE</span>
+<span class="w">    </span><span class="c1">// [] =&gt; declares and creates a tuple of specified data types, a fixed-size ordered sequence of elements of multiple types</span>
+<span class="w">    </span><span class="c1">// tuple elements can be reassigned, as long as there are no type errors caused by reassignment and values cannot be added or removed from a tuple after intialization</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">myTuple</span><span class="o">:</span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2000</span><span class="p">,</span><span class="s2">"ok bet"</span><span class="p">];</span><span class="w"> </span><span class="c1">// notice each element of the tuple has their type specified</span>
+<span class="nx">myTuple</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">14</span><span class="p">;</span>
+<span class="nx">myTuple</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"steve"</span><span class="p">;</span><span class="w"> </span><span class="c1">// value reassignment is allowed in tuples as long as no conflict in datatype is caused by the reassignment</span>
+
+<span class="c1">// ENUM</span>
+<span class="w">    </span><span class="c1">// enum =&gt; declares and creates an enum data structure within {} curly braces, operates similarly to an implict associative array like in PHP or a table in Lua, where an integer value is then assigned to each enum member</span>
+
+<span class="kd">enum</span><span class="w"> </span><span class="nx">foods</span><span class="w"> </span><span class="p">{</span><span class="s2">"bacon"</span><span class="p">,</span><span class="s2">"tomato"</span><span class="p">,</span><span class="s2">"lettuce"</span><span class="p">};</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">foods</span><span class="p">[</span><span class="mf">1</span><span class="p">]);</span><span class="w"> </span><span class="c1">// this prints out "tomato" to the console</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">foods</span><span class="p">.</span><span class="nx">lettuce</span><span class="p">);</span><span class="w"> </span><span class="c1">// this prints out 2 to the console</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">foods</span><span class="p">[</span><span class="s2">"bacon"</span><span class="p">]);</span><span class="w"> </span><span class="c1">// this prints out 0 to the console</span>
+
+<span class="c1">// TYPE</span>
+<span class="w">    </span><span class="c1">// type =&gt; creates a custom datatype that can later be specified as a type of a variable or constant, often used similarly to structs in other languages</span>
+<span class="w">    </span><span class="c1">// types can specify fields of a given type and methods and their parameter and return types</span>
+<span class="w">    </span><span class="c1">// types cannot be redeclared to add more properties and methods after initial declaration</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">calculator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">names</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[],</span>
+<span class="w">    </span><span class="nx">hobbies</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[],</span>
+<span class="w">    </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="o">:</span><span class="kt">booelan</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w"> </span><span class="c1">// methods can be included in a created type, wherein the method parameter and return type are specified</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nx">instrument</span><span class="o">:</span><span class="kt">calculator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">names</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ah"</span><span class="p">,</span><span class="s2">"shit"</span><span class="p">,</span><span class="s2">"here"</span><span class="p">,</span><span class="s2">"we"</span><span class="p">,</span><span class="s2">"go"</span><span class="p">],</span>
+<span class="w">    </span><span class="nx">hobbies</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"having fun"</span><span class="p">,</span><span class="s2">"talk cock sing song"</span><span class="p">],</span>
+<span class="w">    </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">hobbies</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// this creates a new variable off the previously declared type</span>
+
+<span class="c1">// INTERFACE</span>
+<span class="w">    </span><span class="c1">// interface =&gt; creates a custom datatype as a template that can then be extended, including interface attributes and methods</span>
+<span class="w">    </span><span class="c1">// extend =&gt; copies attributes and methods from one interface to another interface</span>
+<span class="w">    </span><span class="c1">// implements =&gt; implements a specified interface's attributes and methods on a class</span>
+<span class="w">    </span><span class="c1">// ? =&gt; specifies an optional paramater within an interface</span>
+<span class="w">    </span><span class="c1">// interfaces can be extended to allow for further inclusion of properties and methods after initial declaration</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">exampleInterface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">z?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="o">:</span><span class="kt">boolean</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">obj1</span><span class="o">:</span><span class="w"> </span><span class="kt">exampleInterface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">123</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">456</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span><span class="w"> </span><span class="s2">"okok"</span><span class="p">,</span><span class="w"> </span><span class="s2">"kanye"</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s2">"aight"</span><span class="p">,</span><span class="w"> </span><span class="s2">"poopy pants"</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">obj2</span><span class="p">;</span><span class="w"> </span><span class="nx">exampleInterface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">789</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">101112</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">z</span><span class="o">:</span><span class="w"> </span><span class="s2">"ah shit"</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">output</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">test</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="nx">test</span><span class="p">.</span><span class="nx">toString</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"okie"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- FUNCTION ----------</span>
+<span class="w">    </span><span class="c1">// function =&gt; declares and creates a named function with its parameter and return types specified within the function definition</span>
+<span class="w">    </span><span class="c1">// =&gt; =&gt; declares and creates a lambda anonymous function (arrow function) with its parameter types specified within the function definition</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">subtract</span><span class="p">(</span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">y</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// creating a named function subtract with its parameter and return types specified</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">voidLog</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"shit"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// a named function with void as its return type</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// creating an anonymous function where the return type is inferred</span>
+
+<span class="nx">subtract</span><span class="p">(</span><span class="mf">100</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="p">);</span>
+<span class="nx">voidLog</span><span class="p">();</span><span class="w"> </span>
+<span class="nx">add</span><span class="p">(</span><span class="mf">1000</span><span class="p">,</span><span class="w"> </span><span class="mf">2.1238</span><span class="p">);</span><span class="w"> </span><span class="c1">// function calls operate as you'd expect</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>overloaded functions</li>
+<li>generics</li>
+<li>destructuring</li>
+<li>intersection types</li>
+<li>OOP</li>
+<li>typecasting</li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/typescript/">learn typescript in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.typescriptlang.org/cheatsheets">typescript cheatsheet</a></li>
+</ul>

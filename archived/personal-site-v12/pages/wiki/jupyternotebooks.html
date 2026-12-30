@@ -1,0 +1,50 @@
+<p>Learn and run Python anywhere.</p>
+<h2>Introduction</h2>
+<ul>
+<li>Jupyter notebooks end with the <code>.ipynb</code> file extension <em>(standing for interactive python notebook)</em></li>
+<li>open-source web app for creating and sharing documents that contain Python code</li>
+<li>widely used in data science, academic research, and machine learning for exploring and visualizing data</li>
+<li>notebooks can be exported to various target outputs <em>(<code>.html</code>, <code>.pdf</code>, <code>.py</code>, etc.)</em></li>
+<li>Jupyter also supports other programming languages through various kernels</li>
+</ul>
+<h2>Installation</h2>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>notebook<span class="w"> </span><span class="c1"># installs Jupyter notebook </span>
+$<span class="w"> </span>jupyter<span class="w"> </span>notebook<span class="w"> </span><span class="c1"># starts the notebook server locally</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<p>Jupyter notebooks can run simple Python code snippets</p>
+<div class="codehilite"><pre><span></span><code>x = 10
+y = 20
+example_equation = x + y
+example_name = "keshi"
+
+print("testing out my Jupyter notebook!")
+print(f"my name is {example_name} and i calculate the total sum of x and y to be {example_equation}")
+</code></pre></div>
+
+<p>and more complex Python scripts for data science and visualisation.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># generate some data</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="kp">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="kp">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1"># plot the data</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Sine Wave"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"X-axis"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Y-axis"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://jupyter.org/">jupyter.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.anaconda.com/">anaconda.com</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">Jupyter Notebooks in VS Code</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.python.org/">python.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/python/">learn Python in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://gist.github.com/chronitis/682c4e0d9f663e85e3d87e97cd7d1624">Updated Jupyter Kernels page</a></li>
+</ul>

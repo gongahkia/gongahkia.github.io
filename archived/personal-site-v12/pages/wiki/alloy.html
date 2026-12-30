@@ -1,0 +1,214 @@
+<p>Lightweight modeling language for software modeling and language specification.</p>
+<h2>Introduction</h2>
+<p>Alloy comes in two parts.</p>
+<ol>
+<li><a href="#alloy-language">Alloy language</a></li>
+<li>file extension <code>.als</code></li>
+<li>declarative language that specifies what a system should do</li>
+<li>runs on relational logic with models expressed as sets and relations</li>
+<li>intuitively expresses complex structures and behaviors</li>
+<li><a href="#alloy-analyser">Alloy analyser</a></li>
+<li>tool that checks the properties of a user-specified model</li>
+<li>visualization capabilities</li>
+</ol>
+<h2>Alloy language</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- ALLOY LANGUAGE SYNTAX OVERVIEW -----</span>
+
+<span class="c1">// --- GENERAL ---</span>
+
+<span class="c1">// // =&gt; declares a single-line comment which is ignored by the alloy analyser, note there is no built-in implementation for multi-line comments</span>
+
+<span class="c1">// --- CORE FORMS ---</span>
+
+<span class="c1">// sig &lt;signatureName&gt; { &lt;signatureBody&gt; } =&gt; declares a signature as the basic type or set in the model within {} curly braces</span>
+<span class="c1">// &lt;fieldName&gt; : &lt;datatype&gt; =&gt; found within the signature body, named fields specify the relationship between signatures via their corresponding datatype</span>
+<span class="c1">// fact &lt;factName&gt; { &lt;factConstraintBody&gt; } =&gt; declares a fact, which is an invariant constraint that must ALWAYS be held within the model</span>
+<span class="c1">// assert &lt;assertionName&gt; { &lt;assertionProperties&gt; } =&gt; declares an assertion, which is a property that MUST be checked by the alloy analyser</span>
+<span class="c1">// pred &lt;predicateName&gt;[ &lt;predicateArgument(s)&gt; ] { &lt;predicateBody&gt; } =&gt; specifies a predicate, which is a reusable chunk of logic that can be called with provided arguments but do not return a value, equivalent to a void function in conventional programming languages</span>
+<span class="c1">// fun &lt;functionName&gt; [ &lt;functionArgument(s)&gt; ]: &lt;functionReturnDatatype&gt; { &lt;functionDefinitionBody&gt; } =&gt; specifies a function with a return value</span>
+<span class="c1">// run &lt;commandName&gt; for &lt;commandScope&gt; =&gt; direct instructions to the alloy analyser to run the specified predicate</span>
+<span class="c1">// check &lt;commandName&gt; for &lt;commandScope&gt; =&gt; direct instructions to the alloy analyser to check the specified assertion</span>
+
+<span class="c1">// --- FIELD AUGMENTERS ---</span>
+
+<span class="c1">// set =&gt; declares a given field is a set</span>
+<span class="c1">// in =&gt; indicates an entity has membership within a set or relation</span>
+<span class="c1">// extends =&gt; specifies that one signature is a subset of another</span>
+<span class="c1">// one =&gt; declares a field has exactly ONE element</span>
+<span class="c1">// lone =&gt; declares a field has either ZERO or ONE element</span>
+<span class="c1">// some =&gt; declares a field has at least ONE element</span>
+
+<span class="c1">// --- SET / RELATION AUGMENTERS ---</span>
+
+<span class="c1">// no =&gt; specifies a set is empty</span>
+<span class="c1">// one =&gt; specifies a set has exactly ONE element</span>
+<span class="c1">// some =&gt; specifies a set has at least ONE element</span>
+<span class="c1">// lone =&gt; specifies a set has either ZERO or ONE element</span>
+<span class="c1">// + =&gt; UNION of sets</span>
+<span class="c1">// &amp; =&gt; INTERSECTION of sets</span>
+<span class="c1">// - =&gt; DIFFERENCE between sets</span>
+<span class="c1">// -&gt; =&gt; CARTESIAN PRODUCT of sets</span>
+<span class="c1">// . =&gt; Navigation through relations</span>
+<span class="c1">// ~ =&gt; Inverse of a relation</span>
+<span class="c1">// ^ =&gt; Transitive closure of a relation</span>
+<span class="c1">// * =&gt; Reflexive transitive closure of a relation</span>
+<span class="c1">// | =&gt; separates the set or relation in question from the constraint or predicate condition being applied to it</span>
+
+<span class="c1">// --- DATATYPES ---</span>
+<span class="w">  </span><span class="c1">// there are only two primitive datatypes in alloy language for purely representative purposes</span>
+
+<span class="c1">// Int =&gt; stores an integer number value</span>
+<span class="c1">// String =&gt; stores a string value </span>
+
+<span class="c1">// --- LOGICAL OPERATORS ---</span>
+
+<span class="c1">// and =&gt; logical and</span>
+<span class="c1">// or =&gt; logical or</span>
+<span class="c1">// not =&gt; logical not</span>
+<span class="c1">// implies =&gt; logical implication</span>
+<span class="c1">// iff =&gt; logical equivalence</span>
+
+<span class="c1">// --- OTHERS ---</span>
+
+<span class="c1">// let =&gt; introduces a local variable binding</span>
+<span class="c1">// disj =&gt; specifies that elements are DISTINCT</span>
+<span class="c1">// all =&gt; universal quantifier</span>
+<span class="c1">// some =&gt; existential quantifier</span>
+</code></pre></div>
+
+<h3>Specifying the model</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- SPECIFYING THE MODEL -----</span>
+
+<span class="c1">// --- EXAMPLE 1: SMALL EXPRESSION LANGUAGE --- </span>
+<span class="w">    </span><span class="c1">// abstract syntax definition for a small expression-based language with Expression, Literal and BinaryOperation</span>
+<span class="w">    </span><span class="c1">// specify a constraint that no binary operation has the same left and right expression.</span>
+<span class="w">    </span><span class="c1">// assert and check there are no cyclic expressions within the language</span>
+
+<span class="c1">// ABSTRACT SYNTAX DEFINITIONS (via signatures, fields and extends)</span>
+
+<span class="kd">sig</span><span class="w"> </span><span class="n">Expression</span><span class="w"> </span><span class="o">{}</span>
+<span class="kd">sig</span><span class="w"> </span><span class="n">Literal</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="n">Expression</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span>
+<span class="o">}</span>
+<span class="kd">sig</span><span class="w"> </span><span class="n">BinaryOperation</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="n">Expression</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="n">Expression</span><span class="p">,</span>
+<span class="w">  </span><span class="n">right</span><span class="p">:</span><span class="w"> </span><span class="n">Expression</span>
+<span class="o">}</span>
+
+<span class="c1">// SPECIFY A CONSTRAINT (via a fact)</span>
+
+<span class="k">fact</span><span class="w"> </span><span class="n">WellFormedBinaryOperation</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="k">all</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="n">BinaryOperation</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="o">.</span><span class="n">left</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">b</span><span class="o">.</span><span class="n">right</span>
+<span class="o">}</span>
+
+<span class="c1">// CHECK A PROPERTY (via an assertion and explicit check)</span>
+
+<span class="k">assert</span><span class="w"> </span><span class="n">NoCyclicExpressions</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="k">no</span><span class="w"> </span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Expression</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">e</span><span class="o">.^(</span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">right</span><span class="o">)</span>
+<span class="o">}</span>
+<span class="k">check</span><span class="w"> </span><span class="n">NoCyclicExpressions</span>
+
+<span class="c1">// --- EXAMPLE 2: FILE SYSTEM --- </span>
+<span class="w">    </span><span class="c1">// abstract syntax definition for a file</span>
+<span class="w">    </span><span class="c1">// abstract syntax definition for a folder, where each folder can contain a set of files or subfolders</span>
+<span class="w">    </span><span class="c1">// specify a constraint that no folder can be its own subfolder</span>
+<span class="w">    </span><span class="c1">// specify a constraint that there should be no cyclical folder structure</span>
+<span class="w">    </span><span class="c1">// predicate check to determine whether a folder contains a specific file</span>
+<span class="w">    </span><span class="c1">// assertion check to determine that no file exists without being contained in some folder</span>
+<span class="w">    </span><span class="c1">// assert and check there are no cyclic expressions within the language</span>
+<span class="w">    </span><span class="c1">// runs the assertion to check the model with the scope of 5 folders and 10 files</span>
+
+<span class="c1">// ABSTRACT SYNTAX DEFINITIONS (via signatures and fields)</span>
+
+<span class="kd">sig</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="o">{}</span>
+<span class="kd">sig</span><span class="w"> </span><span class="n">Folder</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">files</span><span class="p">:</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="n">File</span><span class="p">,</span>
+<span class="w">    </span><span class="n">subfolders</span><span class="p">:</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="n">Folder</span>
+<span class="o">}</span>
+
+<span class="c1">// SPECIFY CONSTRAINTS (via facts)</span>
+
+<span class="k">fact</span><span class="w"> </span><span class="n">NoFolderIsItsOwnSubfolder</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">all</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Folder</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">!</span><span class="ow">in</span><span class="w"> </span><span class="n">f</span><span class="o">.</span><span class="n">subfolders</span>
+<span class="o">}</span>
+
+<span class="k">fact</span><span class="w"> </span><span class="n">NoCyclicFolders</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">all</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Folder</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">!</span><span class="ow">in</span><span class="w"> </span><span class="n">f</span><span class="o">.^(</span><span class="n">subfolders</span><span class="o">)</span>
+<span class="o">}</span>
+
+<span class="c1">// CHECK PROPERTIES (via a predicate, assertion and explicit check)</span>
+
+<span class="k">pred</span><span class="w"> </span><span class="n">folderContainsFile</span><span class="o">[</span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Folder</span><span class="p">,</span><span class="w"> </span><span class="n">fl</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="o">]</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">fl</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">f</span><span class="o">.</span><span class="n">files</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">fl</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">f</span><span class="o">.*(</span><span class="n">subfolders</span><span class="o">).</span><span class="n">files</span>
+<span class="o">}</span>
+
+<span class="k">assert</span><span class="w"> </span><span class="n">AllFilesInFolders</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">all</span><span class="w"> </span><span class="n">fl</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">some</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="n">Folder</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">fl</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">f</span><span class="o">.*(</span><span class="n">subfolders</span><span class="o">).</span><span class="n">files</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="o">.</span><span class="n">files</span>
+<span class="o">}</span>
+
+<span class="k">check</span><span class="w"> </span><span class="n">AllFilesInFolders</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">Folder</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="n">File</span>
+
+<span class="c1">// --- EXAMPLE 3: SMALL SOCIAL NETWORK ---</span>
+<span class="w">    </span><span class="c1">// abstract syntax definition for a Person</span>
+<span class="w">    </span><span class="c1">// specify a constraint that no person is their own friend</span>
+<span class="w">    </span><span class="c1">// specify a constraint that friendship is always mutual</span>
+<span class="w">    </span><span class="c1">// helper function to retrieve the number of friends a person has</span>
+<span class="w">    </span><span class="c1">// assert and check whether two given persons are friends</span>
+<span class="w">    </span><span class="c1">// assert and check there are no cyclic friendships</span>
+
+<span class="c1">// ABSTRACT SYNTAX DEFINITIONS (via signatures and fields)</span>
+
+<span class="kd">sig</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">{}</span>
+<span class="kd">sig</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="k">one</span><span class="w"> </span><span class="n">String</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="n">age</span><span class="p">:</span><span class="w"> </span><span class="k">one</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="n">friends</span><span class="p">:</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span>
+<span class="o">}</span>
+
+<span class="c1">// SPECIFY CONSTRAINTS (via facts)</span>
+
+<span class="k">fact</span><span class="w"> </span><span class="n">NoSelfFriend</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">all</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">!</span><span class="ow">in</span><span class="w"> </span><span class="n">p</span><span class="o">.</span><span class="n">friends</span>
+<span class="o">}</span>
+
+<span class="k">fact</span><span class="w"> </span><span class="n">MutualFriendship</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">all</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">q</span><span class="o">.</span><span class="n">friends</span><span class="w"> </span><span class="ow">iff</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">p</span><span class="o">.</span><span class="n">friends</span>
+<span class="o">}</span>
+
+<span class="c1">// HELPER FUNCTION</span>
+
+<span class="k">fun</span><span class="w"> </span><span class="n">numFriends</span><span class="o">[</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="o">]</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="o">#</span><span class="n">p</span><span class="o">.</span><span class="n">friends</span>
+<span class="o">}</span>
+
+<span class="c1">// CHECK PROPERTIES (via a predicate, assertion and explicit check)</span>
+
+<span class="k">pred</span><span class="w"> </span><span class="n">isFriend</span><span class="o">[</span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="o">]</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="n">p2</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">p1</span><span class="o">.</span><span class="n">friends</span>
+<span class="o">}</span>
+
+<span class="k">assert</span><span class="w"> </span><span class="n">NoCyclicFriendship</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="k">no</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">p</span><span class="o">.^</span><span class="n">friends</span>
+<span class="o">}</span>
+
+<span class="k">check</span><span class="w"> </span><span class="n">NoCyclicFriendship</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="mi">5</span>
+</code></pre></div>
+
+<h2>Alloy analyser</h2>
+<h3>Checking the model</h3>
+<ol>
+<li>Save the model or language specification as an <code>.als</code> file</li>
+<li>Open the <code>.als</code> file from step 1 in the alloy analyser application</li>
+<li>Set the scope of the check under the <em>Execute</em> pane</li>
+<li>Run the check</li>
+<li>Then</li>
+<li>if the model's assertion holds, the alloy analyser will indicate the check passed with no counterexamples found</li>
+<li>if the model's assertion fails, the alloy analyser will provide a counterexample of a scenario where the assertion does not hold</li>
+</ol>
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://alloytools.org/download.html">install alloy analyser</a></li>
+<li><a target="_blank" rel="noopener" href="https://alloytools.org/">alloytools.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://alloy.readthedocs.io/en/latest/">alloy documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://alloytools.org/download/alloy-language-reference.pdf">alloy language reference</a></li>
+</ul>

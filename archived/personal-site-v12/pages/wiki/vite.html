@@ -1,0 +1,51 @@
+<p>Elite JavaScript build tool.</p>
+<h2>Introduction</h2>
+<ul>
+<li>opinionated JavaScript build tool with sane defaults for speed and simplicity</li>
+<li>leverages on native ES modules in the browser to load web code at blazingly fast speeds regardless of application size</li>
+<li>built-in hot module replacement</li>
+<li>serves a local development server</li>
+<li>bundles JavaScript, CSS and other source files for production</li>
+<li>pairs excellently with first-class support for the JavaScript front-end framework Vue</li>
+</ul>
+<h2>Quickstart</h2>
+<p>A basic Vite project has the following structure.</p>
+<div class="codehilite"><pre><span></span><code><span class="nx">my</span><span class="o">-</span><span class="nx">watermelon</span><span class="o">-</span><span class="k">and</span><span class="o">-</span><span class="nx">vite</span><span class="o">-</span><span class="nx">powered</span><span class="o">-</span><span class="nx">app</span><span class="o">/</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">index</span><span class="p">.</span><span class="nx">html</span>
+<span class="err">├──</span><span class="w"> </span><span class="nx">src</span><span class="o">/</span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="nx">main</span><span class="p">.</span><span class="nx">js</span>
+<span class="err">│</span><span class="w">   </span><span class="err">└──</span><span class="w"> </span><span class="nx">App</span><span class="p">.</span><span class="nx">vue</span>
+<span class="err">├──</span><span class="w"> </span><span class="kn">package</span><span class="p">.</span><span class="nx">json</span>
+<span class="err">└──</span><span class="w"> </span><span class="nx">vite</span><span class="p">.</span><span class="nx">config</span><span class="p">.</span><span class="nx">js</span>
+</code></pre></div>
+
+<ul>
+<li><code>vite.config.js</code>: Vite configuration file that specifies project behavior and defines custom functionality <em>(plugins, build rollup options, server configuration, import aliases, environment variables, library integration)</em></li>
+<li><code>main.js</code>: entry point of a Vite project that bootstraps your application by importing necessary modules and mounting root components to DOM elements, allowing the app to be rendered in the browser</li>
+</ul>
+<h3>an example <code>vite.config.js</code></h3>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="p">{</span> <span class="n">defineConfig</span> <span class="p">}</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'vite'</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vue</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'@vitejs/plugin-vue'</span>
+
+<span class="n">export</span> <span class="n">default</span> <span class="n">defineConfig</span><span class="p">({</span>
+    <span class="n">plugins</span><span class="p">:</span> <span class="p">[</span><span class="n">vue</span><span class="p">()]</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h3>an example <code>main.js</code></h3>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="p">{</span> <span class="n">createApp</span> <span class="p">}</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'vue'</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">App</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'./App.vue'</span>
+
+<span class="n">createApp</span><span class="p">(</span><span class="n">App</span><span class="p">)</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s1">'#app'</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://vitejs.dev/">vitejs.dev</a></li>
+<li><a target="_blank" rel="noopener" href="https://vitejs.dev/guide/#scaffolding-your-first-vite-project">install vite</a></li>
+<li><a target="_blank" rel="noopener" href="https://devdocs.io/vite/">vite documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.reddit.com/r/webdev/comments/z4rbe4/whats_the_hype_with_vite/">what's the hype with vite</a></li>
+<li><a target="_blank" rel="noopener" href="https://vuejs.org/">vuejs.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://webpack.js.org/">webpack.js.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://rollupjs.org/">rollupjs.org</a></li>
+</ul>

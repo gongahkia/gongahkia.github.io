@@ -1,0 +1,301 @@
+<p>Hybrid functional and object-oriented programming language that compiles to Java bytecode.</p>
+<h2>REPL</h2>
+<p>Scala features a REPL analogous to a commandline interpreter. Any Scala expression received will be evaluated and printed to the stdout.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">#</span><span class="w"> </span><span class="o">-----</span><span class="w"> </span><span class="nc">Scala</span><span class="w"> </span><span class="nc">REPL</span><span class="w"> </span><span class="o">-----</span>
+
+<span class="n">$</span><span class="w"> </span><span class="n">scala</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">initialises</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="nc">Scala</span><span class="w"> </span><span class="nc">REPL</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">below</span>
+<span class="n">scala</span><span class="o">&gt;</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="n">expression</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">automatically</span><span class="w"> </span><span class="n">saved</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">numbered</span><span class="w"> </span><span class="n">value</span>
+<span class="n">res0</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="n">res0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">previously</span><span class="w"> </span><span class="n">declared</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">called</span>
+<span class="n">res1</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="k">type</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">)</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">checking</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="nc">of</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">literal</span><span class="w"> </span><span class="n">without</span><span class="w"> </span><span class="n">evaluating</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">expression</span>
+<span class="p">(</span><span class="nc">Boolean</span><span class="p">,</span><span class="w"> </span><span class="nc">Double</span><span class="p">)</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="n">save</span><span class="w"> </span><span class="o">/</span><span class="n">sites</span><span class="o">/</span><span class="n">repl</span><span class="o">-</span><span class="n">test</span><span class="p">.</span><span class="n">scala</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">saves</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="nc">Scala</span><span class="w"> </span><span class="nc">REPL</span><span class="w"> </span><span class="n">session</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="n">load</span><span class="w"> </span><span class="o">/</span><span class="n">sites</span><span class="o">/</span><span class="n">repl</span><span class="o">-</span><span class="n">test</span><span class="p">.</span><span class="n">scala</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="nc">Scala</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">into</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nc">REPL</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">automatically</span><span class="w"> </span><span class="n">evaluate</span><span class="w"> </span><span class="n">it</span>
+<span class="nc">Loading</span><span class="w"> </span><span class="o">/</span><span class="n">sites</span><span class="o">/</span><span class="n">repl</span><span class="o">-</span><span class="n">test</span><span class="p">.</span><span class="n">scala</span><span class="p">...</span>
+<span class="n">res2</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="n">res3</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+
+<span class="n">scala</span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="n">h</span><span class="o">?</span><span class="w"> </span><span class="n">#</span><span class="w"> </span><span class="n">browse</span><span class="w"> </span><span class="nc">REPL</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">see</span><span class="w"> </span><span class="n">past</span><span class="w"> </span><span class="n">expressions</span><span class="w"> </span><span class="n">entered</span>
+<span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+<span class="mi">2</span><span class="w"> </span><span class="n">res0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+<span class="mi">3</span><span class="w"> </span><span class="p">:</span><span class="n">save</span><span class="w"> </span><span class="o">/</span><span class="n">sites</span><span class="o">/</span><span class="n">repl</span><span class="o">-</span><span class="n">test</span><span class="p">.</span><span class="n">scala</span>
+<span class="mi">4</span><span class="w"> </span><span class="p">:</span><span class="n">load</span><span class="w"> </span><span class="o">/</span><span class="n">sites</span><span class="o">/</span><span class="n">repl</span><span class="o">-</span><span class="n">test</span><span class="p">.</span><span class="n">scala</span>
+<span class="mi">5</span><span class="w"> </span><span class="p">:</span><span class="n">h</span><span class="o">?</span>
+</code></pre></div>
+
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- COMMENT -----</span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is a </span>
+<span class="cm">multi-line</span>
+<span class="cm">comment</span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- PRINT -----</span>
+<span class="w">    </span><span class="c1">// print() =&gt; print text to the stdout without a newline</span>
+<span class="w">    </span><span class="c1">// println() =&gt; print text to the stdout with a newline</span>
+
+<span class="n">print</span><span class="p">(</span><span class="s">"there's no newline and we must explicitly specify it\n"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"this includes a newline automatically"</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Imports</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- IMPORT -----</span>
+<span class="w">    </span><span class="c1">// a Scala file can contain multiple classes and objects</span>
+<span class="w">    </span><span class="c1">// import =&gt; specifies packages, sub packages and classes to bring into the local scope of the current Scala file</span>
+<span class="w">    </span><span class="c1">// {} =&gt; group multiple import items together</span>
+<span class="w">    </span><span class="c1">// =&gt; =&gt; rename an import item within the local scope for easier reference</span>
+<span class="w">        </span><span class="c1">// _ =&gt; can be combined with above to exclude specific import items from being imported</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">collection</span><span class="p">.</span><span class="nn">immutable</span><span class="p">.</span><span class="nc">List</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">collection</span><span class="p">.</span><span class="nn">immutable</span><span class="p">.</span><span class="n">_</span><span class="w"> </span><span class="c1">// this is a sub package</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">collection</span><span class="p">.</span><span class="nn">immutable</span><span class="p">.{</span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="nc">Map</span><span class="p">}</span><span class="w"> </span><span class="c1">// import multiple classes at once</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">collection</span><span class="p">.</span><span class="nn">immutable</span><span class="p">.{</span><span class="nc">List</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">ImmutableList</span><span class="p">}</span><span class="w"> </span><span class="c1">// rename the import from List to ImmutableList</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">collection</span><span class="p">.</span><span class="nn">immutable</span><span class="p">.{</span><span class="nc">Map</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="nc">Set</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">}</span><span class="w"> </span><span class="c1">// import all classes except the specified Map and Set</span>
+</code></pre></div>
+
+<h2>Input and Output</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- INPUT AND OUTPUT -----</span>
+<span class="w">    </span><span class="c1">// scala.io.Source =&gt; package containing read and write methods, has to be imported</span>
+<span class="w">        </span><span class="c1">// .fromFile() =&gt; opens file at specified file path</span>
+<span class="w">        </span><span class="c1">// .getLines() =&gt; retrieves all the lines within a file and stores them within an iterable structure that can be iterated over with a loop</span>
+<span class="w">    </span><span class="c1">// PrintWriter() =&gt; initialses a new PrintWriter write object on the file at the specified file path</span>
+<span class="w">        </span><span class="c1">// util.Properties =&gt; package containing further formatting options for writing to the specified file</span>
+<span class="w">        </span><span class="c1">// .write() =&gt; writes the designated text as a string to the file</span>
+<span class="w">        </span><span class="c1">// .close() =&gt; closes the PrintWriter object</span>
+
+<span class="c1">// --- INPUT ---</span>
+<span class="w">    </span><span class="c1">// performs read actions</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">scala</span><span class="p">.</span><span class="nn">io</span><span class="p">.</span><span class="nc">Source</span><span class="w"> </span><span class="c1">// required import</span>
+<span class="k">for</span><span class="p">(</span><span class="n">line</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nc">Source</span><span class="p">.</span><span class="n">fromFile</span><span class="p">(</span><span class="s">"myfile.txt"</span><span class="p">).</span><span class="n">getLines</span><span class="p">())</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+
+<span class="c1">// --- OUTPUT ---</span>
+<span class="w">    </span><span class="c1">// performs write actions</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">writer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">PrintWriter</span><span class="p">(</span><span class="s">"myfile.txt"</span><span class="p">)</span>
+<span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Writing line for line"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">util</span><span class="p">.</span><span class="nc">Properties</span><span class="p">.</span><span class="n">lineSeparator</span><span class="p">)</span>
+<span class="n">writer</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Another line here"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">util</span><span class="p">.</span><span class="nc">Properties</span><span class="p">.</span><span class="n">lineSeparator</span><span class="p">)</span>
+<span class="n">writer</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- QUICKSTART -----</span>
+<span class="w">    </span><span class="c1">// Scala is statically typed but affords type inference (Scala compiler determines the type of a given variable if not explicitly defined)</span>
+<span class="w">    </span><span class="c1">// a Scala program's entry point is defined within an object's main method</span>
+<span class="w">    </span><span class="c1">// scalac =&gt; CLI command to compile the .scala file</span>
+<span class="w">    </span><span class="c1">// val =&gt; declares an immutable value that cannot be reassigned</span>
+<span class="w">    </span><span class="c1">// var =&gt; declares a mutable value that can be reassigned</span>
+<span class="w">    </span><span class="c1">// : =&gt; declares the type of a variable</span>
+
+<span class="k">object</span><span class="w"> </span><span class="nc">Application</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// object declaration</span>
+<span class="w">    </span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="nc">Array</span><span class="p">[</span><span class="nc">String</span><span class="p">]):</span><span class="w"> </span><span class="nc">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// main method</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="c1">// this causes an error</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">z</span><span class="p">:</span><span class="nc">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="c1">// this is okay</span>
+<span class="w">        </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5</span><span class="w"> </span><span class="c1">// this is also okay</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- TYPE -----</span>
+<span class="w">    </span><span class="c1">// Scala features a rich type system consisting of both primitive and complex types</span>
+
+<span class="c1">// --- PRIMITIVE TYPE --- </span>
+<span class="w">    </span><span class="c1">// Byte =&gt; 8-bit signed integer</span>
+<span class="w">    </span><span class="c1">// Short =&gt; 16-bit signed integer</span>
+<span class="w">    </span><span class="c1">// Int =&gt; 32-bit signed integer</span>
+<span class="w">    </span><span class="c1">// Long =&gt; 64-bit signed integer</span>
+<span class="w">    </span><span class="c1">// Float =&gt; 32-bit single-precision floating point number</span>
+<span class="w">    </span><span class="c1">// Double =&gt; 64-bit double-precision floating point number</span>
+<span class="w">    </span><span class="c1">// Char =&gt; 16-bit Unicode character declared with '' single quotes</span>
+<span class="w">    </span><span class="c1">// Boolean =&gt; true or false</span>
+<span class="w">    </span><span class="c1">// Unit =&gt; represents the absence of a value with only one instance (), equivalent to void in Java</span>
+
+<span class="c1">// --- REFERENCE TYPE ---</span>
+<span class="w">    </span><span class="c1">// String =&gt; sequence of Char primitives, immutable and backed by the Java String class, declared with "" double quotes</span>
+<span class="w">    </span><span class="c1">// Option =&gt; datatype representing either an optional value or None</span>
+<span class="w">    </span><span class="c1">// Tuple =&gt; data structure storing a fixed number of items of different types, declared with () round brackets</span>
+<span class="w">    </span><span class="c1">// List =&gt; immutable linked list</span>
+<span class="w">    </span><span class="c1">// Seq =&gt; ordered sequence of elements</span>
+<span class="w">    </span><span class="c1">// Set =&gt; unordered sequence of unique elements</span>
+<span class="w">    </span><span class="c1">// Map =&gt; collection of key-value pairs</span>
+
+<span class="c1">// --- ANY ---</span>
+<span class="w">    </span><span class="c1">// Any =&gt; root type of all datatypes in Scala, allowing for Scala's type inference</span>
+<span class="w">    </span><span class="c1">// AnyVal =&gt; parent type of all primitive types</span>
+<span class="w">    </span><span class="c1">// AnyRef =&gt; parent type of all reference types</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- OPERATOR -----</span>
+
+<span class="c1">// ARITHMETIC OPERATORS</span>
+<span class="w">    </span><span class="c1">// + =&gt; addition</span>
+<span class="w">    </span><span class="c1">// - =&gt; subtraction</span>
+<span class="w">    </span><span class="c1">// * =&gt; multiplication</span>
+<span class="w">    </span><span class="c1">// / =&gt; divison</span>
+<span class="w">    </span><span class="c1">// % =&gt; modulo</span>
+
+<span class="c1">// LOGICAL OPERATORS</span>
+<span class="w">    </span><span class="c1">// &amp;&amp; =&gt; logical and</span>
+<span class="w">    </span><span class="c1">// || =&gt; logical or</span>
+<span class="w">    </span><span class="c1">// ! =&gt; logical not</span>
+
+<span class="c1">// COMPARISON OPERATORS</span>
+<span class="w">    </span><span class="c1">// == =&gt; complete equality check for value and type</span>
+<span class="w">    </span><span class="c1">// != =&gt; complete inequality check for value and type</span>
+<span class="w">    </span><span class="c1">// .isInstanceOf[] =&gt; mostly used to check if object is of a specific type</span>
+<span class="w">    </span><span class="c1">// &gt;, &lt;, &gt;=, &lt;= are comparison operators and operate as you'd expect</span>
+
+<span class="c1">// ASSIGNMENT OPERATORS</span>
+<span class="w">    </span><span class="c1">// = =&gt; simple assignment</span>
+<span class="w">    </span><span class="c1">// += =&gt; increment by specified value and reassign</span>
+<span class="w">    </span><span class="c1">// -= =&gt; decrement by specified value and reassign</span>
+<span class="w">    </span><span class="c1">// *= =&gt; multiply by specified value and reassign</span>
+<span class="w">    </span><span class="c1">// /= =&gt; divide by specified value and reassign</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- CONTROL STRUCTURE -----</span>
+
+<span class="c1">// ----- CONDITIONAL -----</span>
+<span class="w">    </span><span class="c1">// conditionals can be specified for later evaluation within function calls and assignment statements</span>
+<span class="w">    </span><span class="c1">// conditionals, like many other things in Scala, can also flexibly be written in a single line</span>
+<span class="w">        </span><span class="c1">// if </span>
+<span class="w">        </span><span class="c1">// else</span>
+<span class="w">        </span><span class="c1">// else if</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"this won't run"</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"this will run"</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"meanwhile this won't run"</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"this also won't run"</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="s">"but this will"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="s">"yeah"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"nope"</span><span class="p">)</span><span class="w"> </span><span class="c1">// conditionals can be nested within other functions</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="s">"yeah"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"nope"</span><span class="w"> </span><span class="c1">// as well as assignment</span>
+
+<span class="c1">// ----- LOOP -----</span>
+<span class="w">    </span><span class="c1">// Scala does not feature 'conventional' for loops, but rather employs special keywords like to and by to generate similar structures</span>
+<span class="w">        </span><span class="c1">// to =&gt; creates an iterable structure, equivalent of range in Python</span>
+<span class="w">        </span><span class="c1">// by =&gt; specifies the step within the given iterable structure being created</span>
+<span class="w">    </span><span class="c1">// .foreach() =&gt; equivalent of map() as a signature of functional programming, applies the given function call on a given iterable structure</span>
+<span class="w">        </span><span class="c1">// this can be called without dots and brackets also, Scala is generally quite lenient with the function call syntax</span>
+<span class="w">    </span><span class="c1">// while loop</span>
+<span class="w">        </span><span class="c1">// while =&gt; specifies the predicate condition upon which the while loop runs a check on every iteration</span>
+<span class="w">    </span><span class="c1">// do while loop</span>
+<span class="w">        </span><span class="c1">// do =&gt; specify the action to be executed every loop iteration</span>
+<span class="w">        </span><span class="c1">// while =&gt; specifies the predicate condition upon which the while loop runs a check on every iteration</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="c1">// creates an iterable structure with Int's from 1 to 5 and assigns it to r</span>
+<span class="n">r</span><span class="p">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">println</span><span class="p">)</span><span class="w"> </span><span class="c1">// prints "1\n2\n3\n4\n5\n" to the stdout</span>
+<span class="p">(</span><span class="mi">5</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">println</span><span class="p">)</span><span class="w"> </span><span class="c1">// initialises an iterable structure literal and iterates over it and prints out each item accordingly</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// classic while loop</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"i "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span>
+<span class="p">}</span>
+
+<span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"i is still less than 10"</span><span class="p">)</span><span class="w"> </span><span class="c1">// classic do while loop</span>
+<span class="w">    </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- DATA STRUCTURE -----</span>
+<span class="w">    </span><span class="c1">// () =&gt; declares a tuple with its specified element datatypes</span>
+<span class="w">    </span><span class="c1">// Option[] =&gt; declares an option type that could either be the specified datatype or None</span>
+<span class="w">    </span><span class="c1">// List[] =&gt; declared a linked list with elements of the specified type</span>
+<span class="w">    </span><span class="c1">// Set[] =&gt; declares a set with elements of the specified type</span>
+<span class="w">    </span><span class="c1">// Map[] =&gt; declares a Map with key-value pairs of the specified types</span>
+<span class="w">        </span><span class="c1">// -&gt; =&gt; specifies the relationship between a key-value pair</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="n">tuple</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"Scala"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">someValue</span><span class="p">:</span><span class="w"> </span><span class="nc">Option</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Some</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">noValue</span><span class="p">:</span><span class="w"> </span><span class="nc">Option</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">None</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">list</span><span class="p">:</span><span class="w"> </span><span class="nc">List</span><span class="p">[</span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">List</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">set</span><span class="p">:</span><span class="w"> </span><span class="nc">Set</span><span class="p">[</span><span class="nc">String</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Set</span><span class="p">(</span><span class="s">"apple"</span><span class="p">,</span><span class="w"> </span><span class="s">"banana"</span><span class="p">,</span><span class="w"> </span><span class="s">"cherry"</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">map</span><span class="p">:</span><span class="w"> </span><span class="nc">Map</span><span class="p">[</span><span class="nc">String</span><span class="p">,</span><span class="w"> </span><span class="nc">Int</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Map</span><span class="p">(</span><span class="s">"a"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- FUNCTION -----</span>
+<span class="w">    </span><span class="c1">// Scala features implicit return of the last expression within a function block, so there is no return keyword</span>
+<span class="w">        </span><span class="c1">// the {} surrounding the function body can be omitted if the entire function body is a single expression that evaluates to the function's return value</span>
+<span class="w">    </span><span class="c1">// def =&gt; defines a function similar to Python</span>
+<span class="w">    </span><span class="c1">// : =&gt; specifies the datatype of a function's arguments and return values</span>
+<span class="w">    </span><span class="c1">// = =&gt; used to assign default values to certain function arguments</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sumOfSquares</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">):</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span>
+<span class="w">    </span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="c1">// this last expression is implicitly returned</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sumOfSquaresShort</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">):</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="c1">// this one-line function evaluates to the single return expression</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">addWithDefault</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="c1">// default argument provided to this function</span>
+
+<span class="c1">// --- ANONYMOUS FUNCTION ---</span>
+<span class="w">    </span><span class="c1">// a hallmark of functional programming languages, where anonymous functions can be assigned to variables</span>
+<span class="w">    </span><span class="c1">// =&gt; =&gt; defines an anonymous function and the relationship between the anonymous function's parameters and its return value</span>
+<span class="w">        </span><span class="c1">// def and function name are completly omitted in anonymous function declarations</span>
+
+<span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="c1">// this is an anonymous function</span>
+<span class="kd">val</span><span class="w"> </span><span class="n">sq</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="c1">// datatype of the anonymous function's parameters and return type can also be specified with this syntax which appears nearly identical to Haskell</span>
+</code></pre></div>
+
+<h2>Pattern Matching</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- PATTERN MATCHING -----</span>
+<span class="w">    </span><span class="c1">// Scala features powerful pattern matching for multiple predicates that uniquely does not require breaks, fall-through simply does not occur</span>
+<span class="w">        </span><span class="c1">// Scala even has regex support built in</span>
+<span class="w">    </span><span class="c1">// match, case =&gt; creates a match-case expression that allows for pattern matching</span>
+<span class="w">        </span><span class="c1">// =&gt; =&gt; specifies the relationship between a give case statement and the relevant execution code</span>
+<span class="w">        </span><span class="c1">// _ =&gt; final catch-all character, equivalent of default in other languages</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">matchPerson</span><span class="p">(</span><span class="n">person</span><span class="p">:</span><span class="w"> </span><span class="nc">Person</span><span class="p">):</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span><span class="s">"George"</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"We found George! His number is "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">number</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span><span class="s">"Kate"</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"We found Kate! Her number is "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">number</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"We matched someone : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", phone : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">number</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">matchEverything</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span><span class="w"> </span><span class="nc">Any</span><span class="p">):</span><span class="w"> </span><span class="nc">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// this function's match statement takes in an object of any type</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">"Hello world"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Got the string Hello world"</span><span class="w"> </span><span class="c1">// matches a value</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Double</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Got a Double: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="c1">// match by type</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10000</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Got a pretty big number!"</span><span class="w"> </span><span class="c1">// matches a condition</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">s"Got contact info for </span><span class="si">$</span><span class="n">name</span><span class="s">!"</span><span class="w"> </span><span class="c1">// match the class of a case</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">email</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">domain</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">s"Got email address </span><span class="si">$</span><span class="n">name</span><span class="s">@</span><span class="si">$</span><span class="n">domain</span><span class="s">"</span><span class="w"> </span><span class="c1">// match a regular expression</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="nc">Int</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">Double</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="nc">String</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">s"Got a tuple: </span><span class="si">$</span><span class="n">a</span><span class="s">, </span><span class="si">$</span><span class="n">b</span><span class="s">, </span><span class="si">$</span><span class="n">c</span><span class="s">"</span><span class="w"> </span><span class="c1">// multiple matching within a tuple</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">List</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">s"Got a list with three elements and starts with 1: 1, </span><span class="si">$</span><span class="n">b</span><span class="s">, </span><span class="si">$</span><span class="n">c</span><span class="s">"</span><span class="w"> </span><span class="c1">// match a data structure</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">List</span><span class="p">(</span><span class="nc">List</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"YAY"</span><span class="p">)))</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Got a list of list of tuple"</span><span class="w"> </span><span class="c1">// nested patterns</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Got unknown object"</span><span class="w"> </span><span class="c1">// match any uncaught case</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>Intersection types</li>
+<li>Union types</li>
+<li>Implicit</li>
+<li>Object Oriented Programming</li>
+<li>Combinators</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/xiaozhiliaoo/ScalaBooks/blob/main/Functional-Programming-in-Scala.pdf">Functional Programming with Scala</a> by Paul Chiusano and Rúnar Bjarnason</li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/scala/">learn scala in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.scala-lang.org/">scala official documentation</a></li>
+</ul>

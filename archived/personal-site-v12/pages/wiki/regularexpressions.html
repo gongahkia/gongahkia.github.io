@@ -1,0 +1,82 @@
+<p>The bane of every programmer's existence.</p>
+<h2>Intro</h2>
+<ul>
+<li>Abbreviated as <em>regex</em> or <em>regexp</em></li>
+<li>Powerful pattern-matching for specific character combinations in strings</li>
+<li>Used for searching, editing and manipulating strings</li>
+</ul>
+<h2>Quickstart</h2>
+<ul>
+<li>Regular expressions consist of both <strong>literal characters</strong> and <strong>metacharacters</strong></li>
+<li>Literal character: character literals <em>(eg. <code>a</code>, <code>b</code>, <code>c</code>, <code>1</code>, <code>2</code>, <code>3</code>)</em></li>
+<li>Metacharacter: special character with a specific meaning <em>(eg. <code>.</code>, <code>^</code>, <code>$</code>, <code>*</code>)</em></li>
+</ul>
+<h3>Literal character</h3>
+<ul>
+<li>Alphanumeric characters: <code>a</code>, <code>b</code>, <code>c</code>, ... and <code>1</code>, <code>2</code>, <code>3</code>, ...</li>
+<li>Whitespace characters: spaces, tabs, newline, ... <em>(unless explicitly escaped)</em></li>
+<li>Punctuation and symbols: <code>@</code>, <code>#</code>, <code>$</code>, ... <em>(unless they are already designated metacharacters)</em></li>
+</ul>
+<h3>Metacharacters</h3>
+<ul>
+<li><code>.</code>: matches any character <em>except</em> the newline character</li>
+<li><code>^</code>: matches the <em>start</em> of a string</li>
+<li><code>$</code>: matches the <em>end</em> of a string</li>
+<li><code>*</code>: matches <em>0 or more repetitions</em> of the preceding element</li>
+<li><code>+</code>: matches <em>1 or more repetitions</em> of the preceding element</li>
+<li><code>?</code>: matches <em>0 or 1 repetition</em> of the preceding element</li>
+<li><code>{n}</code>: matches <em>exactly <code>n</code> repetitions</em> of the preceding element</li>
+<li><code>{n,}</code>: matches <em><code>n</code> or more repetitions</em> of the preceding element</li>
+<li><code>{n,m}</code>: matches <em>between <code>n</code> and <code>m</code> repetitions</em> of the preceding element</li>
+<li><code>[]</code>: matches <em>any one character</em> within the square brackets</li>
+<li><code>|</code>: logical OR operator</li>
+<li><code>\</code>: escape character that specifies the escape of a regex metacharacter <em>(treating the metacharacter as a literal character)</em></li>
+<li><code>()</code>: groups multiple tokens together to create a capture group for extracting substrings</li>
+<li><code>\d</code>: matches any digit <em>(equivalent to <code>[0-9]</code>)</em></li>
+<li><code>\D</code>: matches any non-digit <em>(equivalent to <code>[^0-9]</code>)</em></li>
+<li><code>\w</code>: matches any alphanumeric character and the <code>_</code> underscore <em>(equivalent to <code>[a-zA-Z0-9_]</code>)</em></li>
+<li><code>\W</code>: matches any character that is not a word character <em>(equivalent to <code>[^a-zA-Z0-9_]</code>)</em></li>
+<li><code>\s</code>: matches any whitespace character <em>(equivalent to <code>[ \t\n\r\f\v]</code>)</em></li>
+<li><code>\S</code>: matches any character that is not a whitespace character <em>(equivalent to <code>[^ \t\n\r\f\v]</code>)</em></li>
+<li><code>\b</code>: matches a position between a word character and a non-word character <em>(word boundary)</em></li>
+<li><code>\B</code>: matches a position that is not a word boundary <em>(non-word boundary)</em></li>
+<li><code>(?:)</code>: groups multiple tokens together without creating a capture group <em>(non-capturing group)</em></li>
+<li><code>(?=)</code>: asserts that a group of characters can be matched to the right of the current position without including it in the match <em>(positive lookahead)</em></li>
+<li><code>(?!</code>: asserts that a group of characters cannot be matched to the right of the current position <em>(negative lookahead)</em></li>
+<li><code>(?&lt;=)</code>: asserts that a group of characters can be matched to the left of the current position <em>(positive lookbehind)</em></li>
+<li><code>(?&lt;!</code>: asserts that a group of characters cannot be matched to the left of the current position <em>(negative lookbehind)</em></li>
+</ul>
+<h2>Worked example</h2>
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="c1">----- WORKED EXAMPLE -----</span>
+
+<span class="n">hello</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="ss">"hello"</span>
+
+<span class="n">h</span><span class="p">.</span><span class="n">llo</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"hello"</span><span class="p">,</span><span class="w"> </span><span class="ss">"hallo"</span><span class="p">,</span><span class="w"> </span><span class="ss">"hxllo"</span><span class="p">,</span><span class="w"> </span><span class="n">etc</span><span class="p">.</span>
+
+<span class="o">^</span><span class="n">hello</span><span class="w">        </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"hello"</span><span class="w"> </span><span class="k">only</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">it</span><span class="s1">'s at the start of a line</span>
+<span class="s1">world$        # this matches "world" only if it'</span><span class="n">s</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">line</span>
+
+<span class="n">a</span><span class="o">*</span><span class="w">            </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"a"</span><span class="p">,</span><span class="w"> </span><span class="ss">"aa"</span><span class="p">,</span><span class="w"> </span><span class="ss">"aaa"</span><span class="p">,</span><span class="w"> </span><span class="n">etc</span><span class="p">.,</span><span class="w"> </span><span class="n">including</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="n">string</span>
+<span class="n">a</span><span class="o">+</span><span class="w">            </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"a"</span><span class="p">,</span><span class="w"> </span><span class="ss">"aa"</span><span class="p">,</span><span class="w"> </span><span class="ss">"aaa"</span><span class="p">,</span><span class="w"> </span><span class="n">etc</span><span class="p">.,</span><span class="w"> </span><span class="n">but</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="n">string</span>
+<span class="n">a</span><span class="vm">?</span><span class="w">            </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"a"</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="n">string</span>
+<span class="n">a</span><span class="err">{</span><span class="mi">3</span><span class="err">}</span><span class="w">          </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="n">exactly</span><span class="w"> </span><span class="ss">"aaa"</span>
+<span class="n">a</span><span class="err">{</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="err">}</span><span class="w">        </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"aa"</span><span class="p">,</span><span class="w"> </span><span class="ss">"aaa"</span><span class="p">,</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ss">"aaaa"</span>
+
+<span class="o">[</span><span class="n">abc</span><span class="o">]</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"a"</span><span class="p">,</span><span class="w"> </span><span class="ss">"b"</span><span class="p">,</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ss">"c"</span>
+<span class="o">[</span><span class="n">^abc</span><span class="o">]</span><span class="w">        </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ow">any</span><span class="w"> </span><span class="k">character</span><span class="w"> </span><span class="ow">except</span><span class="w"> </span><span class="ss">"a"</span><span class="p">,</span><span class="w"> </span><span class="ss">"b"</span><span class="p">,</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ss">"c"</span>
+<span class="o">[</span><span class="n">a-z</span><span class="o">]</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ow">any</span><span class="w"> </span><span class="n">lowercase</span><span class="w"> </span><span class="n">letter</span>
+<span class="o">[</span><span class="n">A-Z</span><span class="o">]</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ow">any</span><span class="w"> </span><span class="n">uppercase</span><span class="w"> </span><span class="n">letter</span>
+<span class="o">[</span><span class="n">0-9</span><span class="o">]</span><span class="w">         </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ow">any</span><span class="w"> </span><span class="n">digit</span>
+
+<span class="p">(</span><span class="n">ab</span><span class="o">|</span><span class="n">cd</span><span class="p">)</span><span class="w">       </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"ab"</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ss">"cd"</span>
+<span class="p">(</span><span class="n">grape</span><span class="o">|</span><span class="n">apple</span><span class="p">)</span><span class="n">s</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">matches</span><span class="w"> </span><span class="ss">"grapes"</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="ss">"apples"</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://regexr.com/">RegExr: Learn, Build &amp; Test RegEx</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.rexegg.com/regex-quickstart.php">RexEgg: The world's most tyrannosaurical regex tutorial</a></li>
+<li><a target="_blank" rel="noopener" href="https://regex101.com/">regular expressions 101</a></li>
+<li><a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/ehchua/programming/howto/Regexe.html">Regular Expressions (Regex)</a> by NTU</li>
+<li><a target="_blank" rel="noopener" href="https://cheatography.com/davechild/cheat-sheets/regular-expressions/">Regular Expressions Cheat Sheet</a> by DaveChild</li>
+</ul>

@@ -1,0 +1,66 @@
+<p>Complete webscraping toolkit.</p>
+<h2>Introduction</h2>
+<ul>
+<li>open-source and collaborative web crawling framework specifically for Python</li>
+<li>powerful tool for data mining, automation, and building custom web crawlers</li>
+<li>capable of handling large-scale scraping tasks because base is built on Twisted <em>(asynchronous networking framework)</em></li>
+<li>extracts website data, processes it, then stores it to the following target outputs</li>
+<li><code>.json</code> <em>(JSON)</em>: lightweight and widely-used data interchange format ideal for web applications and APIs</li>
+<li><code>.csv</code> <em>(CSV)</em>: comma-separated values is a simple format used to store tabular data, compatible with applications like Excel, Google Sheets, and most databases</li>
+<li><code>.xml</code> <em>(XML)</em>: extensible markup language is a structured format useful for data interchange paritcularly for legacy systems and services</li>
+<li><code>.sql</code> <em>(SQL)</em>: structured query language is a descriptive language used to interact with relational databases such as SQLite, MySQL and PostgreSQL</li>
+<li><code>.py</code> <em>(Python)</em>: scraped data can be stored in Python's data structures <em>(lists, dictionaries, custom objects)</em> for custom processing</li>
+<li>ElasticSearch: a powerful search engine ideal for handling large volumes of data and complex queries</li>
+<li>MongoDB: a NoSQL database well-suited for storing unstructured or semi-structured data</li>
+<li>Direct API calls: scraped data can be directly piped to a REST API or other service endpoints</li>
+</ul>
+<h2>Installation</h2>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>scrapy
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<p>Create a new scrapy project with the below command.</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>scrapy<span class="w"> </span>startproject<span class="w"> </span>myproject<span class="w"> </span><span class="c1"># creates a new Scrapy project in the current directory</span>
+</code></pre></div>
+
+<p>A spider is a class that defines how to follow links through a website and extract data from its webpages.</p>
+<p>The below sample code creates a simple spider that scrapes quotes from the website <a target="_blank" rel="noopener" href="http://quotes.toscrape.com/"><em>Quotes to Scrape</em></a>.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">scrapy</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">QuotesSpider</span><span class="p">(</span><span class="n">scrapy</span><span class="o">.</span><span class="n">Spider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"quotes"</span>
+    <span class="n">start_urls</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'http://quotes.toscrape.com/'</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">quote</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s1">'div.quote'</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="p">{</span>
+                <span class="s1">'text'</span><span class="p">:</span> <span class="n">quote</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s1">'span.text::text'</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+                <span class="s1">'author'</span><span class="p">:</span> <span class="n">quote</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s1">'small.author::text'</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(),</span>
+                <span class="s1">'tags'</span><span class="p">:</span> <span class="n">quote</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s1">'div.tags a.tag::text'</span><span class="p">)</span><span class="o">.</span><span class="n">getall</span><span class="p">(),</span>
+            <span class="p">}</span>
+
+        <span class="n">next_page</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">css</span><span class="p">(</span><span class="s1">'li.next a::attr(href)'</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">next_page</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">response</span><span class="o">.</span><span class="n">follow</span><span class="p">(</span><span class="n">next_page</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parse</span><span class="p">)</span>
+</code></pre></div>
+
+<p>You can then run your spider with the below command.</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>scrapy<span class="w"> </span>crawl<span class="w"> </span>quotes<span class="w"> </span>-o<span class="w"> </span>quotes.json<span class="w"> </span><span class="c1"># runs the spider and outputs the scraped data to a quotes.json file</span>
+</code></pre></div>
+
+<p>You can further customize your spider within the <code>settings.py</code> file.</p>
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://scrapy.org/">scrapy.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/scrapy/scrapy">scrapy</a> Github repository</li>
+<li><a target="_blank" rel="noopener" href="https://docs.scrapy.org/en/latest/">Scrapy documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.scrapy.org/en/latest/topics/spiders.html">Scrapy Spiders documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://scrapy.org/download/">Download Scrapy</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/mBoX_JCKZTE?si=0CbkuRH5xegUs0zw">Scrapy Course – Python Web Scraping for Beginners</a> by freeCodeCamp.org</li>
+<li><a target="_blank" rel="noopener" href="https://www.reddit.com/r/webscraping/comments/wypsg4/what_are_your_thoughts_on_scrapy/">What are your thoughts on scrapy</a> by r/webscraping</li>
+<li><a target="_blank" rel="noopener" href="https://docs.scrapy.org/en/latest/intro/overview.html">Scrapy at a glance</a></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/19687421/difference-between-beautifulsoup-and-scrapy-crawler">Difference between BeautifulSoup and Scrapy crawler?</a> by Stack Overflow</li>
+<li><a target="_blank" rel="noopener" href="https://twisted.org/">twisted.org</a></li>
+</ul>

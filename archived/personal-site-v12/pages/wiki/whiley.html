@@ -1,0 +1,184 @@
+<p>Functional language for development of tools, static analyzers and DSLs.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- COMMENT ----- </span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is a </span>
+<span class="cm">multi-line </span>
+<span class="cm">comment </span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- PRINTING ----- </span>
+    <span class="c1">// io.print() =&gt; receives a string argument which is then printed to the stdout and this does not include a newline by default</span>
+    <span class="c1">// io.println() =&gt; receives a string argument which is then printed to the stdout and automatically includes a newline at the end of the output</span>
+
+<span class="n">io</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"this does not include a newline and we must explicitly specify its inclusion as here</span><span class="se">\n</span><span class="s">"</span><span class="p">)</span>
+<span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"this has a newline and we do not need to specify it, it comes with it"</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- QUICKSTART ----- </span>
+    <span class="c1">// statically strongly-typed language with robust error handling</span>
+    <span class="c1">// adheres to functional paradigms with support for pure functions, immutability, and higher-order functions</span>
+    <span class="c1">// concurrency support and parallelism</span>
+    <span class="c1">// inherits its modern and easy to understand, indentation-focused syntax from Python</span>
+    <span class="c1">// provides first-class support for contracts and conditions (preconditions, postconditions, invariants)</span>
+    <span class="c1">// therefore, Whiley is commonly used for development of system software, formal methods and verification</span>
+    <span class="c1">// also used for middleware and web services</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- TYPE ----- </span>
+    <span class="c1">// below are some of Whiley's primitive datatypes</span>
+    <span class="c1">// int =&gt; stores an integer number value</span>
+    <span class="c1">// real =&gt; stores a floating-point number value</span>
+    <span class="c1">// bool =&gt; true, false</span>
+    <span class="c1">// char =&gt; stores a character value declared within '' single quotation marks</span>
+    <span class="c1">// string =&gt; stores a string value declared within "" double quotation marks</span>
+    <span class="c1">// null =&gt; special value that represents the absence of any value stored in a variable</span>
+    <span class="c1">// Void =&gt; represents a null datatype within the context of function definitions and their type signatures</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- OPERATOR ----- </span>
+
+<span class="c1">// --- ARITHMETIC OPERATORS ---</span>
+
+<span class="o">+</span> <span class="c1">// addition</span>
+<span class="o">-</span> <span class="c1">// subtraction</span>
+<span class="o">*</span> <span class="c1">// multiplication</span>
+<span class="o">/</span> <span class="c1">// division</span>
+<span class="o">%</span> <span class="c1">// modulo</span>
+
+<span class="c1">// --- COMPARISON OPERATORS ---</span>
+
+<span class="o">==</span> <span class="c1">// complete equality check for both value and type</span>
+<span class="o">!=</span> <span class="c1">// complete inequality check for both value and type</span>
+<span class="o">&gt;</span> <span class="c1">// comparison operator</span>
+<span class="o">&lt;</span> <span class="c1">// comparison operator</span>
+<span class="o">&gt;=</span> <span class="c1">// comparison operator</span>
+<span class="o">&lt;=</span> <span class="c1">// comparison operator</span>
+
+<span class="c1">// --- LOGICAL OPERATORS ---</span>
+
+<span class="o">&amp;&amp;</span> <span class="c1">// logical and</span>
+<span class="o">||</span> <span class="c1">// logical or</span>
+<span class="o">!</span> <span class="c1">// logical not</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- CONTROL STRUCTURE ----- </span>
+
+<span class="c1">// --- CONDITIONALS ---</span>
+
+<span class="c1">// IF ELSE IF ELSE</span>
+
+<span class="kd">function</span> <span class="n">classifyNumber</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">void</span><span class="o">:</span>
+    <span class="kr">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">x</span> <span class="o">++</span> <span class="s">" is positive"</span><span class="p">);</span>
+    <span class="kr">else</span> <span class="kr">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">x</span> <span class="o">++</span> <span class="s">" is negative"</span><span class="p">);</span>
+    <span class="kr">else</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">x</span> <span class="o">++</span> <span class="s">" is zero"</span><span class="p">);</span>
+
+<span class="c1">// --- LOOPS ---</span>
+
+<span class="c1">// FOR IN </span>
+    <span class="c1">// used for iteration and traversal over iterable data structures</span>
+    <span class="c1">// the equivalent of for in loops similar to those in Python and foreach loops in PHP</span>
+    <span class="c1">// .. =&gt; dynamically generates an integer-based range, which is an iterable data structure, similar to the range-creation operator in Haskell and Rust</span>
+
+<span class="kd">function</span> <span class="n">printRange</span><span class="p">(</span><span class="kt">int</span> <span class="n">start</span><span class="p">,</span> <span class="kt">int</span> <span class="n">end</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">void</span><span class="o">:</span>
+    <span class="kr">for</span> <span class="n">i</span> <span class="kr">in</span> <span class="n">start</span> <span class="p">..</span> <span class="n">end</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Current number: "</span> <span class="o">++</span> <span class="n">i</span><span class="p">);</span>
+
+<span class="kd">function</span> <span class="n">printArray</span><span class="p">(</span><span class="kt">int</span><span class="p">[]</span> <span class="n">numbers</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">void</span><span class="o">:</span>
+    <span class="kr">for</span> <span class="n">n</span> <span class="kr">in</span> <span class="n">numbers</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Current number: "</span> <span class="o">++</span> <span class="n">n</span><span class="p">);</span>
+
+<span class="c1">// WHILE</span>
+    <span class="c1">// operates the same as you'd expect, similar to while loops in most other programming languages</span>
+
+<span class="kd">function</span> <span class="n">countdown</span><span class="p">(</span><span class="kt">int</span> <span class="n">start</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">void</span><span class="o">:</span>
+    <span class="kr">while</span> <span class="n">start</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">:</span>
+        <span class="n">io</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">start</span><span class="p">);</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">start</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- DATA STRUCTURE ----- </span>
+    <span class="c1">// array =&gt; fixed-size ordered indexed collection of elements of the same datatype declared within [] square brackets</span>
+    <span class="c1">// dictionary =&gt; dynamically-sized unordered collection of key-value pairs with unique keys and values of multiple datatypes, the equivalent of arrays in most other programming languages, declared within {} curly braces</span>
+    <span class="c1">// record =&gt; fixed-size user-defined collection of named fields and their corresponding datatypes, the equivalent of Structs in Go and Typescript</span>
+
+<span class="kt">int</span><span class="p">[]</span> <span class="n">anExampleIntegerArray</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">string</span><span class="p">[]</span> <span class="n">anExampleStringArray</span> <span class="o">=</span> <span class="p">[</span><span class="s">"Alice"</span><span class="p">,</span> <span class="s">"Bob"</span><span class="p">,</span> <span class="s">"Charlie"</span><span class="p">]</span>
+
+<span class="n">string</span><span class="p">[</span><span class="kt">int</span><span class="p">]</span> <span class="n">anExampleDictionary</span> <span class="o">=</span> <span class="p">{</span>
+                                    <span class="mi">0</span><span class="o">:</span> <span class="s">"zero"</span><span class="p">,</span>
+                                    <span class="mi">1</span><span class="o">:</span> <span class="s">"one"</span><span class="p">,</span> 
+                                    <span class="mi">2</span><span class="o">:</span> <span class="s">"two"</span><span class="p">,</span>
+                                    <span class="mi">3</span><span class="o">:</span> <span class="s">"three"</span><span class="p">,</span>
+                                    <span class="mi">4</span><span class="o">:</span> <span class="s">"four"</span><span class="p">,</span>
+                                    <span class="mi">5</span><span class="o">:</span> <span class="s">"five"</span><span class="p">,</span>
+                                    <span class="mi">6</span><span class="o">:</span> <span class="s">"six"</span><span class="p">,</span>
+                                    <span class="mi">7</span><span class="o">:</span> <span class="s">"seven"</span><span class="p">,</span>
+                                    <span class="mi">8</span><span class="o">:</span> <span class="s">"eight"</span><span class="p">,</span>
+                                    <span class="mi">9</span><span class="o">:</span> <span class="s">"nine"</span>
+                                <span class="p">}</span>
+
+<span class="n">string</span><span class="p">[</span><span class="kt">int</span><span class="p">]</span> <span class="n">phoneBook</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s">"Alice"</span><span class="o">:</span> <span class="mi">123456789</span><span class="p">,</span> 
+                            <span class="s">"Bob"</span><span class="o">:</span> <span class="mi">987654321</span><span class="p">,</span>
+                            <span class="s">"Charlie"</span><span class="o">:</span> <span class="mi">111111111</span>
+                        <span class="p">};</span> 
+
+<span class="n">record</span> <span class="n">anExampleRecord</span><span class="o">:</span>
+    <span class="kt">int</span> <span class="n">Age</span>
+    <span class="n">string</span> <span class="n">Name</span>
+    <span class="n">char</span> <span class="n">Grade</span>
+    <span class="kt">real</span> <span class="n">ActualGrade</span>
+
+<span class="n">record</span> <span class="n">threeDimensionalCoordinate</span><span class="o">:</span>
+    <span class="kt">int</span> <span class="n">X</span>
+    <span class="kt">int</span> <span class="n">Y</span>
+    <span class="kt">int</span> <span class="n">Z</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- FUNCTION ----- </span>
+    <span class="c1">// function &lt;functionName&gt; ( &lt;parameterName(s)&gt; &lt;parameterDatatype(s)&gt; ) -&gt; &lt;returnDatatype(s)&gt;: &lt;functionDefinitionBody&gt; =&gt; declaration and definition of a named function</span>
+
+<span class="kd">function</span> <span class="n">max</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="p">,</span> <span class="kt">int</span> <span class="n">y</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">int</span><span class="o">:</span>
+    <span class="kr">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">y</span><span class="o">:</span>
+        <span class="kr">return</span> <span class="n">x</span>
+    <span class="kr">else</span><span class="o">:</span>
+        <span class="kr">return</span> <span class="n">y</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>anonymous functions <em>(lambdas)</em></li>
+<li>nominal types</li>
+<li>type aliases</li>
+<li>union types</li>
+<li>intersection types</li>
+<li>subtyping</li>
+<li>type quantifiers</li>
+<li>nullable types</li>
+<li>type parameterization</li>
+<li>recursive types</li>
+<li>function reference types</li>
+<li>method reference types</li>
+<li>type invariants</li>
+<li>existential quantification</li>
+<li>universal quantification</li>
+<li><a target="_blank" rel="noopener" href="https://whiley.org/install/">install whiley</a></li>
+<li><a target="_blank" rel="noopener" href="https://whiley.org/">whiley.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Whiley/WhileyDocs">whiley documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://whiley.org/pdfs/GettingStartedWithWhiley.pdf">getting started with whiley</a></li>
+</ul>

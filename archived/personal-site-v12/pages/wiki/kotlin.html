@@ -1,0 +1,254 @@
+<p>Language for native android development and the browser.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- COMMENT ----------</span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is a </span>
+<span class="cm">multi-line</span>
+<span class="cm">comment</span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- PRINT ----------</span>
+<span class="w">    </span><span class="c1">// print =&gt; prints a string to the stdout and does not include a newline</span>
+<span class="w">    </span><span class="c1">// println =&gt; prints a string to the stdout and appends a newline to the output</span>
+<span class="w">    </span><span class="c1">// $ =&gt; allows for string interpolation to embed values within a formatted string</span>
+
+<span class="n">print</span><span class="p">(</span><span class="s">"this does not include a newline and one must be explicitly specified\n"</span><span class="p">)</span>
+<span class="n">println</span><span class="p">(</span><span class="s">"this already includes a newline"</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">x</span><span class="p">:</span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"okay"</span>
+<span class="n">print</span><span class="p">(</span><span class="s">"</span><span class="si">$</span><span class="n">x</span><span class="s"> thanks"</span><span class="p">)</span><span class="w"> </span><span class="c1">// allows for string interpolation</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- QUICKSTART ----------</span>
+<span class="w">    </span><span class="c1">// package =&gt; declares a namespace for code within the current source file</span>
+<span class="w">    </span><span class="c1">// all kotlin code runs within the main function</span>
+
+<span class="k">package</span><span class="w"> </span><span class="nn">learningKotlin</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// add your code here</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Variables</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- VARIABLE ----------</span>
+<span class="w">    </span><span class="c1">// variable values are non-nullable by default</span>
+<span class="w">    </span><span class="c1">// val =&gt; declares and assigns a variable that cannot be reassigned after assignment</span>
+<span class="w">    </span><span class="c1">// var =&gt; declares and assigns a variable that can be reassigned after assignment</span>
+<span class="w">    </span><span class="c1">// : =&gt; specifies data type of a given variable</span>
+<span class="w">    </span><span class="c1">// ? =&gt; specified a variable can store a null value</span>
+<span class="w">        </span><span class="c1">// ?. =&gt; access an attribute of a nullable variable</span>
+<span class="w">        </span><span class="c1">// ?: =&gt; specifies a default value to use if the variable value is null</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">permInt</span><span class="p">:</span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="c1">// cannot be reassigned</span>
+<span class="kd">var</span><span class="w"> </span><span class="nv">tempInt</span><span class="p">:</span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="w"> </span>
+<span class="n">tempInt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="c1">// this is valid kotlin and tempInt can continue to be reassigned later</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">stringButNullable</span><span class="p">:</span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"watermelon but could also be null"</span>
+<span class="n">print</span><span class="p">(</span><span class="n">stringButNullable</span><span class="o">?.</span><span class="na">length</span><span class="p">)</span><span class="w"> </span><span class="c1">// this prints 33 to the stdout</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">blud</span><span class="p">:</span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="n">print</span><span class="p">(</span><span class="n">blud</span><span class="o">?.</span><span class="na">length</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="c1">// this prints -1 to the stdout since blud's value is null so it defaults to -1 when getting null for blud's length</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- TYPE ----------</span>
+<span class="w">    </span><span class="c1">// Byte =&gt; 8-bit integer number</span>
+<span class="w">    </span><span class="c1">// Short =&gt; 16-bit integer number</span>
+<span class="w">    </span><span class="c1">// Int =&gt; 32-bit integer number</span>
+<span class="w">    </span><span class="c1">// Long =&gt; 64-bit integer number</span>
+<span class="w">    </span><span class="c1">// Float =&gt; 32-bit single-precision floating point number</span>
+<span class="w">    </span><span class="c1">// Double =&gt; 64-bit double-precision floating point number</span>
+<span class="w">    </span><span class="c1">// Boolean =&gt; true, false</span>
+<span class="w">    </span><span class="c1">// Char =&gt; '' single quotation marks</span>
+<span class="w">    </span><span class="c1">// String =&gt; "" double quotation marks</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- OPERATOR ----------</span>
+
+<span class="c1">// ARITHMETIC OPERATORS</span>
+<span class="w">    </span><span class="c1">// + =&gt; addition</span>
+<span class="w">    </span><span class="c1">// - =&gt; subtraction</span>
+<span class="w">    </span><span class="c1">// * =&gt; multiplication</span>
+<span class="w">    </span><span class="c1">// / =&gt; divison</span>
+<span class="w">    </span><span class="c1">// % =&gt; modulo operator</span>
+<span class="w">    </span><span class="c1">// += =&gt; addition and reassignment</span>
+<span class="w">    </span><span class="c1">// -= =&gt; subtraction and reassignment</span>
+<span class="w">    </span><span class="c1">// *= =&gt; multiplication and reassignment</span>
+<span class="w">    </span><span class="c1">// /= =&gt; divison and reassignment</span>
+<span class="w">    </span><span class="c1">// %= =&gt; modulus and reassignment</span>
+
+<span class="c1">// LOGICAL OPERATORS</span>
+<span class="w">    </span><span class="c1">// &amp;&amp; =&gt; logical and</span>
+<span class="w">    </span><span class="c1">// || =&gt; logical or</span>
+<span class="w">    </span><span class="c1">// ! =&gt; logical not</span>
+
+<span class="c1">// COMPARISON OPERATORS</span>
+<span class="w">    </span><span class="c1">// == =&gt; partial equality check for structural equality in value</span>
+<span class="w">    </span><span class="c1">// != =&gt; partial inequality check for structural equality in value</span>
+<span class="w">    </span><span class="c1">// === =&gt; complete equality check for referential equality in value and type by pointing to the same object in memory</span>
+<span class="w">    </span><span class="c1">// !== =&gt; complete inequality check for referential equality in value and type by pointing to the same object in memory</span>
+<span class="w">    </span><span class="c1">// &lt; &gt; &lt;= &gt;= are also comparison operators</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- CONTROL STRUCTURE ----------</span>
+
+<span class="c1">// ---------- CONDITIONALS ----------</span>
+
+<span class="c1">// IF ELSE IF ELSE </span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s">"x is bigger than 10"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s">"x is smaller than 10"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s">"x equals to 10"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// WHEN </span>
+<span class="w">    </span><span class="c1">// Kotlin's powerful pattern-matching construct similar to switch case statements in other languages, which can be embedded in expressions as well</span>
+<span class="w">    </span><span class="c1">// -&gt; =&gt; specifies the relationship between each case statement and the expression block to be run, note that indentation and line breaks matter</span>
+<span class="w">    </span><span class="c1">// else =&gt; specifies the default case if all other conditions fail to be met</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">dayOfWeek</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">dayOfWeek</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="m">1</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Monday"</span><span class="p">)</span>
+<span class="w">    </span><span class="m">2</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Tuesday"</span><span class="p">)</span>
+<span class="w">    </span><span class="m">3</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Wednesday"</span><span class="p">)</span>
+<span class="w">    </span><span class="m">4</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Thursday"</span><span class="p">)</span>
+<span class="w">    </span><span class="m">5</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Friday"</span><span class="p">)</span>
+<span class="w">    </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Weekend"</span><span class="p">)</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="s">"Invalid day"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// when block evaluating to a value</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">getDayType</span><span class="p">(</span><span class="n">dayOfWeek</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">dayOfWeek</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Weekday"</span>
+<span class="w">        </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Weekend"</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"Invalid day"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// when block within a function expression</span>
+
+<span class="c1">// ---------- LOOPS ----------</span>
+
+<span class="c1">// WHILE LOOP</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+<span class="w">    </span><span class="n">count</span><span class="o">++</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// prints 01234 to the stdout</span>
+
+<span class="c1">// DO WHILE LOOP</span>
+
+<span class="kd">var</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="n">i</span><span class="o">++</span>
+<span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="c1">// prints 012 to the stdout</span>
+
+<span class="c1">// FOR LOOP</span>
+<span class="w">    </span><span class="c1">// for in =&gt; iteration over an iterable data structure, including ranges</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// this prints 12345 to the stdout</span>
+
+<span class="c1">// RANGES</span>
+<span class="w">    </span><span class="c1">// .. =&gt; creates an inclusive range on both ends that can be iterated over</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">rangeList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="m">10.</span><span class="p">.</span><span class="m">15</span><span class="p">).</span><span class="na">toList</span><span class="p">()</span><span class="w"> </span><span class="c1">// evaluates to [10, 11, 12, 13, 14, 15]</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">checkIfInRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1.</span><span class="p">.</span><span class="m">5</span><span class="w"> </span><span class="c1">// evaluates to boolean true</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- DATA STRUCTURE ----------</span>
+
+<span class="c1">// ARRAY</span>
+<span class="w">    </span><span class="c1">// fixed-sized ordered sequence of elements of the same type, limited functionality for array manipiulation but kotlin arrays are mutable by default so array values can be reassigned after initial declaration and assignment, although their size cannot be changed</span>
+<span class="w">    </span><span class="c1">// arrayOf =&gt; declares and creates an array literal with the type Array&lt;{ELEMENT TYPE}&gt;</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">array</span><span class="p">:</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arrayOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">array</span><span class="o">[</span><span class="m">2</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="c1">// arrays are inherently mutable so we can reassign existing values, but cannot modify the size of the array</span>
+
+<span class="c1">// LIST</span>
+<span class="w">    </span><span class="c1">// fixed-size or dynamically-sized ordered sequence of elements of the same type, higher-order functions like filter, map and reduce can be called on lists</span>
+<span class="w">    </span><span class="c1">// listOf =&gt; declares and creates an immutable list with the type List&lt;{ELEMENT TYPE}&gt; that cannot be modified after declaration and initial assignment</span>
+<span class="w">    </span><span class="c1">// mutableListOf =&gt; declares and creates a mutable list with the type MutableList&lt;{ELEMENT TYPE}&gt; that can be modified after declaration and initial assignment</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">numbers</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">mutableNumbers</span><span class="p">:</span><span class="w"> </span><span class="n">MutableList</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">mutableNumbers</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="m">6</span><span class="p">)</span><span class="w"> </span><span class="c1">// this and other list functions exist to interact with lists</span>
+
+<span class="c1">// MAP</span>
+<span class="w">    </span><span class="c1">// fixed-size or dynamically-sized unordered collections of key-value pairs</span>
+<span class="w">    </span><span class="c1">// mapOf =&gt; declares and creates an immutable map with the type Map&lt;{KEY TYPE}, {VALUE TYPE}&gt; that cannot be modified after declaration and initial assignment, immutable maps are read-only</span>
+<span class="w">    </span><span class="c1">// mutableMapOf =&gt; declares and creates a mutable map with the type MutableMap&lt;{KEY TYPE}, {VALUE TYPE}&gt; that can be modified after declaration and initial assignment</span>
+<span class="w">    </span><span class="c1">// to =&gt; specifies the relationship between a key and a value in a Map</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">map</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">"one"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"two"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"three"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">mutableMap</span><span class="p">:</span><span class="w"> </span><span class="n">MutableMap</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableMapOf</span><span class="p">(</span><span class="s">"one"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">"two"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s">"three"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">valueOne</span><span class="p">:</span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableMap</span><span class="o">[</span><span class="s">"one"</span><span class="o">]</span><span class="w"> </span><span class="c1">// this retreives the Int value 1 stored at the corresponding String key "one" and assigns it to a variable</span>
+<span class="n">mutableMap</span><span class="o">[</span><span class="s">"four"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="c1">// this adds a new key-value pair</span>
+<span class="n">mutableMap</span><span class="o">[</span><span class="s">"two"</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="c1">// this updates an existing value</span>
+<span class="n">mutableMap</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="s">"three"</span><span class="p">)</span><span class="w"> </span><span class="c1">// this removes a key-value pair</span>
+
+<span class="c1">// SET</span>
+<span class="w">    </span><span class="c1">// fixed-size or dynamically-sized unordered collections of unique elements</span>
+<span class="w">    </span><span class="c1">// setOf =&gt; declares and creates an immutable set with the type Set&lt;{ELEMENT TYPE}&gt; that cannot be modified after declaration and initial assignment</span>
+<span class="w">    </span><span class="c1">// mutableSetOf =&gt; declares and creates a mutable set with the type MutableSet&lt;{ELEMENT TYPE}&gt; that can be modified after declaration and initial assignment</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">uniqueNumbers</span><span class="p">:</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">setOf</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">uniqueFruits</span><span class="p">:</span><span class="w"> </span><span class="n">MutableSet</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableSetOf</span><span class="p">(</span><span class="s">"apple"</span><span class="p">,</span><span class="w"> </span><span class="s">"banana"</span><span class="p">,</span><span class="w"> </span><span class="s">"orange"</span><span class="p">)</span>
+<span class="n">uniqueFruits</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">"grape"</span><span class="p">)</span>
+<span class="n">uniqueFruits</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="s">"banana"</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- FUNCTION ----------</span>
+<span class="w">    </span><span class="c1">// functions are first-class citizens, allowing for higher-order functions like map, filter and reduce</span>
+<span class="w">    </span><span class="c1">// fun =&gt; declares and creates a function and specifies its parameter and return type with : colon</span>
+<span class="w">    </span><span class="c1">// return =&gt; specifies the return expression, though kotlin functions support implicit return of the last expression provided</span>
+<span class="w">    </span><span class="c1">// vararg =&gt; allows for a variable number of arguments to be passed to a function</span>
+<span class="w">    </span><span class="c1">// functions that are a single expression can be expressed as a single-line expression with an = assignment operator</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">hello</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"Hello, </span><span class="si">$</span><span class="n">name</span><span class="s">!"</span>
+<span class="p">}</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">varargExample</span><span class="p">(</span><span class="k">vararg</span><span class="w"> </span><span class="n">names</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s">"argument has </span><span class="si">${</span><span class="n">names</span><span class="p">.</span><span class="na">size</span><span class="si">}</span><span class="s"> elements"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// takes in a variable number of arguments and prints out the number of arguments provided</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">odd</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="c1">// a single-line expression</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>anonymous functions</li>
+<li>with</li>
+<li>is</li>
+<li>enum</li>
+<li>object</li>
+<li>operator</li>
+<li>OOP</li>
+<li>data classes</li>
+<li>destructuring</li>
+<li><a target="_blank" rel="noopener" href="https://play.kotlinlang.org/#eyJ2ZXJzaW9uIjoiMS45LjIxIiwicGxhdGZvcm0iOiJqYXZhIiwiYXJncyI6IiIsIm5vbmVNYXJrZXJzIjp0cnVlLCJ0aGVtZSI6ImlkZWEiLCJjb2RlIjoiLyoqXG4gKiBZb3UgY2FuIGVkaXQsIHJ1biwgYW5kIHNoYXJlIHRoaXMgY29kZS5cbiAqIHBsYXkua290bGlubGFuZy5vcmdcbiAqL1xuZnVuIG1haW4oKSB7XG4gICAgcHJpbnRsbihcIkhlbGxvLCB3b3JsZCEhIVwiKVxufSJ9">kotlin playground</a></li>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/home.html">kotlin documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/kotlin/">learn kotlin in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://developer.android.com/codelabs/build-your-first-android-app-kotlin#0">app development in kotlin</a></li>
+<li><a target="_blank" rel="noopener" href="https://tjah.medium.com/lets-build-an-android-app-with-kotlin-6fa0fe977e1c">fact app in kotlin</a></li>
+</ul>

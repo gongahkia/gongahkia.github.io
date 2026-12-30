@@ -1,0 +1,77 @@
+<p>Secure Shell (SSH) is a standard UNIX tool that allows for secure connection to remote servers.</p>
+<h2>Installation</h2>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>openssh-client
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="cp"># ---------- QUICKSTART ----------</span>
+<span class="w">    </span><span class="cp"># SSH enables encrypted communication sessions, ensuring confidentiality and data integrity</span>
+<span class="w">    </span><span class="cp"># Mostly used for remote logins, command execution on remote servers and file transfer</span>
+
+<span class="cp"># ----- COMMANDS -----</span>
+<span class="w">    </span><span class="cp"># ssh =&gt; connects to the remote server under the specified username and hostname (or IP address), seperated by @ ampersand character</span>
+<span class="w">        </span><span class="cp"># ssh commands can be further augmented with flags</span>
+<span class="w">    </span><span class="cp"># '' =&gt; runs the specified command between the '' single quotes on the remote server</span>
+<span class="w">    </span><span class="cp"># ssh-keygen =&gt; generates, manages and converts ssh keys</span>
+<span class="w">    </span><span class="cp"># ssh-copy-id =&gt; copies ssh public key to the remote server's authorized_keys file, enabling future passwordless ssh logins to that remote server</span>
+<span class="w">    </span><span class="cp"># ssh-add =&gt; adds a key to the ssh agent</span>
+<span class="w">    </span><span class="cp"># ssh-agent =&gt; store private keys used for public key authentication</span>
+<span class="w">    </span><span class="cp"># scp =&gt; securely copies files between local machine and remote system</span>
+<span class="w">    </span><span class="cp"># sftp =&gt; securely transfers files over an encrypted ssh session</span>
+
+<span class="n">ssh</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+<span class="n">ssh</span><span class="w"> </span><span class="n">gongahkia</span><span class="mf">@192.168.1.2</span>
+
+<span class="n">ssh</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span><span class="w"> </span><span class="err">'</span><span class="n">ls</span><span class="w"> </span><span class="o">-</span><span class="n">l</span><span class="err">'</span>
+<span class="n">ssh</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span><span class="w"> </span><span class="err">'</span><span class="n">mdkir</span><span class="w"> </span><span class="n">watermelon</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">touch</span><span class="w"> </span><span class="n">watermelon</span><span class="p">.</span><span class="n">yaml</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="n">watermelon</span><span class="p">.</span><span class="n">yaml</span><span class="w"> </span><span class="n">watermelon</span><span class="err">'</span>
+<span class="n">ssh</span><span class="o">-</span><span class="n">add</span><span class="w"> </span><span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">private_key</span>
+
+<span class="n">scp</span><span class="w"> </span><span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">local_file</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span><span class="o">:/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">remote_directory</span>
+<span class="n">sftp</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+
+<span class="cp"># ----- FLAGS -----</span>
+<span class="w">    </span><span class="cp"># -p =&gt; specifies a non-default SSH port that the user wants to connect to</span>
+<span class="w">    </span><span class="cp"># -i =&gt; designates a specific identity file and its corresponding private key for authentication</span>
+<span class="w">    </span><span class="cp"># -t =&gt; specifies the type of key to be created during key generation</span>
+<span class="w">    </span><span class="cp"># -b =&gt; specifies number of bits in the key</span>
+<span class="w">    </span><span class="cp"># -l =&gt; lists all keys loaded within the ssh agent</span>
+<span class="w">    </span><span class="cp"># -C =&gt; adds a comment to the key used to identify the key and its owner (often an email address is used as identification)</span>
+<span class="w">    </span><span class="cp"># -L local_port:remote_host:remote_port =&gt; forwards a local port to a remote server</span>
+<span class="w">    </span><span class="cp"># -R remote_port:local_host:local_port =&gt; forwards a remote port to a local machine</span>
+
+<span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="mi">2222</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+<span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">private_key</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+
+<span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span><span class="w"> </span><span class="o">-</span><span class="n">t</span><span class="w"> </span><span class="n">rsa</span><span class="w"> </span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="mi">2048</span><span class="w"> </span><span class="o">-</span><span class="n">C</span><span class="w"> </span><span class="s">"your_email@example.com"</span>
+<span class="n">ssh</span><span class="o">-</span><span class="k">copy</span><span class="o">-</span><span class="kt">id</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+
+<span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">L</span><span class="w"> </span><span class="n">local_port</span><span class="o">:</span><span class="n">remote_host</span><span class="o">:</span><span class="n">remote_port</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+<span class="n">ssh</span><span class="w"> </span><span class="o">-</span><span class="n">R</span><span class="w"> </span><span class="n">remote_port</span><span class="o">:</span><span class="n">local_host</span><span class="o">:</span><span class="n">local_port</span><span class="w"> </span><span class="n">username</span><span class="p">@</span><span class="n">hostname</span>
+
+<span class="n">ssh</span><span class="o">-</span><span class="n">add</span><span class="w"> </span><span class="o">-</span><span class="n">l</span>
+</code></pre></div>
+
+<h3>SSH config file</h3>
+<p>SSH settings are found in the <code>~/.ssh/config</code> filepath.</p>
+<div class="codehilite"><pre><span></span><code>---------- SSH CONFIG FILE ----------
+  -- hosts can be added to the SSH config file to allow for more convenient connection
+
+Host example
+    HostName example.com
+    User username
+    Port 2222
+    IdentityFile ~/.ssh/id_rsa
+</code></pre></div>
+
+<p>To connect to the remote server <code>example.com</code>, we enter</p>
+<div class="codehilite"><pre><span></span><code>ssh example
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.openssh.com/manual.html">openSSH documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://schh.medium.com/ssh-for-dummies-ea168e6ff547">SSH for dummies</a></li>
+<li><a target="_blank" rel="noopener" href="https://grahamhelton.com/blog/ssh-cheatsheet/">excruciatingly detailed but useful SSH cheatsheet</a></li>
+<li><a target="_blank" rel="noopener" href="https://quickref.me/ssh.html">condensed SSH cheatsheet</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/v45p_kJV9i4?si=mu113TK-LQ1bKT_u">learn SSH in 6 minutes</a></li>
+</ul>

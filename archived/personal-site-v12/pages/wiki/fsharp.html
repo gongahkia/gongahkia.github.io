@@ -1,0 +1,258 @@
+<h2>Quickstart</h2>
+<ul>
+<li>functional</li>
+<li>supports object-oriented patterns</li>
+<li>foss</li>
+<li>runs on linux, osx, windows</li>
+</ul>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// single line comment</span>
+
+<span class="c">(* multi</span>
+<span class="c">line</span>
+<span class="c">comment, </span>
+<span class="c">similar</span>
+<span class="c">to </span>
+<span class="c">OCaml *)</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- PRINT ----------</span>
+<span class="w">    </span><span class="c1">// printf and printfn can be used to directly print string literals</span>
+
+<span class="n">printf</span><span class="w"> </span><span class="s">"hello world</span><span class="se">\n</span><span class="s">"</span><span class="w"> </span><span class="c1">// printf prints without the newline</span>
+<span class="n">printfn</span><span class="w"> </span><span class="s">"hello world"</span><span class="w"> </span><span class="c1">// printfn prints with a newline character</span>
+
+<span class="c1">// ---------- FORMATTED STRING ----------</span>
+<span class="w">    </span><span class="c1">// $ and {} used for string interpolation</span>
+<span class="w">    </span><span class="c1">// both printf and printfn can print formatted strings with format specifiers using the syntax of {PRINT FUNCTION} {STRING WITH FORMAT SPECIFIFERS} {VARIABLES}</span>
+<span class="w">        </span><span class="c1">// %s =&gt; string</span>
+<span class="w">        </span><span class="c1">// %d =&gt; decimal</span>
+<span class="w">        </span><span class="c1">// %i =&gt; integer</span>
+<span class="w">        </span><span class="c1">// %x =&gt; hexadecimal</span>
+<span class="w">        </span><span class="c1">// %f =&gt; floating point number</span>
+<span class="w">        </span><span class="c1">// %e =&gt; exponential</span>
+<span class="w">        </span><span class="c1">// %g =&gt; general format (automatically chooses between %f and %e)</span>
+<span class="w">        </span><span class="c1">// %b =&gt; boolean</span>
+<span class="w">        </span><span class="c1">// %c =&gt; character</span>
+<span class="w">        </span><span class="c1">// %A =&gt; prints values using F#'s default formatting</span>
+<span class="w">        </span><span class="c1">// %Ns =&gt; specifies a minimum field width of N characters for strings</span>
+<span class="w">        </span><span class="c1">// %Nd =&gt; specifies a minimum field width of N characters for decimals</span>
+<span class="w">        </span><span class="c1">// %Ni =&gt; specifies a minimum field width of N characters for integers</span>
+<span class="w">        </span><span class="c1">// %N.Mf =&gt; specifies a minimum field width of N characters and M decimal places for floating point numbers</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">dish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cereal chicken"</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="o">.</span><span class="mi">50</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">finSentence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">$</span><span class="s">"This {dish} costs {cost}"</span>
+<span class="n">printfn</span><span class="w"> </span><span class="s">"%s"</span><span class="w"> </span><span class="n">finSentence</span><span class="w"> </span><span class="c1">// printing of a string variable using string interpolation</span>
+</code></pre></div>
+
+<h2>Variables</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- VARIABLE ----------</span>
+<span class="w">    </span><span class="c1">// let defines an immutable variables </span>
+<span class="w">    </span><span class="c1">// type declaration is not required</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">anInt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">myFloat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="o">.</span><span class="mi">14</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">myString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"smacks"</span>
+
+<span class="c1">// NOTE</span>
+
+<span class="o">=</span><span class="w"> </span><span class="c1">// both the assignment operator AND equality check operator (for equality checks similar to == or === in other languages)</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- TYPE ----------</span>
+<span class="w">    </span><span class="c1">// expressions and values are immutable by default</span>
+<span class="w">    </span><span class="c1">// int =&gt; 32-bit signed int (42)</span>
+<span class="w">    </span><span class="c1">// int64 =&gt; 64-bit signed int (10000)</span>
+<span class="w">    </span><span class="c1">// float =&gt; 64-bit floating point number (3.42)</span>
+<span class="w">    </span><span class="c1">// char =&gt; single unicode character, single-quoted ('a')</span>
+<span class="w">    </span><span class="c1">// string =&gt; sequence of characters, double-quoted ("watermelon")</span>
+<span class="w">    </span><span class="c1">// bool =&gt; boolean value (true, false)</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- LIST ----------</span>
+<span class="w">    </span><span class="c1">// lists are immutable, so any functions or operators that are called on the list return a copy or must be reassigned</span>
+<span class="w">    </span><span class="c1">// ordered collections of elements of the same type</span>
+<span class="w">    </span><span class="c1">// lists are wrapped with [] square brackets, and ; semicolon delimited (instead of the usual commas)</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">aList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">2</span><span class="o">;</span><span class="w"> </span><span class="mi">3</span><span class="o">;</span><span class="w"> </span><span class="mi">4</span><span class="o">;</span><span class="w"> </span><span class="mi">5</span><span class="o">]</span>
+
+<span class="c1">// LIST METHODS</span>
+<span class="w">    </span><span class="c1">// see below for other list functions</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">addedToList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">aList</span><span class="w"> </span><span class="c1">// :: adds an element to the front of the list, so this evaluates to [1; 2; 3; 4; 5]</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">concatTwoLists</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">0</span><span class="o">;</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">addedToList</span><span class="w"> </span><span class="c1">// @ concatenates two lists together, so this evaluates to [0; 1; 1; 2; 3; 4; 5]</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">aListOfRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">10</span><span class="o">]</span><span class="w"> </span><span class="c1">// .. defines an inclusive range within the list, so this evaluates to [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">aListFromSeqExp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">10</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="c1">// lists can be defined with sequence expressions as well, as seen here this creates a list of squares of integers 1 to 10, which evaluates to [1; 4; 9; 16; 25; 36; 49; 64; 81; 100]</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">aListFromListComprehension</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">10</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="k">yield</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="c1">// basically the same as above but achieved via list comprehension</span>
+
+<span class="c1">// --------- ARRAY ----------</span>
+<span class="w">    </span><span class="c1">// arrays are mutable and considered more efficient</span>
+<span class="w">    </span><span class="c1">// ordered collection of elements of the same type</span>
+<span class="w">    </span><span class="c1">// arrays are wrapped with [||] square brackets with bars and ; semicolon delimited</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">anArray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[|</span><span class="s">"a"</span><span class="o">;</span><span class="w"> </span><span class="s">"b"</span><span class="o">|]</span>
+
+<span class="c1">// ---------- SEQUENCE ----------</span>
+<span class="w">    </span><span class="c1">// infinite sequence of elements</span>
+<span class="w">    </span><span class="c1">// basically an enumerator</span>
+<span class="w">    </span><span class="c1">// sequences are wrapped with {} curly braces and ; semicolon delimited and accompanied with seq</span>
+<span class="w">    </span><span class="c1">// yield is used to generate sequence values where required</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">aSequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">{</span><span class="k">yield</span><span class="w"> </span><span class="s">"a"</span><span class="o">;</span><span class="w"> </span><span class="k">yield</span><span class="w"> </span><span class="s">"b"</span><span class="o">}</span>
+
+<span class="c1">// ---------- TUPLE ----------</span>
+<span class="w">    </span><span class="c1">// collecton of elements of any data type</span>
+<span class="w">    </span><span class="c1">// tuples are anonymous by default</span>
+<span class="w">    </span><span class="c1">// , comma delimited</span>
+<span class="w">    </span><span class="c1">// can be unpacked with pattern matching similar to Rust</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">aTuple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="mi">2</span>
+<span class="k">let</span><span class="w"> </span><span class="nv">anotherTuple</span><span class="w"> </span><span class="s">"a"</span><span class="o">,</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="k">true</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">x</span><span class="o">,</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aTuple</span><span class="w"> </span><span class="c1">// this unpacks the tuple and sets the value of x = 1, y = 2</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- FUNCTION ----------</span>
+<span class="w">    </span><span class="c1">// let defines a function, which is defined similar to a variable (since we're in functional land where every statement is an expression that evaluates to a value including functions)</span>
+<span class="w">    </span><span class="c1">// no brackets and implicit return of last expression similar to Haskell</span>
+<span class="w">    </span><span class="c1">// functions are first class entitites and can be chained to create powerful constructs</span>
+<span class="w">    </span><span class="c1">// let {FUNCTION NAME} {FUNCTION PARAMETERS} = {FUNCTION PROCEDURES which are implicitly returned}</span>
+<span class="w">    </span><span class="c1">// multiline functions can be defined with indents</span>
+<span class="w">    </span><span class="c1">// () brackets can be used to define function precedence</span>
+<span class="w">    </span><span class="c1">// |&gt; pipe operator also available to pipe the output of one operation to another, this is very common in F#</span>
+<span class="w">    </span><span class="c1">// anonymous functions (lambdas) can be defined with the fun keyword</span>
+<span class="w">    </span><span class="c1">// modules group functions together (indentation necessary for each nested module)</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">square</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="c1">// note that parameter and return values are effectively non-distinguishable</span>
+<span class="n">square</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="c1">// evaluates to the value of 9</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">add</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="c1">// implicit return of the x + y calculated value</span>
+<span class="n">add</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="c1">// runs the function, evaluates to the value of 5</span>
+
+<span class="c1">// MULTILINE FUNCTION</span>
+<span class="w">    </span><span class="c1">// mainly used for greater readibility</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">evens</span><span class="w"> </span><span class="kt">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">isEven</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">// defining the sub function isEven within the multiline function evens so that it can only be referenced within the evens function, also the first = is an assignment of an expression, the second = is an equality check </span>
+<span class="w">    </span><span class="nn">List</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="n">isEven</span><span class="w"> </span><span class="kt">list</span><span class="w"> </span><span class="c1">// built-in function List.filter then called on each value of the list parameter received by evens function based on the conditional check laid out in the defined sub function isEven</span>
+
+<span class="n">evens</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">;</span><span class="w"> </span><span class="mi">2</span><span class="o">;</span><span class="w"> </span><span class="mi">3</span><span class="o">;</span><span class="w"> </span><span class="mi">4</span><span class="o">;</span><span class="w"> </span><span class="mi">5</span><span class="o">]</span><span class="w"> </span><span class="c1">// this runs the above function as expected</span>
+
+<span class="c1">// FUNCTION PRECEDENCE</span>
+<span class="w">    </span><span class="c1">// () define function precedence, and help readibility</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">sumOfSquaresTo100</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">sum</span><span class="w"> </span><span class="o">(</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="n">square</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="o">]</span><span class="w"> </span><span class="o">)</span><span class="w"> </span><span class="c1">// here, the brackets specify the contents of List.map is to be called on the in t list defined for range 1-100, mapping the square function on each value, the returned value then being passed to List.sum </span>
+
+<span class="c1">// PIPING </span>
+<span class="w">    </span><span class="c1">// |&gt; lets you pipe</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">sumOfSquaresTo100WithPipes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="o">]</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="n">square</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">sum</span><span class="w"> </span><span class="c1">// this does the same thing as above</span>
+
+<span class="c1">// ANONYMOUS FUNCTIONS</span>
+<span class="w">    </span><span class="c1">// fun defines a lambda function for a one-time use function</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">sumOfSquaresTo100ButLambda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">100</span><span class="o">]</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nn">List</span><span class="p">.</span><span class="n">sum</span><span class="w"> </span><span class="c1">// this does the same as the above code except it defines its own anonymous function using the fun keyword</span>
+
+<span class="c1">// MODULES</span>
+<span class="w">    </span><span class="c1">// module and indentation groups functions together</span>
+<span class="w">    </span><span class="c1">// note there is no let when defining a module, just module</span>
+
+<span class="k">module</span><span class="w"> </span><span class="nn">SimpleMathThingies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">add</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">subtract</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">multiply</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">divide</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">y</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">modulo</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">y</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">square</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- PATTERN MATCHING ----------</span>
+<span class="w">    </span><span class="c1">// match with | -&gt; allows for supercharged case switch statement, just like Rust</span>
+<span class="w">    </span><span class="c1">// _ is the catch-all operator also similar to Rust</span>
+<span class="w">    </span><span class="c1">// everything is still an expression, so everything evaluates to a value and is defined with let, even pattern matches</span>
+<span class="w">    </span><span class="c1">// nested definition of expression!</span>
+<span class="w">    </span><span class="c1">// pattern matching works for lists and other data structures as well</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">simplePatternMatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"a"</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">with</span><span class="w"> </span>
+<span class="w">        </span><span class="o">|</span><span class="w"> </span><span class="s">"a"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">printfn</span><span class="w"> </span><span class="s">"x is a"</span>
+<span class="w">        </span><span class="o">|</span><span class="w"> </span><span class="s">"b"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">printfn</span><span class="w"> </span><span class="s">"x is b"</span>
+<span class="w">        </span><span class="o">|</span><span class="w"> </span><span class="o">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">printfn</span><span class="w"> </span><span class="s">"catch all operator hit"</span><span class="w"> </span><span class="c1">// F# does not allow nulls by default, an Option type must be used for pattern matching, although None is a valid value</span>
+
+<span class="c1">// ---------- IF ELIF ELSE THEN ----------</span>
+<span class="w">    </span><span class="c1">// F# also has the standard conditional checks, which work as expected</span>
+<span class="w">    </span><span class="c1">// you can assign boolean expressions to variables and functions</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">test</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">"they are equals"</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="s">"x is less than y"</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="s">"x is greater than y"</span>
+</code></pre></div>
+
+<h2>Loops</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ---------- LOOP ----------</span>
+<span class="w">    </span><span class="c1">// for in do allows you to iterate over a collection of elements</span>
+<span class="w">    </span><span class="c1">// indentation matters</span>
+<span class="w">    </span><span class="c1">// loops can be used to iterate over different patterns as well</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">list1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="o">;</span><span class="w"> </span><span class="mi">5</span><span class="o">;</span><span class="w"> </span><span class="mi">100</span><span class="o">;</span><span class="w"> </span><span class="mi">450</span><span class="o">;</span><span class="w"> </span><span class="mi">788</span><span class="o">]</span>
+<span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">list1</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="n">printfn</span><span class="w"> </span><span class="s">"%d"</span><span class="w"> </span><span class="n">i</span>
+
+<span class="k">let</span><span class="w"> </span><span class="nv">seq1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">{</span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">10</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="o">)}</span>
+<span class="k">for</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">asqr</span><span class="o">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">seq1</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="n">printfn</span><span class="w"> </span><span class="s">"%d squared is %d"</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">asqr</span>
+</code></pre></div>
+
+<h2>Helpful functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----------- USEFUL ----------</span>
+<span class="w">    </span><span class="c1">// note that these work for arrays as well, simply replace the List with Array</span>
+<span class="w">    </span><span class="c1">// so Array.map, Array.filter and Array.iter are all valid</span>
+
+<span class="k">yield</span><span class="w"> </span><span class="c1">// yield allows for lazy evaluation of variables within loop expressions, often used in F# sequences to generate values only when they are required and called</span>
+<span class="k">yield</span><span class="o">!</span><span class="w"> </span><span class="c1">// yield! adds a whole subsequence to a sequence, allowing for concise expressions like yield! [5..10]</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">map</span><span class="w"> </span><span class="c1">// applies a function to each element in the list and returns a copy of the new list</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">iter</span><span class="w"> </span><span class="c1">// applies a function to each element in the list, and used for its side effects, like printing out each element of the list</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">filter</span><span class="w"> </span><span class="c1">// filters elements of a list based on a specified predicate (conditional check)</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">fold</span><span class="w"> </span><span class="c1">// applies a binary function to elements of the list from an initial defined accumalator value</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">reduce</span><span class="w"> </span><span class="c1">// similar to .fold but without an explicit defined accumulator</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="c1">// returns length of list</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="c1">// returns first list element of index 0</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">tail</span><span class="w"> </span><span class="c1">// returns last list element of index List.length-1</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">append</span><span class="w"> </span><span class="c1">// concatenates two lists together</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">concat</span><span class="w"> </span><span class="c1">// concatenates a list of lists into a single list, basically flattening it</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">rev</span><span class="w"> </span><span class="c1">// reverses order of elements in the list</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">sort</span><span class="w"> </span><span class="c1">// sorts the elements of the list by value</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">max</span><span class="w"> </span><span class="c1">// returns the element of max value in the list</span>
+<span class="nn">List</span><span class="p">.</span><span class="n">min</span><span class="w"> </span><span class="c1">// returns the element of min value in the list</span>
+
+<span class="c1">// read F# documentation for many others</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>ref</li>
+<li>map</li>
+<li>set</li>
+<li>type</li>
+<li>union types</li>
+<li>active patterns (if, elif, else, then)</li>
+<li>rec</li>
+<li>async</li>
+<li>.NET compatibility</li>
+<li>OOP extensibility</li>
+<li><a target="_blank" rel="noopener" href="https://try.fsharp.org/">try fsharp</a></li>
+</ul>

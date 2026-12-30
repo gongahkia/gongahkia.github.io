@@ -1,0 +1,79 @@
+<p>Google's suite of backend services supporting mobile and web app development.</p>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/docs/firestore">Firestore</a>: NoSQL cloud database that stores and syncs user data in real-time</li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/products/auth">User authentication</a>: Easy implementation of end-to-end identity verification</li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/products/storage">Cloud storage</a>: Store and serve user-generated content securely</li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/products/functions">Serverless functions</a>: Backend code run on Firebase servers</li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/products/app-hosting">Google Cloud app deployment</a>: Full-stack web apps hosted with Google Cloud tools</li>
+</ol>
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="o">//</span> <span class="o">----------</span> <span class="n">QUICKSTART</span> <span class="o">----------</span>
+    <span class="o">//</span> <span class="n">JS</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">main</span> <span class="n">language</span> <span class="n">used</span> <span class="n">to</span> <span class="n">interact</span> <span class="k">with</span> <span class="n">Firebase</span> <span class="ow">and</span> <span class="n">its</span> <span class="n">suite</span> <span class="n">of</span> <span class="n">tools</span>
+    <span class="o">//</span> <span class="n">below</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">brief</span> <span class="n">skeleton</span> <span class="n">to</span> <span class="n">reference</span> <span class="n">when</span> <span class="n">using</span> <span class="n">Firebase</span><span class="s1">'s authentication and Firestore in any JS project</span>
+
+<span class="o">//</span> <span class="o">-----</span> <span class="n">USER</span> <span class="n">AUTHENTICATION</span> <span class="o">-----</span>
+    <span class="o">//</span> <span class="kn">import</span><span class="w"> </span><span class="nn">firebase</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'firebase/app'</span> <span class="o">=&gt;</span> <span class="n">calls</span> <span class="n">the</span> <span class="n">firebase</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">your</span> <span class="n">JS</span> <span class="n">app</span> <span class="ow">and</span> <span class="n">brings</span> <span class="n">it</span> <span class="n">within</span> <span class="n">local</span> <span class="n">scope</span>
+    <span class="o">//</span> <span class="kn">import</span><span class="w"> </span><span class="s1">'firebase/auth'</span> <span class="o">=&gt;</span> <span class="n">calls</span> <span class="n">the</span> <span class="n">authentication</span> <span class="n">library</span> <span class="n">firebase</span> <span class="n">provides</span> <span class="n">to</span> <span class="n">your</span> <span class="n">JS</span> <span class="n">app</span> <span class="ow">and</span> <span class="n">brings</span> <span class="n">it</span> <span class="n">within</span> <span class="n">local</span> <span class="n">scope</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">initializeApp</span><span class="p">(</span><span class="o">&lt;</span><span class="n">yourFirebaseConfiguration</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">intiializes</span> <span class="n">the</span> <span class="n">firebase</span> <span class="n">app</span> <span class="k">with</span> <span class="n">the</span> <span class="n">provided</span> <span class="n">configuration</span> <span class="n">saved</span> <span class="k">as</span> <span class="n">a</span> <span class="n">JS</span> <span class="nb">object</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">auth</span><span class="p">()</span> <span class="o">=&gt;</span> <span class="n">initalizes</span> <span class="n">the</span> <span class="n">authentication</span> <span class="nb">object</span> <span class="n">within</span> <span class="n">the</span> <span class="n">firebase</span> <span class="n">app</span><span class="p">,</span> <span class="n">upon</span> <span class="n">which</span> <span class="n">many</span> <span class="n">authentication</span> <span class="n">methods</span> <span class="n">can</span> <span class="n">be</span> <span class="n">called</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">signInWithEmailAndPassword</span><span class="p">(</span><span class="o">&lt;</span><span class="n">userEmail</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">userPassword</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">handles</span> <span class="n">the</span> <span class="n">authentication</span> <span class="n">process</span> <span class="k">for</span> <span class="n">a</span> <span class="n">login</span> <span class="n">that</span> <span class="n">requires</span> <span class="n">both</span> <span class="n">the</span> <span class="n">user</span><span class="s1">'s email and password, called on the authentication object</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">firebase</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'firebase/app'</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="s1">'firebase/auth'</span><span class="p">;</span>
+
+<span class="n">const</span> <span class="n">firebaseConfig</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+    <span class="o">//</span> <span class="n">your</span> <span class="n">firebase</span> <span class="n">configuration</span> <span class="n">here</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+<span class="p">};</span>
+
+<span class="n">firebase</span><span class="o">.</span><span class="n">initializeApp</span><span class="p">(</span><span class="n">firebaseConfig</span><span class="p">);</span>
+<span class="n">const</span> <span class="n">auth</span> <span class="o">=</span> <span class="n">firebase</span><span class="o">.</span><span class="n">auth</span><span class="p">();</span>
+
+<span class="n">auth</span><span class="o">.</span><span class="n">signInWithEmailAndPassword</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span><span class="o">.</span><span class="n">then</span><span class="p">((</span><span class="n">userCredential</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+    <span class="o">//</span> <span class="k">if</span> <span class="n">the</span> <span class="n">user</span> <span class="n">signed</span> <span class="ow">in</span> <span class="n">successfully</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+<span class="p">})</span><span class="o">.</span><span class="n">catch</span><span class="p">((</span><span class="n">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+    <span class="o">//</span> <span class="n">handle</span> <span class="nb">any</span> <span class="n">errors</span> <span class="n">generated</span>
+    <span class="o">//</span> <span class="n">blah</span> <span class="n">blah</span>
+<span class="p">});</span>
+
+<span class="o">//</span> <span class="o">-----</span> <span class="n">FIRESTORE</span> <span class="o">-----</span>
+    <span class="o">//</span> <span class="kn">import</span><span class="w"> </span><span class="p">{</span> <span class="n">getFireStore</span> <span class="p">}</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'firebase/firestore/lite'</span> <span class="o">=&gt;</span> <span class="n">calls</span> <span class="n">the</span> <span class="n">getFirestore</span><span class="p">()</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">your</span> <span class="n">JS</span> <span class="n">app</span> <span class="ow">and</span> <span class="n">brings</span> <span class="n">it</span> <span class="n">within</span> <span class="n">local</span> <span class="n">scope</span>
+    <span class="o">//</span> <span class="n">getFireStore</span><span class="p">(</span><span class="o">&lt;</span><span class="n">firebaseAppObject</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">initialises</span> <span class="n">a</span> <span class="n">firestore</span> <span class="n">instance</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">collection</span><span class="p">(</span><span class="o">&lt;</span><span class="n">collectionName</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">initialises</span> <span class="n">an</span> <span class="n">existing</span> <span class="n">collection</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">firestore</span> <span class="n">database</span> <span class="n">into</span> <span class="n">a</span> <span class="n">collection</span> <span class="nb">object</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">doc</span><span class="p">(</span><span class="o">&lt;</span><span class="n">documentName</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">initialises</span> <span class="n">existing</span> <span class="n">documents</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">firestore</span> <span class="n">database</span> <span class="n">into</span> <span class="n">a</span> <span class="n">document</span> <span class="nb">object</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="o">&lt;</span><span class="n">documentValueLiteral</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">adds</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">document</span> <span class="n">value</span> <span class="n">literal</span> <span class="n">to</span> <span class="n">the</span> <span class="n">current</span> <span class="n">document</span> <span class="nb">object</span> <span class="n">within</span> <span class="n">the</span> <span class="n">selected</span> <span class="n">collection</span>
+    <span class="o">//</span> <span class="o">.</span><span class="n">get</span><span class="p">()</span><span class="o">.</span><span class="n">then</span><span class="p">((</span><span class="o">&lt;</span><span class="n">documentObject</span><span class="o">&gt;</span><span class="p">)</span><span class="o">=&gt;</span><span class="p">{})</span> <span class="o">=&gt;</span> <span class="n">reads</span> <span class="n">the</span> <span class="n">current</span> <span class="n">document</span> <span class="nb">object</span> <span class="n">selected</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">{</span> <span class="n">getFirestore</span> <span class="p">}</span> <span class="kn">from</span><span class="w"> </span><span class="s1">'firebase/firestore/lite'</span><span class="p">;</span>
+<span class="n">const</span> <span class="n">db</span> <span class="o">=</span> <span class="n">getFirestore</span><span class="p">(</span><span class="n">firebaseApp</span><span class="p">);</span>
+
+<span class="n">const</span> <span class="n">colRef</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">collection</span><span class="p">(</span><span class="s1">'users'</span><span class="p">);</span>
+<span class="n">const</span> <span class="n">docRef</span> <span class="o">=</span> <span class="n">colRef</span><span class="o">.</span><span class="n">doc</span><span class="p">(</span><span class="s1">'uid'</span><span class="p">);</span>
+
+<span class="n">docRef</span><span class="o">.</span><span class="n">set</span><span class="p">({</span>
+    <span class="n">name</span><span class="p">:</span> <span class="s1">'Bob'</span><span class="p">,</span>
+    <span class="n">age</span><span class="p">:</span> <span class="mi">30</span>
+<span class="p">});</span>
+
+<span class="n">docRef</span><span class="o">.</span><span class="n">get</span><span class="p">()</span><span class="o">.</span><span class="n">then</span><span class="p">((</span><span class="n">doc</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">exists</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">const</span> <span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">data</span><span class="p">();</span>
+        <span class="n">console</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="n">console</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s1">'No such document!'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/docs/web/setup">set up firebase</a></li>
+<li><a target="_blank" rel="noopener" href="https://console.firebase.google.com">firebase console</a></li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/docs">firebase documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/docs/firestore">firestore documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://firebase.google.com/">app development in firebase</a></li>
+</ul>

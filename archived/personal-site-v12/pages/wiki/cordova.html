@@ -1,0 +1,40 @@
+<p>Write once deploy everywhere. <em>(Note this document covers <a target="_blank" rel="noopener" href="https://cordova.apache.org/">Apache Cordova</a>.)</em></p>
+<h2>Purpose</h2>
+<ol>
+<li>Cross-platform Mobile Application Development Framework</li>
+<li>Wraps your Web App in a native container <em>(<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/WebView">WebView</a>)</em>, allowing development with HTML, CSS, JavaScript <em>(and other frontend frameworks</em>)</li>
+<li>Provides access to native device features through plugins</li>
+</ol>
+<h2>Quickstart</h2>
+<p>Cordova projects generally take the following directory structure.</p>
+<ul>
+<li><code>www/</code>: Web Application code <em>(HTML, CSS, JS, other frontend frameworks)</em></li>
+<li><code>platforms/</code>: Platform-specific code <em>(Android, IOS, etc.)</em></li>
+<li><code>plugins/</code>: Installed Cordova plugins</li>
+<li><code>config.xml</code>: Main configuration file for Cordova App</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">example-cordova-app/</span>
+<span class="n">├── config.xml</span>
+<span class="n">├── hooks/</span>
+<span class="n">├── platforms/</span>
+<span class="n">├── plugins/</span>
+<span class="n">├── www/</span>
+<span class="n">│ ├── css/</span>
+<span class="n">│ ├── js/</span>
+<span class="n">│ └── index.html</span>
+<span class="n">├──...</span>
+</code></pre></div>
+
+<h2>Cordova and <a target="_blank" rel="noopener" href="https://vuejs.org/">Vue.js</a></h2>
+<ol>
+<li>Use Vue.js to build out the frontend of your Web App within Cordova's <code>www</code> directory.</li>
+<li>Use Cordova to package your Web App as a mobile application.</li>
+</ol>
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://cordova.apache.org/docs/en/latest/">Apache Cordova Core Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/waliente/vue3cordova">vue3cordova</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.iaptic.com/documentation/cordova">Iaptic Cordova Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://developer.android.com/reference/android/webkit/WebView">WebView API Reference</a></li>
+<li><a target="_blank" rel="noopener" href="https://developer.apple.com/documentation/webkit/wkwebview">WKWebView Apple Developer Documentation</a></li>
+</ul>

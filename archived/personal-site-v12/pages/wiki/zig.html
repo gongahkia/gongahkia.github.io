@@ -1,0 +1,192 @@
+<p>Safe, robust programming language enabling low-level control with high-level performance.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- COMMENT -----</span>
+
+<span class="c1">// this is a single-line comment</span>
+
+<span class="o">/*</span><span class="w"> </span>
+<span class="w">    </span><span class="n">this</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">a</span><span class="w"> </span>
+<span class="w">    </span><span class="n">multi</span><span class="o">-</span><span class="n">line</span><span class="w"> </span>
+<span class="w">    </span><span class="n">comment</span><span class="w"> </span>
+<span class="o">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- PRINTING -----</span>
+<span class="w">    </span><span class="c1">// std.debug.print() =&gt; prints the specified string to the stdout without including a newline </span>
+
+<span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"hello zig!</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{});</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- QUICKSTART -----</span>
+<span class="w">    </span><span class="c1">// strongly, statically-typed language</span>
+<span class="w">    </span><span class="c1">// all code must be executed within the main function</span>
+<span class="w">    </span><span class="c1">// @import() =&gt; imports the specified standard library or user-defined module into your local zig file</span>
+<span class="w">    </span><span class="c1">// : =&gt; used to specify the datatype of a given variable or constant as type annotation</span>
+<span class="w">    </span><span class="c1">// var =&gt; declares a mutable variable whose value can be reassigned after initialisation</span>
+<span class="w">    </span><span class="c1">// const =&gt; declares an immutable variable or constant whose value cannot be reassigned after initialisation</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">std</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">@import</span><span class="p">(</span><span class="s">"std"</span><span class="p">);</span><span class="w"> </span><span class="c1">// calls the zig standard library for printing to the stdout</span>
+
+<span class="kr">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kr">var</span><span class="w"> </span><span class="n">x</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w"> </span><span class="c1">// this is valid</span>
+<span class="w">    </span><span class="kr">const</span><span class="w"> </span><span class="n">y</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w"> </span><span class="c1">// this value cannot be reassigned since it is a constant</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"hello Ziggler!</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="o">-----</span><span class="w"> </span><span class="n">RUNNING</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">ZIG</span><span class="w"> </span><span class="n">PROGRAM</span><span class="w"> </span><span class="o">-----</span>
+
+<span class="n">zig</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="n">main</span><span class="p">.</span><span class="n">zig</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="n">transpiles</span><span class="w"> </span><span class="n">zig</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">runs</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">zig</span><span class="w"> </span><span class="n">program</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- TYPE -----</span>
+<span class="w">    </span><span class="c1">// i8, i16, i32, i64, i128 =&gt; signed integer (positive and negative) with size of integer specified in number of bits</span>
+<span class="w">    </span><span class="c1">// u8, u16, u32, u64, u128 =&gt; unsigned integer (positive) with size of integer specified in number of bits</span>
+<span class="w">    </span><span class="c1">// f16, f32, f64, f128 =&gt; short, single-precision, double-precision and long floating point numbers</span>
+<span class="w">    </span><span class="c1">// bool =&gt; true, false</span>
+<span class="w">    </span><span class="c1">// null =&gt; type for the special null value</span>
+<span class="w">    </span><span class="c1">// ? =&gt; specifies an optional datatype where a value can either be the specified datatype or null</span>
+<span class="w">    </span><span class="c1">// * =&gt; pointer to a given variable, pointing to the location of the value stored within the variable in memory</span>
+<span class="w">    </span><span class="c1">// [&lt;numElements&gt;]&lt;elementDatatype&gt; =&gt; specifies an array of immutable size and datatype, specified at initialisation</span>
+<span class="w">    </span><span class="c1">// []&lt;elementDatatype&gt; =&gt; specifies a slice of mutable size and immutable datatype, where datatype is specified at initialisation</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- OPERATOR -----</span>
+
+<span class="c1">// --- ARITHMETIC OPERATOR ---</span>
+
+<span class="o">+</span><span class="w"> </span><span class="c1">// addition</span>
+<span class="o">-</span><span class="w"> </span><span class="c1">// subtraction</span>
+<span class="o">*</span><span class="w"> </span><span class="c1">// multiplication</span>
+<span class="o">/</span><span class="w"> </span><span class="c1">// divison</span>
+<span class="o">%</span><span class="w"> </span><span class="c1">// modulo</span>
+
+<span class="c1">// --- COMPARISON OPERATOR ---</span>
+
+<span class="o">==</span><span class="w"> </span><span class="c1">// complete equality, including type</span>
+<span class="o">!=</span><span class="w"> </span><span class="c1">// complete inequality, including type</span>
+<span class="o">&lt;</span><span class="w"> </span><span class="c1">// comparison operator</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="c1">// comparison operator</span>
+<span class="o">&lt;=</span><span class="w"> </span><span class="c1">// comparison operator</span>
+<span class="o">&gt;=</span><span class="w"> </span><span class="c1">// comparison operator</span>
+
+<span class="c1">// --- LOGICAL OPERATOR ---</span>
+
+<span class="o">&amp;&amp;</span><span class="w"> </span><span class="c1">// and</span>
+<span class="o">||</span><span class="w"> </span><span class="c1">// or</span>
+<span class="o">!</span><span class="w"> </span><span class="c1">// not</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- CONTROL STRUCTURE -----</span>
+
+<span class="c1">// --- CONDITIONALS ---</span>
+
+<span class="c1">// IF ELSE IF ELSE </span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"x is greater than 5</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{});</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"x is smaller than 5</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{});</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"x is 5</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{});</span>
+<span class="p">}</span>
+
+<span class="c1">// SWITCH ELSE</span>
+<span class="w">    </span><span class="c1">// equivalent of case when and match case in other languages</span>
+<span class="w">    </span><span class="c1">// else used to indicate the default case</span>
+<span class="w">    </span><span class="c1">// note there is NO requirement for a break statement in zig's switch, and each option is comma-delimited</span>
+<span class="w">    </span><span class="c1">// allows for powerful pattern-matching extremely similar to Rust</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">grade</span><span class="o">:</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">85</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">grade</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mi">90</span><span class="p">...</span><span class="mi">100</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Grade: A</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{}),</span>
+<span class="w">    </span><span class="mi">80</span><span class="p">...</span><span class="mi">89</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Grade: B</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{}),</span>
+<span class="w">    </span><span class="mi">70</span><span class="p">...</span><span class="mi">79</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Grade: C</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{}),</span>
+<span class="w">    </span><span class="mi">60</span><span class="p">...</span><span class="mi">69</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Grade: D</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{}),</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Grade: F</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{}),</span>
+<span class="p">}</span>
+
+<span class="c1">// --- LOOPS ---</span>
+<span class="w">    </span><span class="c1">// break and continue can be used as in other programming languages</span>
+
+<span class="c1">// WHILE LOOP</span>
+
+<span class="kr">var</span><span class="w"> </span><span class="n">i</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"i is {}</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{</span><span class="n">i</span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="c1">// FOR LOOP</span>
+<span class="w">    </span><span class="c1">// zig for loops provide for both the conventional C-style for loops and the equivalent of for-each loops in PHP, ultimately acting very similarly to Python</span>
+<span class="w">    </span><span class="c1">// for (iterableStructure) |&lt;currentIterationVariable&gt;| =&gt; used to iterate through each iteration variable of an iterable data structure</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kr">var</span><span class="w"> </span><span class="n">i</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// conventional C-style for loop</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"i is {}</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{</span><span class="n">i</span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">_</span><span class="p">]</span><span class="kt">i32</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">};</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">array</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="n">item</span><span class="o">|</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// effectively a for each loop</span>
+<span class="w">    </span><span class="n">std</span><span class="p">.</span><span class="n">debug</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"item is {}</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">.{</span><span class="n">item</span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- DATA STRUCTURE -----</span>
+<span class="w">    </span><span class="c1">// array =&gt; fixed-size collection of elements of the same type</span>
+<span class="w">    </span><span class="c1">// slice =&gt; dynamically-sized collection of elements of the same type</span>
+<span class="w">    </span><span class="c1">// struct =&gt; composite datatype that is a collection of specified fields, effectively functioning as type aliases similar to Typescript</span>
+<span class="w">    </span><span class="c1">// enum =&gt; providing enumerations in Zig, a datatype that allows for a range of predefined values often used to model states and options in zig</span>
+<span class="w">        </span><span class="c1">// note the declared enum is its own unique datatype</span>
+<span class="w">        </span><span class="c1">// enumeration values are called with the . dot syntax</span>
+
+<span class="kr">var</span><span class="w"> </span><span class="n">numbers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">];</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">slice</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span><span class="kr">const</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello, Zig!"</span><span class="p">;</span><span class="w"> </span><span class="c1">// a string is a char slice</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">Coordinate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">y</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">Day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Monday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Tuesday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Wednesday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Thursday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Friday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Saturday</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Sunday</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="kr">var</span><span class="w"> </span><span class="n">today</span><span class="o">:</span><span class="w"> </span><span class="n">Day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Day</span><span class="p">.</span><span class="n">Wednesday</span><span class="p">;</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">// ----- FUNCTION -----</span>
+<span class="w">    </span><span class="c1">// fn &lt;functionName&gt;(&lt;parameterName&gt;:&lt;parameterDatatype&gt;) &lt;returnType&gt; =&gt; declares a named function with the specified function name, parameter and its datatypes, and the function's return type</span>
+<span class="w">    </span><span class="c1">// fn(&lt;parameterName&gt;:&lt;parameterDatatype&gt;) &lt;returnType&gt; =&gt; declares an anonymous function that can be assigned to a variable or constant</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">a</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// a named function</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kr">const</span><span class="w"> </span><span class="n">multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fn</span><span class="p">(</span><span class="n">a</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// an anonymous function</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="kr">const</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">multiply</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// calling the anonymous function</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://ziglang.org/download/">download zig</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.openmymind.net/learning_zig/generics/">generics in zig</a></li>
+<li><a target="_blank" rel="noopener" href="https://ziglang.org/documentation/0.7.0/">zig documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/zig/">learn zig in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/SBe8DgBCjTc?si=nREZs0J3JRDFBdQA">my zig experiences</a> by theprimeagen</li>
+</ul>

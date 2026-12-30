@@ -1,0 +1,65 @@
+<p>Standard command line tool for transferring data with URLs.</p>
+<h2>Installation</h2>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>curl<span class="w"> </span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- QUICKSTART ----------</span>
+<span class="w">    </span><span class="c1"># curl supports the following protocols for interacting with web services, downloading files and handling network requests from the command line</span>
+<span class="w">        </span><span class="c1"># HTTP, HTTPS</span>
+<span class="w">        </span><span class="c1"># FTP, FTPS</span>
+<span class="w">        </span><span class="c1"># SFTP</span>
+<span class="w">        </span><span class="c1"># TFTP</span>
+<span class="w">        </span><span class="c1"># SCP</span>
+<span class="w">        </span><span class="c1"># LDAP, LDAPS</span>
+<span class="w">        </span><span class="c1"># DICT</span>
+<span class="w">        </span><span class="c1"># TELNET</span>
+<span class="w">        </span><span class="c1"># IMAP, IMAPS</span>
+<span class="w">        </span><span class="c1"># POP, POP3S</span>
+<span class="w">        </span><span class="c1"># SMTP, SMTPS</span>
+<span class="w">        </span><span class="c1"># RTSP, RTMP, RTMPS, RTMPT, RTMPTE</span>
+<span class="w">        </span><span class="c1"># GOPHER</span>
+<span class="w">        </span><span class="c1"># SMB, SMBS</span>
+<span class="w">        </span><span class="c1"># MQTT</span>
+
+<span class="c1"># ----- COMMANDS -----</span>
+<span class="w">    </span><span class="c1"># curl =&gt; fetches the contents of the specified URL and displays it to the stdout</span>
+<span class="w">        </span><span class="c1"># if unspecified, curl issues a HTTP GET request by default</span>
+<span class="w">        </span><span class="c1"># curl commands can be further augmented with flags </span>
+
+<span class="n">curl</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+
+<span class="c1"># ----- FLAGS -----</span>
+<span class="w">    </span><span class="c1"># -o =&gt; saves the requested output from the specified url to a file</span>
+<span class="w">    </span><span class="c1"># -L =&gt; specifies the curl request to follow any redirects</span>
+<span class="w">    </span><span class="c1"># -X =&gt; specifies the request method as a provided argument (GET, POST, PUT, DELETE, etc.)</span>
+<span class="w">        </span><span class="c1"># GET =&gt; get is selected by default</span>
+<span class="w">        </span><span class="c1"># POST =&gt; post requests can be explicitly selected</span>
+<span class="w">    </span><span class="c1"># -H =&gt; selects a request header to specify the curl request's metadata (content type, authorization status, or other custom data etc.)</span>
+<span class="w">        </span><span class="c1"># JSON =&gt; accompanies a request header to specify the content type being posted as JSON</span>
+<span class="w">    </span><span class="c1"># -d =&gt; accompanies a POST request to send data within the request body</span>
+<span class="w">    </span><span class="c1"># -O =&gt; save the file under the original name</span>
+<span class="w">    </span><span class="c1"># -b =&gt; reads cookies from a file</span>
+<span class="w">    </span><span class="c1"># -c =&gt; saves cookies to a file</span>
+<span class="w">    </span><span class="c1"># -v =&gt; makes curl requests verbose, providing detailed information about the given request and its response</span>
+<span class="w">    </span><span class="c1"># -I =&gt; fetches only the response headers</span>
+<span class="w">    </span><span class="c1"># -u =&gt; allows for specification of a user and password for server authentication</span>
+<span class="w">    </span><span class="c1"># -T =&gt; uploads a file to the server</span>
+<span class="w">    </span><span class="c1"># --limit-rate =&gt; limits the transfer rate of a given curl request</span>
+
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">output</span><span class="o">.</span><span class="n">html</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">L</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">X</span><span class="w"> </span><span class="n">POST</span><span class="w"> </span><span class="o">-</span><span class="n">d</span><span class="w"> </span><span class="s2">"param1=value1&amp;param2=value2"</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">X</span><span class="w"> </span><span class="n">POST</span><span class="w"> </span><span class="o">-</span><span class="n">H</span><span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="o">-</span><span class="n">d</span><span class="w"> </span><span class="s1">'{"key1":"value1","key2":"value2"}'</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">H</span><span class="w"> </span><span class="s2">"Authorization: Bearer your_token"</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">O</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">file</span><span class="o">.</span><span class="n">zip</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">b</span><span class="w"> </span><span class="n">cookies</span><span class="o">.</span><span class="n">txt</span><span class="w"> </span><span class="o">-</span><span class="n">c</span><span class="w"> </span><span class="n">new_cookies</span><span class="o">.</span><span class="n">txt</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://curl.se/docs/tutorial.html">curl documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/httpie/">learn httpie in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.gnu.org/software/wget/manual/wget.html">wget documentation</a></li>
+</ul>

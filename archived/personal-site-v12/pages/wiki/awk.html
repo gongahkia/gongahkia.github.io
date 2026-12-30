@@ -1,0 +1,183 @@
+<p>Standard UNIX tool for text-processing that's more readable than Perl.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- COMMENT ----------</span>
+
+<span class="c1"># this is a single-line comment</span>
+
+<span class="c1"># there is no built-in</span>
+<span class="c1"># syntax for multi-line</span>
+<span class="c1"># comments</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- PRINT ----------</span>
+    <span class="c1"># print =&gt; prints a string to the stdout and appends a newline to the output</span>
+    <span class="c1"># printf =&gt; prints a string to the stdout and does not include a newline, allows for format specifiers for further string interpolation</span>
+        <span class="c1"># %s =&gt; string</span>
+        <span class="c1"># %c =&gt; char</span>
+        <span class="c1"># %d =&gt; integer number</span>
+        <span class="c1"># %f =&gt; floating-point number</span>
+        <span class="c1"># %x =&gt; hexadecimal number </span>
+        <span class="c1"># %o =&gt; octal number</span>
+        <span class="c1"># %% =&gt; literal percent sign</span>
+
+<span class="kr">printf</span> <span class="s2">"this does not include a newline and we must explicitly specify its inclusion\n"</span><span class="p">;</span>
+<span class="nx">a_number</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="kr">printf</span> <span class="s2">"this too %d needs a newline explicitly specified\n"</span><span class="p">,</span> <span class="nx">a_number</span><span class="p">;</span>
+<span class="kr">print</span> <span class="s2">"this includes a newline automatically"</span><span class="p">;</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- QUICKSTART ----------</span>
+    <span class="c1"># ; semicolons aren't required but encouraged for awk's one-liners</span>
+    <span class="c1"># awk programs consist of a collection of patterns and actions that are iterated over for each white-space delimited file supplied</span>
+    <span class="c1"># #!/usr/bin/awk -f =&gt; conventionally placed at the start of every awk script file, to specify awk is to be used to interpret this program</span>
+    <span class="c1"># BEGIN =&gt; runs at the beginning of the program and typically used to setup any preliminary code before files are read, pattern that is true before any of the specified files are read</span>
+    <span class="c1"># END =&gt; runs at the end of the program after all text files are processed, pattern that is true after an end-of-file from the last specified file is provided</span>
+    <span class="c1"># variables are global by default</span>
+
+<span class="c1">#!/usr/bin/awk -f</span>
+
+<span class="nx">pattern1</span> <span class="p">{</span> <span class="nx">action</span><span class="p">;</span> <span class="p">}</span>
+<span class="nx">pattern2</span> <span class="p">{</span> <span class="nx">action</span><span class="p">;</span> <span class="p">}</span>
+
+<span class="nb">BEGIN</span> <span class="p">{</span>
+    <span class="nx">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="c1"># this is a global variable by default</span>
+<span class="p">}</span>
+
+<span class="nb">END</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"all done"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- TYPE ----------</span>
+    <span class="c1"># Integer</span>
+    <span class="c1"># Float</span>
+    <span class="c1"># Char =&gt; '' single quotation marks</span>
+    <span class="c1"># String =&gt; "" double quotation marks</span>
+    <span class="c1"># Boolean =&gt; 0 is false, any non-0 value is true</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- OPERATOR ----------</span>
+
+<span class="c1"># ARITHMETIC OPERATORS</span>
+    <span class="c1"># + =&gt; addition</span>
+    <span class="c1"># - =&gt; subtraction</span>
+    <span class="c1"># * =&gt; multiplication</span>
+    <span class="c1"># / =&gt; division</span>
+    <span class="c1"># % =&gt; modulo operator</span>
+    <span class="c1"># ^ =&gt; exponentiation operator</span>
+    <span class="c1"># ++ =&gt; increment by one</span>
+    <span class="c1"># -- =&gt; decrement by one</span>
+    <span class="c1"># += =&gt; addition and reassignment</span>
+    <span class="c1"># -= =&gt; subtraction and reassignment</span>
+    <span class="c1"># *= =&gt; multiplication and reassignment</span>
+    <span class="c1"># /= =&gt; division and reassignment</span>
+    <span class="c1"># %= =&gt; modulus reassignment</span>
+    <span class="c1"># ^= =&gt; exponentiation and reassignment</span>
+
+<span class="c1"># LOGICAL OPERATORS</span>
+    <span class="c1"># &amp;&amp; =&gt; logical and</span>
+    <span class="c1"># || =&gt; logical or</span>
+    <span class="c1"># ! =&gt; logical not</span>
+
+<span class="c1"># COMPARISON OPERATORS</span>
+    <span class="c1"># == =&gt; partial equality check for value</span>
+    <span class="c1"># != =&gt; partial inequality check for value</span>
+    <span class="c1"># ~ =&gt; equality check for a match using regular expressions</span>
+    <span class="c1"># !~ =&gt; inequality check for a match using regular expressions </span>
+    <span class="c1"># &lt; &gt; &lt;= &gt;= are also comparison operators</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- CONTROL STRUCTURE ----------</span>
+
+<span class="c1"># CONDITIONALS</span>
+
+<span class="c1"># IF ELSE IF ELSE</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">==</span> <span class="s2">"apple"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"It's an apple!"</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">==</span> <span class="s2">"banana"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"It's a banana!"</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">==</span> <span class="s2">"orange"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"It's an orange!"</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"It's something else."</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1"># TERNARY OPERATOR</span>
+    <span class="c1"># ternary syntax is =&gt; {PREDICATE} ? {TRUE FORM} : {FALSE FORM}</span>
+
+<span class="nx">result</span> <span class="o">=</span> <span class="p">(</span><span class="o">$</span><span class="mi">1</span> <span class="o">==</span> <span class="s2">"apple"</span><span class="p">)</span> <span class="o">?</span> <span class="s2">"It's an apple!"</span> <span class="o">:</span> <span class="s2">"It's not an apple."</span>
+
+<span class="c1"># LOOPS</span>
+
+<span class="c1"># WHILE LOOPS</span>
+
+<span class="k">while</span> <span class="p">(</span><span class="nx">a</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"string concatenation is done"</span> <span class="s2">" with a series"</span> <span class="s2">" of"</span> <span class="s2">" space-delimited strings"</span><span class="p">;</span>
+    <span class="kr">print</span> <span class="nx">a</span><span class="p">;</span>
+    <span class="nx">a</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1"># FOR LOOPS</span>
+    <span class="c1"># for =&gt; allows for a rudimentary for loop implementation</span>
+    <span class="c1"># for in =&gt; allows for iteration of an element across an iterable data structure like an associative array</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span>
+    <span class="kr">print</span> <span class="s2">"we gonna keep looping until we hit 9"</span><span class="p">;</span>
+
+<span class="nx">an_arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"watermelon"</span><span class="p">;</span>
+<span class="nx">an_arr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"sugar"</span><span class="p">;</span>
+<span class="nx">an_arr</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"low"</span><span class="p">;</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nx">key</span> <span class="o">in</span> <span class="nx">an_arr</span><span class="p">)</span>
+    <span class="kr">print</span> <span class="nx">an_arr</span><span class="p">[</span><span class="nx">key</span><span class="p">];</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- DATA STRUCTURE ----------</span>
+
+<span class="c1"># ASSOCIATIVE ARRAYS</span>
+    <span class="c1"># combination of an array and a hash comprised of key-value pairs, similar to tables in Lua or associative arrays in PHP</span>
+    <span class="c1"># split =&gt; splits a string by a specified delimiter and returns an associative array </span>
+    <span class="c1"># in =&gt; checks for an element's membership in a specified associative array</span>
+
+<span class="nx">string_arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"foo"</span><span class="p">;</span>
+<span class="nx">string_arr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"bar"</span><span class="p">;</span> <span class="c1"># creates an associative array called string_arr with two string values that have integer keys</span>
+
+<span class="nx">string_assoc</span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"bar"</span><span class="p">;</span>
+<span class="nx">string_assoc</span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"baz"</span><span class="p">;</span> <span class="c1"># creates another associative array called string_assoc with two string values that have string keys</span>
+
+<span class="nx">n</span> <span class="o">=</span> <span class="kr">split</span><span class="p">(</span><span class="s2">"foo:bar:baz"</span><span class="p">,</span> <span class="nx">arr</span><span class="p">,</span> <span class="s2">":"</span><span class="p">);</span> <span class="c1"># split() also initializes an array, similar to Python</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="s2">"foo"</span> <span class="o">in</span> <span class="nx">assoc</span><span class="p">)</span>
+    <span class="kr">print</span> <span class="s2">"Fooey!"</span><span class="p">;</span> <span class="c1"># checks for array membership</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># ---------- FUNCTION ----------</span>
+    <span class="c1"># function =&gt; declares and creates a function</span>
+    <span class="c1"># return =&gt; specifies the function return expression</span>
+    <span class="c1"># only function parameters are local to the function, every other variable including those declared first within the function are global, so the workaround is to declare more function parameters than required and using those extra parameters as local variables</span>
+
+<span class="kd">function</span> <span class="nx">hello</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kr">print</span> <span class="s2">"hello world"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li>file IO</li>
+<li>pipes</li>
+<li>ARGV</li>
+<li>ARGC</li>
+<li><a target="_blank" rel="noopener" href="https://www.gnu.org/software/gawk/manual/gawk.html">awk documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/awk/">learn awk in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="http://tuxgraphics.org/~guido/scripts/awk-one-liner.html">awk one-liners</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/dubiousjim/awkenough">awk libraries</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.grymoire.com/Unix/Awk.html">awk made easy</a></li>
+</ul>

@@ -1,0 +1,179 @@
+<p>Functional language that compiles to native JavaScript for web development.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- COMMENT -----</span>
+
+<span class="c1">-- this is a single-line comment</span>
+
+<span class="cm">{- this </span>
+<span class="cm">is a multi-line</span>
+<span class="cm">comment -}</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- PRINTING -----</span>
+<span class="w">    </span><span class="c1">-- Debug.log =&gt; prints the specified string arguments to the stdout without a newline included, generally used for debugging purposes</span>
+
+<span class="kt">Debug</span><span class="nf">.</span><span class="nv">log</span><span class="w"> </span><span class="s">"Message with newline"</span><span class="w"> </span><span class="s">"Hello, Elm!</span><span class="se">\n</span><span class="s">"</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="c1">----- QUICKSTART -----</span>
+
+<span class="nv">sudo</span><span class="w"> </span><span class="nv">apt</span><span class="w"> </span><span class="nv">install</span><span class="w"> </span><span class="nv">nodejs</span><span class="w"> </span><span class="nv">npm</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="kt">Elm</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">installed</span><span class="w"> </span><span class="nv">via</span><span class="w"> </span><span class="nv">node</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">requires</span><span class="w"> </span><span class="nv">nodejs</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">npm</span><span class="w"> </span><span class="nv">installed</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nv">dependancies</span>
+<span class="nv">sudo</span><span class="w"> </span><span class="nv">npm</span><span class="w"> </span><span class="nv">install</span><span class="w"> </span><span class="nf">-</span><span class="nv">g</span><span class="w"> </span><span class="nv">elm</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nv">installs</span><span class="w"> </span><span class="kt">Elm</span><span class="w"> </span><span class="nv">globally</span>
+<span class="nv">elm</span><span class="w"> </span><span class="nv">make</span><span class="w"> </span><span class="kt">Main</span><span class="nf">.</span><span class="nv">elm</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nv">compiles</span><span class="w"> </span><span class="kt">Elm</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="kt">JS</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">outputs</span><span class="w"> </span><span class="nv">main</span><span class="nf">.</span><span class="nv">js</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- TYPE -----</span>
+<span class="w">    </span><span class="c1">-- variable type annotations in Elm are specified by the : colon operator</span>
+<span class="w">    </span><span class="c1">-- Int =&gt; integer values</span>
+<span class="w">    </span><span class="c1">-- Float =&gt; floating point values that cover both single and double-precision</span>
+<span class="w">    </span><span class="c1">-- Bool =&gt; True, False</span>
+<span class="w">    </span><span class="c1">-- String =&gt; declared within "" double quotes, all characters are handled as one-character-long strings</span>
+<span class="w">    </span><span class="c1">-- List &lt;listElementType&gt; =&gt; specifies a list of the given element, where a list literal is declared within [] straight brackets</span>
+<span class="w">    </span><span class="c1">-- (&lt;tupleDataType(s)&gt;) =&gt; specifies a composite datatype of the unique combination of datatypes comprising the tuple, where a tuple literal is declared within () round brackets</span>
+<span class="w">    </span><span class="c1">-- type alias &lt;recordName&gt; =&gt; specifies a record under the given name, where a record's fields are comma-delimited and specified within {} curly braces</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- OPERATOR -----</span>
+
+<span class="c1">-- --- ARITHMETIC OPERATOR ---</span>
+
+<span class="nf">+</span><span class="w"> </span><span class="c1">-- addition</span>
+<span class="nf">-</span><span class="w"> </span><span class="c1">-- subtraction</span>
+<span class="nf">*</span><span class="w"> </span><span class="c1">-- multiplication</span>
+<span class="nf">/</span><span class="w"> </span><span class="c1">-- division</span>
+<span class="nf">%</span><span class="w"> </span><span class="c1">-- modulo</span>
+
+<span class="c1">-- --- COMPARISON OPERATOR ---</span>
+
+<span class="nf">==</span><span class="w"> </span><span class="c1">-- complete equality check for type and value</span>
+<span class="nf">/=</span><span class="w"> </span><span class="c1">-- complete inequality check for type and value</span>
+<span class="nf">&lt;</span><span class="w"> </span><span class="c1">-- comparison operator</span>
+<span class="nf">&gt;</span><span class="w"> </span><span class="c1">-- comparison operator</span>
+<span class="nf">&lt;=</span><span class="w"> </span><span class="c1">-- comparison operator</span>
+<span class="nf">&gt;=</span><span class="w"> </span><span class="c1">-- comparison operator</span>
+
+<span class="c1">-- --- LOGICAL OPERATOR ---</span>
+
+<span class="nf">&amp;&amp;</span><span class="w"> </span><span class="c1">-- and</span>
+<span class="nf">||</span><span class="w"> </span><span class="c1">-- or</span>
+<span class="nv">not</span><span class="w"> </span><span class="c1">-- not</span>
+</code></pre></div>
+
+<h2>Control Structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- CONTROL STRUCTURE -----</span>
+
+<span class="c1">-- --- CONDITIONALS ---</span>
+
+<span class="c1">-- IF ELSE IF ELSE </span>
+<span class="w">    </span><span class="c1">-- operates the same as in other programming languages</span>
+
+<span class="nv">isAdult</span><span class="w"> </span><span class="nf">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="kt">String</span>
+<span class="nv">isAdult</span><span class="w"> </span><span class="nv">age</span><span class="w"> </span><span class="nf">=</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">age</span><span class="w"> </span><span class="nf">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">        </span><span class="s">"Adult"</span>
+<span class="w">    </span><span class="kr">else</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="nv">age</span><span class="w"> </span><span class="nf">&gt;=</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">        </span><span class="s">"Teenager"</span>
+<span class="w">    </span><span class="kr">else</span>
+<span class="w">        </span><span class="s">"Child"</span>
+
+<span class="c1">-- CASE OF _</span>
+<span class="w">    </span><span class="c1">-- equivalent of match case in other programming languages</span>
+<span class="w">    </span><span class="c1">-- provides strong pattern-matching constructs in Elm</span>
+<span class="w">    </span><span class="c1">-- _ =&gt; acts as the default catch-all operator should all other predicate checks fall through similar to Rust</span>
+
+<span class="nv">getType</span><span class="w"> </span><span class="nv">age</span><span class="w"> </span><span class="nf">=</span>
+<span class="w">    </span><span class="kr">case</span><span class="w"> </span><span class="nv">age</span><span class="w"> </span><span class="kr">of</span>
+<span class="w">        </span><span class="mi">0</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="s">"Baby"</span>
+<span class="w">        </span><span class="mi">1</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="s">"Toddler"</span>
+<span class="w">        </span><span class="mi">2</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="s">"Child"</span>
+<span class="w">        </span><span class="nv">_</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="s">"Unknown"</span>
+
+<span class="nv">startsWithA</span><span class="w"> </span><span class="nv">word</span><span class="w"> </span><span class="nf">=</span>
+<span class="w">    </span><span class="kr">case</span><span class="w"> </span><span class="nv">word</span><span class="w"> </span><span class="kr">of</span>
+<span class="w">        </span><span class="nf">'</span><span class="kt">A</span><span class="nf">'</span><span class="w"> </span><span class="nf">::</span><span class="w"> </span><span class="nv">rest</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="kt">True</span>
+<span class="w">        </span><span class="nv">_</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="kt">False</span>
+
+<span class="c1">-- --- LOOPS ---</span>
+<span class="w">    </span><span class="c1">-- Elm adheres to functional programming paradigms, and so there are no conventional loop constructs</span>
+<span class="w">    </span><span class="c1">-- iterable data structures can still be parsed and traversed using higher-order functions</span>
+
+<span class="c1">-- --- HIGHER ORDER FUNCTIONS ----</span>
+<span class="w">    </span><span class="c1">-- these higher order functions operate as you'd expect in any functional programming language</span>
+<span class="w">        </span><span class="c1">-- List.map</span>
+<span class="w">        </span><span class="c1">-- List.filter</span>
+<span class="w">        </span><span class="c1">-- List.foldl</span>
+
+<span class="nv">numbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="nv">doubledNumbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="kt">List</span><span class="nf">.</span><span class="nv">map</span><span class="w"> </span><span class="p">(</span><span class="nf">\</span><span class="nv">x</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="nf">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="nv">numbers</span><span class="w"> </span><span class="c1">-- double each element in the list</span>
+
+<span class="nv">numbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="nv">evenNumbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="kt">List</span><span class="nf">.</span><span class="nv">filter</span><span class="w"> </span><span class="p">(</span><span class="nf">\</span><span class="nv">x</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="nf">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="nf">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="nv">numbers</span><span class="w"> </span><span class="c1">-- filtering out even numbers within the list</span>
+
+<span class="nv">numbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="nv">sum</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="kt">List</span><span class="nf">.</span><span class="nv">foldl</span><span class="w"> </span><span class="nf">(+)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="nv">numbers</span><span class="w"> </span><span class="c1">-- summing all the elements in the list</span>
+
+<span class="c1">-- --- RECURSION ---</span>
+<span class="w">    </span><span class="c1">-- Elm also further supports recursion for more complex solutions as required</span>
+
+<span class="nv">sumList</span><span class="w"> </span><span class="nf">:</span><span class="w"> </span><span class="kt">List</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="c1">-- summing list elements by recursive function calls</span>
+<span class="nv">sumList</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="nf">=</span>
+<span class="w">    </span><span class="kr">case</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="kr">of</span>
+<span class="w">        </span><span class="p">[]</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="nv">head</span><span class="w"> </span><span class="nf">::</span><span class="w"> </span><span class="nv">tail</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="nv">head</span><span class="w"> </span><span class="nf">+</span><span class="w"> </span><span class="nv">sumList</span><span class="w"> </span><span class="nv">tail</span>
+
+<span class="nv">numbers</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+<span class="nv">sum</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="nv">sumList</span><span class="w"> </span><span class="nv">numbers</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- DATA STRUCTURE -----</span>
+<span class="w">    </span><span class="c1">-- List =&gt; immutable ordered collection of elements of the same datatype, higher-order functions often called on lists for multiple purposes</span>
+<span class="w">    </span><span class="c1">-- Tuple =&gt; immutable ordered collection of elements of multiple datatypes</span>
+<span class="w">    </span><span class="c1">-- Record =&gt; equivalent of structs in Go and Rust and records in Ada, allowing type aliases for user-defined types where specified fields provide clear representation of structured data</span>
+
+<span class="nv">aList</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">]</span>
+
+<span class="nv">aTuple</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">(</span><span class="s">"Alice"</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="kr">alias</span><span class="w"> </span><span class="nv">aRecord</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">firstName</span><span class="nf">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">lastName</span><span class="nf">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span>
+<span class="p">}</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="kr">alias</span><span class="w"> </span><span class="kt">Coordinate</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">x</span><span class="w"> </span><span class="nf">:</span><span class="w"> </span><span class="kt">Float</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">y</span><span class="w"> </span><span class="nf">:</span><span class="w"> </span><span class="kt">Float</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- ----- FUNCTION -----</span>
+<span class="w">    </span><span class="c1">-- Elm's function definition bears many similarities to Haskell's function definition given both are functional programming languages</span>
+<span class="w">    </span><span class="c1">-- these include value immutability, implicit return of the last expression within the function, space-delimited function parameters and return values</span>
+<span class="w">    </span><span class="c1">-- Elm also further supports user-defined higher order functions for more complex function calls</span>
+
+<span class="c1">-- --- NAMED FUNCTION ---</span>
+<span class="w">    </span><span class="c1">-- &lt;functionName&gt; &lt;functionArguments&gt; = &lt;functionDefinition&gt; =&gt; function definition for a named function in Elm features implicit returns of the final expression, and function call is invoked without brackets</span>
+
+<span class="nv">add</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nf">+</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="c1">-- declares the add named function</span>
+<span class="nv">result</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="nv">add</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="c1">-- calling the previously declared function</span>
+
+<span class="c1">-- --- ANONYMOUS FUNCTION ---</span>
+<span class="w">    </span><span class="c1">-- \ =&gt; declares the start of an anonymous function</span>
+<span class="w">    </span><span class="c1">-- \&lt;anonymousFunctionArguments&gt; -&gt; &lt;functionDefinition&gt; =&gt; function definition for an anonymous function, where the anonymous function is normally assigned to a named variable</span>
+
+<span class="nv">addButAnonymous</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="nf">\</span><span class="nv">a</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nf">+</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="c1">-- same as the named add function above, but as an anonymous function</span>
+<span class="nv">square</span><span class="w"> </span><span class="nf">=</span><span class="w"> </span><span class="nf">\</span><span class="nv">x</span><span class="w"> </span><span class="nf">-&gt;</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="nf">*</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="c1">-- anonymous function that squares the function parameters</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://elm-lang.org/">elm-lang.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://elm-lang.org/docs">elm documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/elm/">learn elm in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnyouanelm.github.io/pages/06-higher-order-functions.html">higher order functions in elm</a></li>
+</ul>

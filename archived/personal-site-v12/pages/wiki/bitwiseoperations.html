@@ -1,0 +1,305 @@
+<p>Bitwise operations involve manipulation of individual bits.</p>
+<h2>Decimal Binary two-way conversion</h2>
+<ul>
+<li>Decimal are BASE 10 numbers</li>
+<li>Binary are BASE 2 numbers</li>
+<li>need to know how to convert Decimal to Binary and vice-versa since Bitwise operations involve Binary numbers</li>
+<li>NOTE that a SIGNED binary to decimal conversion causes the Most Significant Bit to have a negative value while every other Bit retains its positive value</li>
+</ul>
+<h3>Converting binary to decimal</h3>
+<div class="codehilite"><pre><span></span><code><span class="o">//</span><span class="w"> </span><span class="c1">--- worked examples --- </span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q1</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">10110</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">22</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q2</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">1011</span><span class="w"> </span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q3</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">11011</span><span class="w"> </span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">27</span>
+
+<span class="o">//</span><span class="w"> </span><span class="c1">--- go function implementation ---</span>
+
+<span class="n">func</span><span class="w"> </span><span class="n">binaryToDecimal</span><span class="p">(</span><span class="n">binaryStr</span><span class="w"> </span><span class="n">string</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nc">int</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="nc">decimal</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="nf">power</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">represents</span><span class="w"> </span><span class="n">math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="nf">len</span><span class="p">(</span><span class="n">binaryStr</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="c1">-- {</span>
+<span class="w">        </span><span class="nc">char</span><span class="w"> </span><span class="err">:</span><span class="o">=</span><span class="w"> </span><span class="n">binaryStr</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nc">char</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'1'</span><span class="w"> </span><span class="err">{</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nc">char</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'1'</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">multiply</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">against</span><span class="w"> </span><span class="n">correspondin</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="nf">power</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="nc">decimal</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nf">power</span>
+<span class="w">        </span><span class="err">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="err">{}</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nc">char</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'0'</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">do</span><span class="w"> </span><span class="n">nothing</span>
+<span class="w">        </span><span class="nf">power</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="w">  </span>
+<span class="w">    </span><span class="err">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nc">decimal</span>
+<span class="err">}</span>
+</code></pre></div>
+
+<h3>Converting decimal to binary</h3>
+<div class="codehilite"><pre><span></span><code><span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">worked</span><span class="w"> </span><span class="n">examples</span><span class="w"> </span><span class="o">---</span><span class="w"> </span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q1</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">26</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11010</span>
+
+
+<span class="o">//</span><span class="w"> </span><span class="n">q2</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1110</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q3</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mi">35</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100011</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">go</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="n">implementation</span><span class="w"> </span><span class="o">---</span><span class="w"> </span>
+
+<span class="k">func</span><span class="w"> </span><span class="n">decimalToBinary</span><span class="p">(</span><span class="n">decimal</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="p">)</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s2">"0"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">binaryStr</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">remainder</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="n">digit</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="s1">'0'</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">remainder</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">digit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1'</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">binaryStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">string</span><span class="p">(</span><span class="n">digit</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">binaryStr</span><span class="w"> </span>
+<span class="w">        </span><span class="n">decimal</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">binaryStr</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Hexadecimal Binary two-way conversion</h2>
+<ul>
+<li>Hexadecimal are BASE 16 numbers</li>
+<li>Binary are BASE 2 numbers</li>
+<li>need to know how to convert Hexadecimal to Binary and vice-versa since Bitwise operations involve Binary numbers</li>
+<li>NOTE that a SIGNED binary to hexadecimal conversion DOES NOT affect how it is calculated, since the number being SIGNED only causes the Most Significant Bit to have a negative value while every other Bit retains its positive value, which is within Decimal to Binary conversion</li>
+</ul>
+<h3>Converting binary to hexadecimal</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// --- worked examples --- </span>
+
+<span class="c1">// q1</span>
+<span class="w">    </span><span class="c1">// 0000 0001 </span>
+<span class="w">    </span><span class="c1">// = 0 1</span>
+<span class="w">    </span><span class="c1">// = 0X01</span>
+
+<span class="c1">// q2</span>
+<span class="w">    </span><span class="c1">// 1111 1100</span>
+<span class="w">    </span><span class="c1">// = 15 12 </span>
+<span class="w">    </span><span class="c1">// = 0XFC</span>
+
+<span class="c1">// q3</span>
+<span class="w">    </span><span class="c1">// 1111 1111</span>
+<span class="w">    </span><span class="c1">// = 15 15</span>
+<span class="w">    </span><span class="c1">// = 0XFF</span>
+
+<span class="c1">// --- go function implementation --- </span>
+
+<span class="n">func</span><span class="w"> </span><span class="nf">binaryToHex</span><span class="p">(</span><span class="n">binary</span><span class="w"> </span><span class="n">string</span><span class="p">)</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">len</span><span class="p">(</span><span class="n">binary</span><span class="p">)</span><span class="o">%</span><span class="mi">4</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">binary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">binary</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">var</span><span class="w"> </span><span class="n">hex</span><span class="w"> </span><span class="n">string</span>
+<span class="w">    </span><span class="nl">binToHexMap</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">map</span><span class="p">[</span><span class="n">string</span><span class="p">]</span><span class="n">string</span><span class="p">{</span>
+<span class="w">        </span><span class="s">"0000"</span><span class="o">:</span><span class="w"> </span><span class="s">"0"</span><span class="p">,</span><span class="w"> </span><span class="s">"0001"</span><span class="o">:</span><span class="w"> </span><span class="s">"1"</span><span class="p">,</span><span class="w"> </span><span class="s">"0010"</span><span class="o">:</span><span class="w"> </span><span class="s">"2"</span><span class="p">,</span><span class="w"> </span><span class="s">"0011"</span><span class="o">:</span><span class="w"> </span><span class="s">"3"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"0100"</span><span class="o">:</span><span class="w"> </span><span class="s">"4"</span><span class="p">,</span><span class="w"> </span><span class="s">"0101"</span><span class="o">:</span><span class="w"> </span><span class="s">"5"</span><span class="p">,</span><span class="w"> </span><span class="s">"0110"</span><span class="o">:</span><span class="w"> </span><span class="s">"6"</span><span class="p">,</span><span class="w"> </span><span class="s">"0111"</span><span class="o">:</span><span class="w"> </span><span class="s">"7"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1000"</span><span class="o">:</span><span class="w"> </span><span class="s">"8"</span><span class="p">,</span><span class="w"> </span><span class="s">"1001"</span><span class="o">:</span><span class="w"> </span><span class="s">"9"</span><span class="p">,</span><span class="w"> </span><span class="s">"1010"</span><span class="o">:</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"1011"</span><span class="o">:</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1100"</span><span class="o">:</span><span class="w"> </span><span class="s">"C"</span><span class="p">,</span><span class="w"> </span><span class="s">"1101"</span><span class="o">:</span><span class="w"> </span><span class="s">"D"</span><span class="p">,</span><span class="w"> </span><span class="s">"1110"</span><span class="o">:</span><span class="w"> </span><span class="s">"E"</span><span class="p">,</span><span class="w"> </span><span class="s">"1111"</span><span class="o">:</span><span class="w"> </span><span class="s">"F"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">len</span><span class="p">(</span><span class="n">binary</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nl">fourBits</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">binary</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">i</span><span class="o">+</span><span class="mi">4</span><span class="p">]</span>
+<span class="w">        </span><span class="n">hex</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">binToHexMap</span><span class="p">[</span><span class="n">fourBits</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">strings</span><span class="p">.</span><span class="n">ToUpper</span><span class="p">(</span><span class="n">hex</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>Converting hexadecimal to binary</h3>
+<div class="codehilite"><pre><span></span><code><span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">worked</span><span class="w"> </span><span class="n">examples</span><span class="w"> </span><span class="o">---</span><span class="w"> </span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q1</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mh">0X00</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0000</span><span class="w"> </span><span class="mi">0000</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q2</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mh">0XF3</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1111</span><span class="w"> </span><span class="mi">0011</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">q3</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="mh">0XDE</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1101</span><span class="w"> </span><span class="mi">1110</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">go</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="n">implementation</span><span class="w"> </span><span class="o">---</span><span class="w"> </span>
+
+<span class="k">func</span><span class="w"> </span><span class="n">hexToBinary</span><span class="p">(</span><span class="n">hex</span><span class="w"> </span><span class="n">string</span><span class="p">)</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hexDigits</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="s2">"0123456789ABCDEF"</span>
+<span class="w">    </span><span class="n">binaryDigits</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="s2">"0000"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0001"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0010"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0011"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">        </span><span class="s2">"0100"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0101"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0110"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"0111"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">        </span><span class="s2">"1000"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1001"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1010"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1011"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">        </span><span class="s2">"1100"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1101"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1110"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"1111"</span>
+<span class="w">    </span><span class="k">var</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="n">string</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">len</span><span class="p">(</span><span class="n">hex</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hexDigit</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">hex</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">len</span><span class="p">(</span><span class="n">hexDigits</span><span class="p">);</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">hexDigits</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">hexDigit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">binary</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">binaryDigits</span><span class="p">[</span><span class="n">j</span><span class="o">*</span><span class="mi">4</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">j</span><span class="o">*</span><span class="mi">4</span><span class="o">+</span><span class="mi">4</span><span class="p">]</span>
+<span class="w">                </span><span class="k">break</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">binary</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Bits</h2>
+<ul>
+<li>Bits are the smallest units of data available to the programmer</li>
+<li>store single BINARY values of 0 or 1</li>
+<li>BYTE is 8 Bits</li>
+<li>common Bit multiples are 8, 16, 32, 64</li>
+</ul>
+<h2>ALU</h2>
+<ul>
+<li>arithmetic logic unit</li>
+<li>located within the Computer's CPU</li>
+<li>handles mathematical operations like addition, subtraction, multiplication, division at a BIT level using BITWISE operators</li>
+</ul>
+<h2>Bitwise operators</h2>
+<blockquote>
+<p>note that the Bitwise syntax might differ between languages <em>(C, C++, Go, Rust, JS etc)</em></p>
+</blockquote>
+<ul>
+<li>Bitwise operators perform actions on individual Bits by positionally matching single Bits within 2-BIT patterns of equal length</li>
+<li>recall that Bits store binary values of either 0 or 1</li>
+</ul>
+<h3>Logical operators</h3>
+<ul>
+<li>Bitwise AND (<code>&amp;</code>) returns a <strong>1</strong> if BOTH first AND second Bit are 1, else 0</li>
+<li>Bitwise OR (<code>|</code>) returns a <strong>1</strong> if at least first OR second Bit are 1, else 0</li>
+<li>Bitwise XOR aka EXCLUSIVE OR (<code>^</code>) returns a <strong>1</strong> if the first and second Bit are DIFFERENT, else 0</li>
+<li>Bitwise NOT aka Bitwise Complement or Bitwise Inversion (<code>~</code>) can be used to augment aforementioned operations by returning the inverse of the given Bit (flips 0 to 1 and 1 to 0)</li>
+</ul>
+<h3>Bit Shift operators</h3>
+<ul>
+<li>Most Significant Bit is the LEFTMOST bit of the LARGEST POWER regardless of whether its value is 0 or 1</li>
+<li>Left shift (<code>&lt;&lt;</code>) aligns Bits by SHIFTING left operand value LEFT by specified number of Bits in right operand and right is padded with 0, any numbers shifted out are truncated</li>
+<li>Signed Right shift (<code>&gt;&gt;</code>) aligns Bits by SHIFTING left operand value RIGHT by specified number of Bits in right operand and left is padded with the most significant bit or 0 depending on the type of SHIFT specified, any numbers shifted out are truncated</li>
+<li>ARITHMETIC Right shift: left is padded with most significant Bit and any numbers shifted out are truncated (generally use this)</li>
+<li>LOGICAL Right shift: left is padded with 0 and any numbers shifted out are truncated</li>
+<li>NOTE: Left shift and Right shift Bit Shift operators <strong>SHOULD NOT</strong> be used for negative numbers since doing so results in undefined behaviour</li>
+<li>Some languages like Java and JS resolve this by providing the Unsigned Right shift (<code>&gt;&gt;&gt;</code>) that always fills left-vacated positions with 0 regardless of the sign of the number</li>
+<li>C, C++, Rust and Go do not have this added functionality</li>
+</ul>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Description</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Bitwise AND</td>
+<td>copies a Bit to the result if it exists in BOTH operands</td>
+<td>sets up a mask to check the values of specific Bits</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>Bitwise OR</td>
+<td>copies a Bit to the result if it exists in EITHER or BOTH operands</td>
+<td>adds two numbers if there is no carry involved</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Bitwise XOR (Exclusive OR)</td>
+<td>copies a Bit to the result if it exists in EITHER but NOT BOTH operands</td>
+<td>toggle Bits or swap two variables without using a third temporary variable, find specific types of numbers in a series of numbers, find nonrepeating elements, detect if two integers are of opposite signs</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Bitwise NOT (Bitwise COMPLEMENT, Bitwise INVERSION)</td>
+<td>flips 0 into 1 and 1 into 0</td>
+<td>flip or invert Bits</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>LEFT SHIFT</td>
+<td>left operand value is SHIFTED LEFT by the number of Bits specified by the right operand and right padded with 0, truncating any numbers shifted out</td>
+<td>aligns Bits</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Signed RIGHT SHIFT</td>
+<td>left operand value is SHIFTED RIGHT by the number of Bits specified by the right operand and left padded with the most significant Bit or 0 depending on the type of shift specified, truncating any numbers shifted out</td>
+<td>aligns Bits</td>
+</tr>
+</tbody>
+</table>
+<h2>Application</h2>
+<div class="codehilite"><pre><span></span><code><span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">PRESETS</span><span class="w"> </span><span class="o">---</span>
+<span class="w">    </span><span class="o">//</span><span class="w"> </span><span class="n">below</span><span class="w"> </span><span class="n">implementation</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">go</span>
+
+<span class="k">var</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span>
+<span class="k">var</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span>
+<span class="k">var</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span>
+
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">00000110</span>
+<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">00001100</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">BITWISE</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="o">---</span>
+
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Bitwise</span><span class="w"> </span><span class="n">AND</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00000100</span>
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="mi">00000100</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">4</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">BITWISE</span><span class="w"> </span><span class="n">OR</span><span class="w"> </span><span class="o">---</span>
+
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Bitwise</span><span class="w"> </span><span class="n">OR</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00001110</span>
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="mi">00001110</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">14</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">BITWISE</span><span class="w"> </span><span class="n">XOR</span><span class="w"> </span><span class="o">---</span><span class="w"> </span>
+
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Bitwise</span><span class="w"> </span><span class="n">XOR</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00001010</span>
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="mi">00001010</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">10</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">LEFT</span><span class="w"> </span><span class="n">SHIFT</span><span class="w"> </span><span class="o">---</span>
+
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Left</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00001100</span>
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="mi">00001100</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">12</span>
+
+<span class="o">//</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="n">RIGHT</span><span class="w"> </span><span class="n">SHIFT</span><span class="w"> </span><span class="o">---</span>
+
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Right</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="n">results</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00000011</span><span class="w"> </span><span class="n">applying</span><span class="w"> </span><span class="n">arithmetic</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="n">most</span><span class="w"> </span><span class="n">significant</span><span class="w"> </span><span class="n">Bit</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">00001100</span>
+<span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="mi">00000011</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">decimal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">3</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/GePdOJNnaQg?si=J5cjO6XaJ0-CkPnU">converting decimal to binary to hexadecimal</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/a2FpnU9Mm3E?si=7_bFrtMgsAATZi8y">converting binary to decimal</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/gGiEu7QTi68?si=7v3Jb6G9KorflO4P">converting decimal to binary</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.techtarget.com/whatis/definition/bitwise">basic bitwise</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/BGeOwlIGRGI?si=lbSyji_4bXDprrsD">bitwise operations applied</a></li>
+<li><a target="_blank" rel="noopener" href="https://medium.com/@jeremythen16/master-bitwise-operations-once-and-for-all-f5283e3c9a11">bitwise operation exercises</a></li>
+<li><a target="_blank" rel="noopener" href="https://youtu.be/79i1iu7iyAc?si=Es_JsfqwuX0PQhfe">cs50 bitwise operators</a></li>
+</ul>

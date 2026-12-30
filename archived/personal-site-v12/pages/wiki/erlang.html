@@ -1,0 +1,168 @@
+<p>The inspiration for Elixir, Gleam and Haskell.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- COMMENT -----</span>
+
+<span class="c">% this is a single-line comment</span>
+
+<span class="c">%{</span>
+<span class="n">this</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">a</span>
+<span class="n">multi</span><span class="o">-</span><span class="n">line</span>
+<span class="n">comment</span>
+<span class="c">%}</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- PRINT -----</span>
+<span class="w">    </span><span class="c">% io:format() =&gt; receives a format string as an argument which is then displayed to the stdout, and does not include a newline by default </span>
+<span class="w">    </span><span class="c">% ~n =&gt; augmenter that specifies the inclusion of a newline character</span>
+
+<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"this does not have a newline automatically"</span><span class="p">)</span>
+<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"this includes a newline but only because we explicitly specify its inclusion</span><span class="si">~n</span><span class="s">"</span><span class="p">).</span><span class="w"> </span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- QUICKSTART -----</span>
+<span class="w">    </span><span class="c">% statements in Erlang are . period-delimited</span>
+<span class="w">    </span><span class="c">% dynamically typed language with strong support for concurrency and distributed systems</span>
+<span class="w">    </span><span class="c">% functional programming language with strong pattern-matching and a focus on immutable data</span>
+<span class="w">    </span><span class="c">% provides lightweight process creation and message passing for concurrency</span>
+<span class="w">    </span><span class="c">% used to build large-scale systems with high fault-tolerance, like in telecommunications</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- TYPE -----</span>
+
+<span class="c">% --- SCALAR TYPES ---</span>
+<span class="w">    </span><span class="c">% integer =&gt; stores an integer value</span>
+<span class="w">    </span><span class="c">% float =&gt; stores a floating-point number value</span>
+<span class="w">    </span><span class="c">% atom =&gt; a constant whose name is its value, starts with a lowercase letter or is enclosed in single quotes (boolean true and false are atoms in Erlang)</span>
+<span class="w">    </span><span class="c">% boolean =&gt; true, false </span>
+<span class="w">    </span><span class="c">% char =&gt; stores a single character prefixed by a $ dollarsign character, represented by its ASCII value in the backend</span>
+<span class="w">    </span><span class="c">% binary =&gt; stores a sequence of bytes declared within &lt;&lt;&gt;&gt; angle brackets and "" double quotation marks, the equivalent of a string in most other programming languages</span>
+
+<span class="c">% --- COMPOUND TYPES ---</span>
+<span class="w">    </span><span class="c">% tuple =&gt; an ordered collection of elements of fixed size, declared within {} curly braces</span>
+<span class="w">    </span><span class="c">% list =&gt; a linked list, declared within [] square brackets</span>
+<span class="w">    </span><span class="c">% map =&gt; a collection of key-value pairs, declared within #{key =&gt; value}</span>
+<span class="w">    </span><span class="c">% record =&gt; a named tuple, defined with a custom structure</span>
+
+<span class="n">exampleInteger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">.</span>
+<span class="n">exampleFloat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">.</span><span class="mi">14</span><span class="p">.</span>
+<span class="n">exampleFlag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">true</span><span class="p">.</span>
+<span class="n">exampleLetter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">$A</span><span class="p">.</span>
+<span class="n">exampleBinaryData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello"</span><span class="o">&gt;&gt;</span><span class="p">.</span>
+<span class="n">exampleTuple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"three"</span><span class="p">}.</span>
+<span class="n">exampleList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">].</span>
+<span class="n">exampleMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Erlang"</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"Functional"</span><span class="p">}.</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- OPERATOR -----</span>
+
+<span class="c">% --- ARITHMETIC OPERATORS ---</span>
+
+<span class="o">+</span><span class="w"> </span><span class="c">% addition</span>
+<span class="p">-</span><span class="err"> % </span><span class="ni">subtraction</span>
+<span class="o">*</span><span class="w"> </span><span class="c">% multiplication</span>
+<span class="o">/</span><span class="w"> </span><span class="c">% division</span>
+<span class="ow">div</span><span class="w"> </span><span class="c">% integer division</span>
+<span class="ow">rem</span><span class="w"> </span><span class="c">% modulo</span>
+
+<span class="c">% --- COMPARISON OPERATORS ---</span>
+
+<span class="o">==</span><span class="w"> </span><span class="c">% complete equality operator for both value and type</span>
+<span class="o">=/=</span><span class="w"> </span><span class="c">% complete inequality operator for both value and type </span>
+<span class="o">&gt;</span><span class="w"> </span><span class="c">% comparison operator</span>
+<span class="o">&lt;</span><span class="w"> </span><span class="c">% comparison operator</span>
+<span class="o">&gt;=</span><span class="w"> </span><span class="c">% comparison operator</span>
+<span class="o">=&lt;</span><span class="w"> </span><span class="c">% comparison operator</span>
+
+<span class="c">% --- LOGICAL OPERATORS ---</span>
+
+<span class="ow">and</span><span class="w"> </span><span class="c">% logical AND</span>
+<span class="ow">or</span><span class="w"> </span><span class="c">% logical OR</span>
+<span class="ow">not</span><span class="w"> </span><span class="c">% logical NOT</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- CONTROL STRUCTURE -----</span>
+
+<span class="c">% --- CONDITIONALS ---</span>
+
+<span class="c">% IF TRUE END</span>
+<span class="w">    </span><span class="c">% operates using pattern matching and guards to perform the equivalent of if else if else constructs in most other programming languages</span>
+<span class="w">    </span><span class="c">% case and if are common structures</span>
+<span class="w">    </span><span class="c">% note that end is used to specify the end of the conditional construct</span>
+
+<span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">.</span>
+<span class="k">if</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is greater than 5</span><span class="si">~n</span><span class="s">"</span><span class="p">);</span>
+<span class="nv">X</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is equal to 5</span><span class="si">~n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">true</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is less than 5</span><span class="si">~n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+
+<span class="c">% CASE OF -&gt; </span>
+<span class="w">    </span><span class="c">% operates similarly to switch-case constructs in other languages, providing a degree of pattern matching</span>
+<span class="w">    </span><span class="c">% -&gt; =&gt; specifies the relationship between a given predicate case and the execution code to be run when that case is fulfilled</span>
+<span class="w">    </span><span class="c">% _ =&gt; catch-all operator that runs when all other case conditions fall through</span>
+
+<span class="k">case</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="k">of</span>
+<span class="w">    </span><span class="mi">1</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is 1</span><span class="si">~n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="mi">10</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is 10</span><span class="si">~n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"X is something else</span><span class="si">~n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+
+<span class="c">% --- LOOPS ---</span>
+
+<span class="c">% FOR-LIKE LOOP</span>
+<span class="w">    </span><span class="c">% Erlang does not feature a traditional for loop construct as in most other functional programming languages</span>
+<span class="w">    </span><span class="c">% instead, it provides the below functions for data structure iteration and traversal </span>
+<span class="w">        </span><span class="c">% lists:foreach/2 </span>
+<span class="w">        </span><span class="c">% lists:map/2 </span>
+
+<span class="nn">lists</span><span class="p">:</span><span class="nf">foreach</span><span class="p">(</span><span class="k">fun</span><span class="p">(</span><span class="nv">I</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"</span><span class="si">~p~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">I</span><span class="p">])</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">]).</span>
+
+<span class="c">% WHILE-LIKE LOOP</span>
+<span class="w">    </span><span class="c">% similarly, while loop constructs are traditionally handled with recursion in Erlang since loops aren't idiomatic</span>
+<span class="w">    </span><span class="c">% below is an example of a recursive function providing the equivalent utility of a while loop in most other programming languages</span>
+
+<span class="p">-</span><span class="ni">module</span><span class="p">(</span><span class="n">loop</span><span class="p">).</span>
+<span class="p">-</span><span class="ni">export</span><span class="p">([</span><span class="n">print_n</span><span class="o">/</span><span class="mi">1</span><span class="p">]).</span>
+<span class="nf">print_n</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ok</span><span class="p">;</span>
+<span class="nf">print_n</span><span class="p">(</span><span class="nv">N</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"</span><span class="si">~p~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">N</span><span class="p">]),</span>
+<span class="w">    </span><span class="n">print_n</span><span class="p">(</span><span class="nv">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- DATA STRUCTURE -----</span>
+<span class="w">    </span><span class="c">% tuple: immutable ordered collection of elements of multiple datatypes, with a fixed size</span>
+<span class="w">    </span><span class="c">% list: mutable linked list of elements of the same datatype</span>
+<span class="w">    </span><span class="c">% map: collection of key-value pairs with unique keys that adhere to the established type signature</span>
+<span class="w">    </span><span class="c">% record: custom structure with named fields of multiple datatypes, the equivalent of structs in other programming languages</span>
+
+<span class="n">anotherExampleTuple</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"two"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">.</span><span class="mi">0</span><span class="p">}.</span>
+<span class="n">anotherExampleList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">].</span>
+<span class="n">anotherExampleMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span><span class="n">key1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">key2</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}.</span>
+<span class="p">-</span><span class="ni">anotherExampleRecord</span><span class="p">(</span><span class="n">person</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">}).</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">% ----- FUNCTION -----</span>
+<span class="w">    </span><span class="c">% &lt;function_name&gt; (&lt;function_parameter(s)&gt;) -&gt; &lt;function_body&gt;. =&gt; defines a named function</span>
+<span class="w">    </span><span class="c">% fun (&lt;function_parameter(s)&gt;) -&gt; &lt;function_body&gt; end. =&gt; defines an anonymous function which is then assigned to a named variable</span>
+
+<span class="p">-</span><span class="ni">module</span><span class="p">(</span><span class="n">math</span><span class="p">).</span>
+<span class="p">-</span><span class="ni">export</span><span class="p">([</span><span class="n">add</span><span class="o">/</span><span class="mi">2</span><span class="p">]).</span>
+<span class="nf">anotherWayToAdd</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nv">A</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">B</span><span class="p">.</span><span class="w"> </span><span class="c">% this is a named Function</span>
+<span class="nv">Add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">A</span><span class="p">,</span><span class="w"> </span><span class="nv">B</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nv">A</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">B</span><span class="w"> </span><span class="k">end</span><span class="p">.</span><span class="w"> </span><span class="c">% this is an anonymous Function</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/erlang/">learn Erlang in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.erlang.org/docs">Erlang documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.erlang.org/">erlang.org</a></li>
+</ul>

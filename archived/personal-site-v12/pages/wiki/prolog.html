@@ -1,0 +1,242 @@
+<p>Logic programming language from 1972 that has inspired many modern languages.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- COMMENT -----</span>
+
+<span class="c1">% this is a single-line comment</span>
+
+<span class="cm">/* </span>
+<span class="cm">this is a </span>
+<span class="cm">multi-line </span>
+<span class="cm">comment</span>
+<span class="cm">*/</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- PRINTING -----</span>
+    <span class="c1">% write() =&gt; receives a string argument which is then printed to the stdout and does not include a newline automatically</span>
+    <span class="c1">% writeln() =&gt; receives a string argument which is then printed to the stdout and includes a newline by default</span>
+
+<span class="s s-Atom">?-</span> <span class="nf">write</span><span class="p">(</span><span class="s s-Atom">'this does not have a newline and we must explicitly specify its inclusion\n'</span><span class="p">).</span>
+<span class="s s-Atom">?-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'this does have a newline by default'</span><span class="p">).</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- QUICKSTART -----</span>
+    <span class="c1">% declarative programming language</span>
+    <span class="c1">% Prolog programs are composed of sets of logical rules and facts written as terms</span>
+        <span class="c1">% terms =&gt; statements composed of atoms and compound structures</span>
+        <span class="c1">% atoms =&gt; constants, variables</span>
+        <span class="c1">% compound structures =&gt; functors, arguments</span>
+    <span class="c1">% Prolog code is . period-delimited</span>
+    <span class="c1">% excellent at representing and reasoning about logical relationships and symbolic data</span>
+    <span class="c1">% most commonly used for natural language processing in AI, expert systems, symbolic mathematics, theorem proving and formal verification</span>
+    <span class="c1">% features backtracking, which enables Prolog to explore alternative solutions to a given query in an execution-safe, controlled manner</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- TYPE -----</span>
+    <span class="c1">% atom =&gt; symbolic constants declared as unquoted lowercase words, special characters or quoted strings, the equivalent of atoms in Lisp and Erlang and symbols in Ruby</span>
+    <span class="c1">% number =&gt; covers both integer number values and floating-point number values</span>
+    <span class="c1">% string =&gt; stored as a list of character codes</span>
+    <span class="c1">% variable =&gt; stores an unknown or mutable value declared as beginning with an uppercase letter or an _ underscore, the equivalent of variable declaration in most other programming languages</span>
+        <span class="c1">% note that _ underscore-prefixed variables create only a TEMPORARY variable binding</span>
+    <span class="c1">% compound term =&gt; represents user-defined structured data, consisting of both a functor and an argument, called similarly to function calls in most other programming languages</span>
+        <span class="c1">% functor =&gt; the equivalent of functions in most other programming languages</span>
+        <span class="c1">% argument =&gt; arguments provided to a functor, the equivalent of function parameters or arguments in most other programming languages</span>
+
+<span class="nf">atom_example</span> <span class="o">:-</span> 
+    <span class="nv">A1</span> <span class="o">=</span> <span class="s s-Atom">atom</span><span class="p">,</span> <span class="c1">% simple lowercase atom</span>
+    <span class="nv">A2</span> <span class="o">=</span> <span class="s s-Atom">'Hello World'</span><span class="p">,</span> <span class="c1">% atom with spaces, requiring quotes</span>
+    <span class="nv">A3</span> <span class="o">=</span> <span class="s s-Atom">+</span><span class="p">,</span> <span class="c1">% special character atom</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">A1</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">A2</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">A3</span><span class="p">).</span>
+
+<span class="nf">numbers_example</span> <span class="o">:-</span> 
+    <span class="nv">N1</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span> <span class="c1">% an integer</span>
+    <span class="nv">N2</span> <span class="o">=</span> <span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="c1">% a negative integer</span>
+    <span class="nv">N3</span> <span class="o">=</span> <span class="mf">3.14</span><span class="p">,</span> <span class="c1">% a floating-point number</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">N1</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">N2</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">N3</span><span class="p">).</span>
+
+<span class="nf">variables_example</span> <span class="o">:-</span> 
+    <span class="nv">X</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="c1">% variable X bound to the number value 10</span>
+    <span class="nv">Result</span> <span class="o">=</span> <span class="nv">X</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="c1">% variable result stores the value X + 5</span>
+    <span class="k">_</span><span class="nv">Temp</span> <span class="o">=</span> <span class="nv">Result</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">% temporary variable _Temp stores the value Result * 2</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">X</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">Result</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="k">_</span><span class="nv">Temp</span><span class="p">).</span>
+
+<span class="nf">compound_terms_example</span> <span class="o">:-</span> 
+    <span class="nv">Term1</span> <span class="o">=</span> <span class="nf">person</span><span class="p">(</span><span class="s s-Atom">john</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="c1">% compound term with the functor `person` and provided arguments `john` and `25`</span>
+    <span class="nv">Term2</span> <span class="o">=</span> <span class="nf">point</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="c1">% compound term with the functor `point` and provided arguments `3` and `4`</span>
+    <span class="nv">Term3</span> <span class="o">=</span> <span class="nf">tree</span><span class="p">(</span><span class="s s-Atom">node</span><span class="p">,</span> <span class="s s-Atom">left_subtree</span><span class="p">,</span> <span class="s s-Atom">right_subtree</span><span class="p">),</span> <span class="c1">% compound term representing a tree</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">Term1</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">Term2</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">Term3</span><span class="p">).</span>
+
+<span class="nf">strings_example</span> <span class="o">:-</span> 
+    <span class="nv">S</span> <span class="o">=</span> <span class="s2">"Hello, Prolog!"</span><span class="p">,</span> <span class="c1">% example of a string</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">S</span><span class="p">).</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- OPERATOR -----</span>
+
+<span class="c1">% --- ARITHMETIC OPERATORS ---</span>
+
+<span class="o">+</span> <span class="c1">% addition</span>
+<span class="o">-</span> <span class="c1">% subtraction</span>
+<span class="o">*</span> <span class="c1">% multiplication</span>
+<span class="o">/</span> <span class="c1">% division</span>
+<span class="o">//</span> <span class="c1">% integer division</span>
+<span class="o">mod</span> <span class="c1">% modulo</span>
+<span class="s s-Atom">**</span> <span class="c1">% exponentiation </span>
+
+<span class="nf">arithmetic_operators_example</span> <span class="o">:-</span>
+    <span class="nv">A</span> <span class="o">is</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="c1">% an example of addition</span>
+    <span class="nv">B</span> <span class="o">is</span> <span class="mi">10</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">% an example of subtraction</span>
+    <span class="nv">C</span> <span class="o">is</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">7</span><span class="p">,</span> <span class="c1">% an example of multiplication</span>
+    <span class="nv">D</span> <span class="o">is</span> <span class="mi">8</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">% an example of division</span>
+    <span class="nv">E</span> <span class="o">is</span> <span class="mi">8</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">% an example of integer division</span>
+    <span class="nv">F</span> <span class="o">is</span> <span class="mi">5</span> <span class="o">mod</span> <span class="mi">2</span><span class="p">,</span> <span class="c1">% an example of modulus</span>
+    <span class="nv">G</span> <span class="o">is</span> <span class="mi">2</span> <span class="s s-Atom">**</span> <span class="mi">3</span><span class="p">,</span> <span class="c1">% an example of exponentiation</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">A</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">B</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">C</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">D</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">E</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">F</span><span class="p">),</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">G</span><span class="p">).</span>
+
+<span class="c1">% --- COMPARISON OPERATORS ---</span>
+
+<span class="o">=</span> <span class="c1">% assignment operator, the equivalent of variable assignment in most other programming languages</span>
+<span class="o">=:=</span> <span class="c1">% partial equality check for value but not type, but note that this is purely for arithmetic comparison and so only checks for equality in value of evaluated numbers at both ends of the operator</span>
+<span class="s s-Atom">=\=</span> <span class="c1">% partial inequality check for value but not type, but note that this is purely for arithmetic comparison and so only checks for inequality in value of evaluated numbers at both ends of the operator</span>
+<span class="o">&lt;</span> <span class="c1">% comparison operator</span>
+<span class="o">&gt;</span> <span class="c1">% comparison operator</span>
+<span class="s s-Atom">&lt;=</span> <span class="c1">% comparison operator</span>
+<span class="o">&gt;=</span> <span class="c1">% comparison operator</span>
+
+<span class="nf">comparison_operators_example</span> <span class="o">:-</span>
+    <span class="nv">X</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="c1">% variable assignment </span>
+    <span class="nv">Y</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="c1">% variable assignment</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="o">=:=</span> <span class="mi">5</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is equal to 5'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is not equal to 5'</span><span class="p">)),</span> <span class="c1">% equality</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="s s-Atom">=\=</span> <span class="nv">Y</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is not equal to Y'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is equal to Y'</span><span class="p">)),</span> <span class="c1">% inequality</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="o">&lt;</span> <span class="nv">Y</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is less than Y'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is not less than Y'</span><span class="p">)),</span> <span class="c1">% less than</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="o">=&lt;</span> <span class="nv">Y</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is less than or equal to Y'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is greater than Y'</span><span class="p">)),</span> <span class="c1">% less than or equal</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="o">&gt;</span> <span class="nv">Y</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is greater than Y'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is not greater than Y'</span><span class="p">)),</span> <span class="c1">% greater than</span>
+    <span class="p">(</span><span class="nv">X</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is greater than or equal to 5'</span><span class="p">);</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'X is less than 5'</span><span class="p">)).</span> <span class="c1">% greater than or equal</span>
+
+<span class="c1">% --- LOGICAL OPERATORS ---</span>
+
+<span class="p">,</span> <span class="c1">% conjunction operator, the equivalent of the logical and operator</span>
+<span class="p">;</span> <span class="c1">% disjunction operator, the equivalent of the logical or operator</span>
+<span class="s s-Atom">\+</span> <span class="c1">% logical not operator</span>
+
+<span class="nf">logical_operators_example</span> <span class="o">:-</span>
+    <span class="p">(</span><span class="s s-Atom">true</span><span class="p">,</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Logical AND (true and true)'</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s s-Atom">fail</span><span class="p">;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Logical OR (fail or true)'</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s s-Atom">\+</span> <span class="s s-Atom">fail</span> <span class="s s-Atom">-&gt;</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Logical NOT (not fail)'</span><span class="p">)).</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- CONTROL STRUCTURE -----</span>
+
+<span class="c1">% --- CONDITIONALS ---</span>
+
+<span class="c1">% IF ELSE IF ELSE</span>
+    <span class="c1">% Prolog does not provide conventional if else if else conditional constructs available in most other programming languages</span>
+    <span class="c1">% instead, the logical operators (specifically the , conjunction and ; disjunction operators) and pattern-matching can both be used to achieve the same effect of conditional constructs</span>
+
+<span class="c1">% CONJUNCTION DISJUNCTION OPERATORS</span>
+
+<span class="nf">member_of_family</span><span class="p">(</span><span class="s s-Atom">john</span><span class="p">)</span> <span class="p">:-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'John is a family member.'</span><span class="p">),</span> <span class="p">!.</span> <span class="c1">% Cut (!) to prevent backtracking</span>
+<span class="nf">member_of_family</span><span class="p">(</span><span class="s s-Atom">mary</span><span class="p">)</span> <span class="p">:-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Mary is a family member.'</span><span class="p">),</span> <span class="p">!.</span>
+<span class="nf">member_of_family</span><span class="p">(</span><span class="k">_</span><span class="p">).</span>
+
+<span class="c1">% PATTERN-MATCHING</span>
+    <span class="c1">% Prolog's powerful pattern-matching is powered by unification which helps evaluate logical queries blazingly fast</span>
+    <span class="c1">% unification =&gt; where the compiler finds substitutions for variables that make two terms identical during evaluation</span>
+
+<span class="nf">animal_sound</span><span class="p">(</span><span class="s s-Atom">dog</span><span class="p">)</span> <span class="p">:-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Woof!'</span><span class="p">).</span>
+<span class="nf">animal_sound</span><span class="p">(</span><span class="s s-Atom">cat</span><span class="p">)</span> <span class="p">:-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Meow!'</span><span class="p">).</span>
+<span class="nf">animal_sound</span><span class="p">(</span><span class="k">_</span><span class="p">)</span> <span class="p">:-</span> <span class="nf">writeln</span><span class="p">(</span><span class="s s-Atom">'Unknown animal sound!'</span><span class="p">).</span>
+
+<span class="c1">% --- LOOPS ---</span>
+    <span class="c1">% as a declarative language, Prolog similarly does not provide conventional for, foreach, for in or while loop constructs as in most other programming languages</span>
+    <span class="c1">% instead, recursion is the default choice when explicit traversal or iteration over elements in an iterable data structure is required</span>
+
+<span class="c1">% RECURSION</span>
+
+<span class="nf">iterate_through_list</span><span class="p">([]).</span> <span class="c1">% iterating through a list with a recursive functor call</span>
+<span class="nf">iterate_through_list</span><span class="p">([</span><span class="nv">Head</span> <span class="p">|</span> <span class="nv">Tail</span><span class="p">])</span> <span class="p">:-</span> <span class="c1">% compound term definition</span>
+    <span class="nf">writeln</span><span class="p">(</span><span class="nv">Head</span><span class="p">),</span>
+    <span class="nf">iterate_through_list</span><span class="p">(</span><span class="nv">Tail</span><span class="p">).</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1">% ----- DATA STRUCTURE -----</span>
+    <span class="c1">% note that in Prolog, all data structures are represented by terms (comprised of functors and arguments)</span>
+    <span class="c1">% this flexible syntax allows for the user to implement both standard data structures that would be built-in in most other programming languages, as well as other user-defined data structures</span>
+    <span class="c1">% below are some of the more common data structures implemented in Prolog</span>
+        <span class="c1">% list =&gt; ordered collection of elements of multiple datatypes declared within [] square brackets</span>
+        <span class="c1">% dictionary =&gt; unordered collection of key-value pairs of multiple datatypes declared within dict{} where keys and their corresponding values are separated by a : colon</span>
+            <span class="c1">% note that SWI-Prolog provides for a default implementation of the dictionary as a shipped data structure</span>
+        <span class="c1">% record =&gt; user-defined collection of named fields and their corresponding interior values allowing for modelling of representative data, note that this implementation of records is equivalent to a struct LITERAL in Typescript and Go and not a struct itself (there is only one instance of the struct in Prolog, which is as defined, therefore a struct literal and not a conventional struct that you can template off)</span>
+        <span class="c1">% tree =&gt; user-defined recursive data structure that facilitates hierarchical representation of data</span>
+        <span class="c1">% graph =&gt; user-defined data structure composed of nodes which are connected by edges, facilitating representation of data involving relationships and networks</span>
+
+<span class="c1">% LIST</span>
+
+<span class="s s-Atom">anExampleEmptyList</span> <span class="o">=</span> <span class="p">[].</span>
+<span class="s s-Atom">anExampleNumberList</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">].</span>
+<span class="s s-Atom">anExampleAtomList</span> <span class="o">=</span> <span class="p">[</span><span class="s s-Atom">apple</span><span class="p">,</span> <span class="s s-Atom">banana</span><span class="p">,</span> <span class="s s-Atom">cherry</span><span class="p">].</span>
+<span class="s s-Atom">anExampleVariableList</span> <span class="o">=</span> <span class="p">[</span><span class="nv">X</span><span class="p">,</span> <span class="nv">Y</span><span class="p">,</span> <span class="nv">Z</span><span class="p">].</span>
+<span class="s s-Atom">anExampleNestedList</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="s s-Atom">a</span><span class="p">,</span> <span class="s s-Atom">b</span><span class="p">,</span> <span class="s s-Atom">c</span><span class="p">],</span> <span class="mf">3.14</span><span class="p">,</span> <span class="p">[</span><span class="nv">X</span><span class="p">,</span> <span class="nv">Y</span><span class="p">]].</span>
+
+<span class="c1">% DICTIONARY</span>
+
+<span class="s s-Atom">anExampleDictionary</span> <span class="o">=</span> <span class="s s-Atom">dict</span><span class="p">{</span><span class="nn">name</span><span class="p">:</span> <span class="s2">"Alice"</span><span class="p">,</span> <span class="nn">age</span><span class="p">:</span> <span class="mi">30</span><span class="p">}.</span>
+
+<span class="c1">% RECORD</span>
+
+<span class="c1">% Facts representing records</span>
+<span class="nf">employee</span><span class="p">(</span><span class="s s-Atom">john_doe</span><span class="p">,</span> <span class="mi">50000</span><span class="p">,</span> <span class="s s-Atom">'IT'</span><span class="p">).</span>
+<span class="nf">employee</span><span class="p">(</span><span class="s s-Atom">jane_smith</span><span class="p">,</span> <span class="mi">60000</span><span class="p">,</span> <span class="s s-Atom">'HR'</span><span class="p">).</span>
+
+<span class="c1">% TREE</span>
+
+<span class="nv">Tree</span> <span class="o">=</span> <span class="nf">tree</span><span class="p">(</span><span class="nf">tree</span><span class="p">(</span><span class="s s-Atom">leaf</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s s-Atom">leaf</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="nf">tree</span><span class="p">(</span><span class="s s-Atom">leaf</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s s-Atom">leaf</span><span class="p">)).</span>
+
+<span class="c1">% GRAPH</span>
+    <span class="c1">% below are facts representing each node and edge of the graph</span>
+
+<span class="nf">edge</span><span class="p">(</span><span class="s s-Atom">a</span><span class="p">,</span> <span class="s s-Atom">b</span><span class="p">).</span>
+<span class="nf">edge</span><span class="p">(</span><span class="s s-Atom">b</span><span class="p">,</span> <span class="s s-Atom">c</span><span class="p">).</span>
+<span class="nf">edge</span><span class="p">(</span><span class="s s-Atom">c</span><span class="p">,</span> <span class="s s-Atom">a</span><span class="p">).</span>
+<span class="nf">node</span><span class="p">(</span><span class="s s-Atom">a</span><span class="p">).</span>
+<span class="nf">node</span><span class="p">(</span><span class="s s-Atom">b</span><span class="p">).</span>
+<span class="nf">node</span><span class="p">(</span><span class="s s-Atom">c</span><span class="p">).</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/19115712/in-prolog-is-a-fact-the-same-as-a-functor">functors</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.swi-prolog.org/">swi-prolog.org</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.swi-prolog.org/pldoc/index.html">swi-prolog documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/prolog/">learn prolog in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.sfu.ca/~tjd/383summer2019/prolog_intro.html">introduction to prolog</a></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/129628/what-is-declarative-programming">what is declarative programming</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/logtalk/">learn logtalk in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/clojure/">learn clojure in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/erlang/">learn erlang in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/mercury/">learn mercury in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/haskell/">learn haskell in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/common-lisp/">learn common lisp in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://learnxinyminutes.com/docs/ruby/">learn ruby in y minutes</a></li>
+<li><a target="_blank" rel="noopener" href="https://clojure.github.io/clojure-contrib/doc/datalog.html">datalog documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www-ps.informatik.uni-kiel.de/currywiki/">curry documentation</a></li>
+</ul>

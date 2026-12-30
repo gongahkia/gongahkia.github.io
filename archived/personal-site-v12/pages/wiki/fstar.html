@@ -1,0 +1,259 @@
+<p>Functional language for writing formal verification of programs.</p>
+<h2>Comments</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- COMMENT -----</span>
+
+<span class="c">// this is a single-line comment</span>
+
+<span class="c">(* this is a </span>
+<span class="c">multi-line </span>
+<span class="c">comment *)</span>
+</code></pre></div>
+
+<h2>Printing</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- PRINTING -----</span>
+    <span class="c">// print_string =&gt; receives a string argument that is then printed to the stdout with no inclusion of a newline by default</span>
+    <span class="c">// note that there is no default implementation for a print function that automatically includes a newline</span>
+
+<span class="kd">let</span> <span class="n">_</span> <span class="o">=</span> <span class="n">print_string</span> <span class="s2">"this does not include a newline"</span>
+<span class="kd">let</span> <span class="n">_</span> <span class="o">=</span> <span class="n">print_string</span> <span class="s2">"this has a newline but only because we explicitly specified it's inclusion</span><span class="se">\n</span><span class="s2">"</span>
+</code></pre></div>
+
+<h2>Quickstart</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- QUICKSTART -----</span>
+    <span class="c">// strong formal verification capabilities through specification of preconditions, postconditions and invariants allow writing of formal proofs to verify program correctness</span>
+    <span class="c">// modular programming with namespaces</span>
+    <span class="c">// various transpilation targets including OCaml, C and WASM</span>
+    <span class="c">// module =&gt; defines a module used to organise code, required as a module definition at the beginning of every F* file, the equivalent of namespaces in other languages</span>
+    <span class="c">// let =&gt; begins variable or function declaration within a given local scope, alongside being used for pattern-matching</span>
+        <span class="c">// note that values within F* are IMMUTABLE by default unless explicitly specified otherwise, a hallmark of the functional paradigm</span>
+    <span class="c">// : =&gt; declares the type of a value stored within a variable, providing type declaration within F*</span>
+    <span class="c">// _ =&gt; placeholder, wildcard operator that represents a variable or module binding that is to be discarded, as well as affording anonymous immediate function calls</span>
+
+<span class="k">module</span> <span class="nc">Quickstart</span>
+
+<span class="kd">let</span> <span class="n">add</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">(</span><span class="n">y</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+
+<span class="kd">let</span> <span class="n">_</span> <span class="o">=</span>
+    <span class="kd">let</span> <span class="n">result</span> <span class="o">=</span> <span class="n">add</span> <span class="mi">3</span> <span class="mi">4</span> <span class="k">in</span>
+    <span class="n">print_string</span> <span class="o">(</span><span class="n">string_of_int</span> <span class="n">result</span><span class="o">)</span>
+
+<span class="kd">let</span> <span class="o">(</span><span class="n">_</span><span class="o">,</span> <span class="n">onlyKeepThisValue</span><span class="o">)</span> <span class="o">=</span> <span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="mi">2</span><span class="o">)</span> 
+<span class="kd">let</span> <span class="n">unusedVarExample</span> <span class="o">=</span> <span class="n">_</span> 
+<span class="k">module</span> <span class="n">_</span> <span class="o">=</span> <span class="n">anExampleModuleToBeDiscarded</span>
+</code></pre></div>
+
+<h2>Types</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- TYPE -----</span>
+    <span class="c">// int =&gt; stores an integer number value</span>
+    <span class="c">// float =&gt; stores a floating number value</span>
+    <span class="c">// string =&gt; stores a string value declared within "" double quotation marks</span>
+    <span class="c">// bool =&gt; true, false</span>
+
+<span class="kd">let</span> <span class="n">anExampleInt</span> <span class="o">:</span> <span class="kt">int</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="kd">let</span> <span class="n">anExampleFloat</span> <span class="o">:</span> <span class="kt">float</span> <span class="o">=</span> <span class="mi">3</span><span class="o">.</span><span class="mi">14</span>
+<span class="kd">let</span> <span class="n">anExampleString</span> <span class="o">:</span> <span class="kt">string</span> <span class="o">=</span> <span class="s2">"Hello, F*!"</span>
+<span class="kd">let</span> <span class="n">anExampleBool</span> <span class="o">:</span> <span class="kt">bool</span> <span class="o">=</span> <span class="bp">true</span>
+</code></pre></div>
+
+<h2>Operators</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- OPERATOR -----</span>
+
+<span class="c">// --- ARITHMETIC OPERATOR ---</span>
+
+<span class="o">+</span> <span class="c">// addition</span>
+<span class="o">-</span> <span class="c">// subtraction</span>
+<span class="o">*</span> <span class="c">// multiplication</span>
+<span class="o">/</span> <span class="c">// divison</span>
+<span class="o">%</span> <span class="c">// modulo</span>
+
+<span class="c">// --- COMPARISON OPERATOR ---</span>
+
+<span class="o">=</span> <span class="c">// complete equality check for both type and value</span>
+<span class="o">&lt;&gt;</span> <span class="c">// complete inequality check for both type and value</span>
+<span class="o">&lt;</span> <span class="c">// comparison operator</span>
+<span class="o">&gt;</span> <span class="c">// comparison operator</span>
+<span class="o">&lt;=</span> <span class="c">// comparison operator</span>
+<span class="o">&gt;=</span> <span class="c">// comparison operator</span>
+
+<span class="c">// --- LOGICAL OPERATOR ---</span>
+
+<span class="o">&amp;&amp;</span> <span class="c">// logical and</span>
+<span class="o">||</span> <span class="c">// logical or</span>
+<span class="k">not</span> <span class="c">// logical not</span>
+</code></pre></div>
+
+<h2>Control structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- CONTROL STRUCTURE =====</span>
+
+<span class="c">// --- CONDITIONALS ---</span>
+
+<span class="c">// IF THEN ELSE IF THEN ELSE</span>
+    <span class="c">// note the use of then to suffix every predicate condition following the if and else if statements similar to Bash</span>
+    <span class="c">// the result of a conditional statement can be directly assigned as a function definition or a value as below, a hallmark of the functional paradigm</span>
+
+<span class="kd">let</span> <span class="n">classify_number</span> <span class="o">(</span><span class="n">n</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="kt">string</span> <span class="o">=</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">then</span>
+        <span class="s2">"Negative"</span>
+    <span class="k">else</span> <span class="k">if</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">then</span>
+        <span class="s2">"Zero"</span>
+    <span class="k">else</span>
+        <span class="s2">"Positive"</span>
+
+<span class="c">// MATCH WITH |</span>
+    <span class="c">// the equivalent of match case statements in other programming languages, providing powerful pattern matching capabilities in F* similar to Rust</span>
+    <span class="c">// match with =&gt; specifies the predicate variable to be matched</span>
+    <span class="c">// | =&gt; prefixes every possible matching predicate case condition </span>
+
+<span class="k">type</span> <span class="n">shape</span> <span class="o">=</span>
+    <span class="o">|</span> <span class="nc">Circle</span> <span class="k">of</span> <span class="kt">float</span> 
+    <span class="o">|</span> <span class="nc">Rectangle</span> <span class="k">of</span> <span class="kt">float</span> <span class="o">*</span> <span class="kt">float</span>
+    <span class="o">|</span> <span class="nc">Triangle</span> <span class="k">of</span> <span class="kt">float</span> <span class="o">*</span> <span class="kt">float</span> <span class="o">*</span> <span class="kt">float</span> 
+
+<span class="kd">let</span> <span class="n">describe_shape</span> <span class="o">(</span><span class="n">s</span><span class="o">:</span><span class="n">shape</span><span class="o">)</span> <span class="o">:</span> <span class="kt">string</span> <span class="o">=</span>
+    <span class="k">match</span> <span class="n">s</span> <span class="k">with</span>
+        <span class="o">|</span> <span class="nc">Circle</span> <span class="n">r</span> <span class="o">-&gt;</span> <span class="nn">Printf</span><span class="p">.</span><span class="n">sprintf</span> <span class="s2">"Circle with radius %f"</span> <span class="n">r</span>
+        <span class="o">|</span> <span class="nc">Rectangle</span> <span class="o">(</span><span class="n">w</span><span class="o">,</span> <span class="n">h</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="nn">Printf</span><span class="p">.</span><span class="n">sprintf</span> <span class="s2">"Rectangle with width %f and height %f"</span> <span class="n">w</span> <span class="n">h</span>
+        <span class="o">|</span> <span class="nc">Triangle</span> <span class="o">(</span><span class="n">a</span><span class="o">,</span> <span class="n">b</span><span class="o">,</span> <span class="n">c</span><span class="o">)</span> <span class="o">-&gt;</span> <span class="nn">Printf</span><span class="p">.</span><span class="n">sprintf</span> <span class="s2">"Triangle with sides %f, %f, %f"</span> <span class="n">a</span> <span class="n">b</span> <span class="n">c</span>
+
+<span class="c">// --- LOOPS ---</span>
+    <span class="c">// as a functional programming language, F* does not provide conventional loop constructs</span>
+    <span class="c">// instead, higher-order functions and recursion are two ways in which iteration and traversal of iterable data structures can be achieved in F*</span>
+
+<span class="c">// HIGHER-ORDER FUNCTIONS</span>
+    <span class="c">// note that F* itself does not provide a default implementation for common higher-order functions like map, filter, lfold and rfold</span>
+    <span class="c">// however, first-class functions mean that the programmer can easily implement these themselves</span>
+    <span class="c">// the below is merely one way to implement these higher order functions, and there are many alternative methods to achieve the same effect</span>
+    <span class="c">// in fact, many higher-order function implementations in F* are also recursive, as seen below</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">map</span> <span class="o">(</span><span class="n">f</span><span class="o">:</span><span class="k">'</span><span class="n">a</span> <span class="o">-&gt;</span> <span class="k">'</span><span class="n">b</span><span class="o">)</span> <span class="o">(</span><span class="n">lst</span><span class="o">:</span><span class="kt">list</span> <span class="k">'</span><span class="n">a</span><span class="o">)</span> <span class="o">:</span> <span class="kt">list</span> <span class="k">'</span><span class="n">b</span> <span class="o">=</span>
+    <span class="k">match</span> <span class="n">lst</span> <span class="k">with</span>
+        <span class="o">|</span> <span class="bp">[]</span> <span class="o">-&gt;</span> <span class="bp">[]</span>
+        <span class="o">|</span> <span class="n">x</span><span class="o">::</span><span class="n">xs</span> <span class="o">-&gt;</span> <span class="n">f</span> <span class="n">x</span> <span class="o">::</span> <span class="n">map</span> <span class="n">f</span> <span class="n">xs</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">filter</span> <span class="o">(</span><span class="n">p</span><span class="o">:</span><span class="k">'</span><span class="n">a</span> <span class="o">-&gt;</span> <span class="kt">bool</span><span class="o">)</span> <span class="o">(</span><span class="n">lst</span><span class="o">:</span><span class="kt">list</span> <span class="k">'</span><span class="n">a</span><span class="o">)</span> <span class="o">:</span> <span class="kt">list</span> <span class="k">'</span><span class="n">a</span> <span class="o">=</span>
+    <span class="k">match</span> <span class="n">lst</span> <span class="k">with</span>
+        <span class="o">|</span> <span class="bp">[]</span> <span class="o">-&gt;</span> <span class="bp">[]</span>
+        <span class="o">|</span> <span class="n">x</span><span class="o">::</span><span class="n">xs</span> <span class="o">-&gt;</span> <span class="k">if</span> <span class="n">p</span> <span class="n">x</span> <span class="k">then</span> <span class="n">x</span> <span class="o">::</span> <span class="n">filter</span> <span class="n">p</span> <span class="n">xs</span> <span class="k">else</span> <span class="n">filter</span> <span class="n">p</span> <span class="n">xs</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">lfold</span> <span class="o">(</span><span class="n">f</span><span class="o">:</span><span class="k">'</span><span class="n">b</span> <span class="o">-&gt;</span> <span class="k">'</span><span class="n">a</span> <span class="o">-&gt;</span> <span class="k">'</span><span class="n">b</span><span class="o">)</span> <span class="o">(</span><span class="n">acc</span><span class="o">:</span><span class="k">'</span><span class="n">b</span><span class="o">)</span> <span class="o">(</span><span class="n">lst</span><span class="o">:</span><span class="kt">list</span> <span class="k">'</span><span class="n">a</span><span class="o">)</span> <span class="o">:</span> <span class="k">'</span><span class="n">b</span> <span class="o">=</span>
+    <span class="k">match</span> <span class="n">lst</span> <span class="k">with</span>
+        <span class="o">|</span> <span class="bp">[]</span> <span class="o">-&gt;</span> <span class="n">acc</span>
+        <span class="o">|</span> <span class="n">x</span><span class="o">::</span><span class="n">xs</span> <span class="o">-&gt;</span> <span class="n">lfold</span> <span class="n">f</span> <span class="o">(</span><span class="n">f</span> <span class="n">acc</span> <span class="n">x</span><span class="o">)</span> <span class="n">xs</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">rfold</span> <span class="o">(</span><span class="n">f</span><span class="o">:</span><span class="k">'</span><span class="n">a</span> <span class="o">-&gt;</span> <span class="k">'</span><span class="n">b</span> <span class="o">-&gt;</span> <span class="k">'</span><span class="n">b</span><span class="o">)</span> <span class="o">(</span><span class="n">acc</span><span class="o">:</span><span class="k">'</span><span class="n">b</span><span class="o">)</span> <span class="o">(</span><span class="n">lst</span><span class="o">:</span><span class="kt">list</span> <span class="k">'</span><span class="n">a</span><span class="o">)</span> <span class="o">:</span> <span class="k">'</span><span class="n">b</span> <span class="o">=</span>
+    <span class="k">match</span> <span class="n">lst</span> <span class="k">with</span>
+        <span class="o">|</span> <span class="bp">[]</span> <span class="o">-&gt;</span> <span class="n">acc</span>
+        <span class="o">|</span> <span class="n">x</span><span class="o">::</span><span class="n">xs</span> <span class="o">-&gt;</span> <span class="n">f</span> <span class="n">x</span> <span class="o">(</span><span class="n">rfold</span> <span class="n">f</span> <span class="n">acc</span> <span class="n">xs</span><span class="o">)</span>
+
+<span class="c">// RECURSION</span>
+    <span class="c">// rec =&gt; specifies that a given function contains a recursive call</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">factorial</span> <span class="n">n</span> <span class="o">=</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">then</span> <span class="mi">1</span>
+    <span class="k">else</span> <span class="n">n</span> <span class="o">*</span> <span class="n">factorial</span> <span class="o">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="o">)</span>
+</code></pre></div>
+
+<h2>Data structures</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- DATA STRUCTURE -----</span>
+    <span class="c">// list =&gt; ordered collection of ; semicolon-delimited elements of the same datatype, declared within [] square brackets</span>
+    <span class="c">// tuple =&gt; ordered collection of , comma-delimited elements of multiple datatypes, declared within () round brackets wherein each tuple's type signature is a composite unique datatype</span>
+        <span class="c">// note that the type declaration of a tuple sees its elements' datatypes being * asterisk-delimited</span>
+    <span class="c">// record =&gt; user-defined collection of named fields and their respective datatypes, declared within {} curly braces, effectively allowing modelling of representative data through type aliases</span>
+    <span class="c">// algebraic datatype =&gt; ordered collection of | pipe-delimited constructor datatypes that can store multiple types of values</span>
+        <span class="c">// of =&gt; used to specify the datatype of each possible form within the algenbraic datatype</span>
+    <span class="c">// option =&gt; nullable datatype that specifies a given variable might either store the special value Some or the null-equivalent value None </span>
+        <span class="c">// Some =&gt; specifies the presence of a value</span>
+        <span class="c">// None =&gt; specifies the absence of a value</span>
+    <span class="c">// result =&gt; stores a value that is either the special value Ok or the special value Error</span>
+        <span class="c">// Ok =&gt; succesful result</span>
+        <span class="c">// Error =&gt; error was hit </span>
+    <span class="c">// variant =&gt; ordered collection of named | pipe-delimited constructors each holding values of different types</span>
+
+<span class="kd">let</span> <span class="n">anExampleList</span> <span class="o">:</span> <span class="kt">list</span> <span class="kt">int</span> <span class="o">=</span> <span class="o">[</span><span class="mi">1</span><span class="o">;</span> <span class="mi">2</span><span class="o">;</span> <span class="mi">3</span><span class="o">;</span> <span class="mi">4</span><span class="o">]</span>
+<span class="kd">let</span> <span class="n">anExampleTuple</span> <span class="o">:</span> <span class="o">(</span><span class="kt">int</span> <span class="o">*</span> <span class="kt">string</span> <span class="o">*</span> <span class="kt">bool</span><span class="o">)</span> <span class="o">=</span> <span class="o">(</span><span class="mi">1</span><span class="o">,</span> <span class="s2">"one"</span><span class="o">,</span> <span class="bp">true</span><span class="o">)</span>
+
+<span class="k">type</span> <span class="n">anExampleRecord</span> <span class="o">:</span> <span class="o">{</span>
+    <span class="n">name</span> <span class="o">:</span> <span class="kt">string</span><span class="o">;</span>
+    <span class="n">age</span> <span class="o">:</span> <span class="kt">int</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="k">type</span> <span class="n">threeDimensionalCoordinate</span> <span class="o">{</span>
+    <span class="nc">X</span> <span class="o">:</span> <span class="kt">int</span><span class="o">;</span>
+    <span class="nc">Y</span> <span class="o">:</span> <span class="kt">int</span><span class="o">;</span>
+    <span class="nc">Z</span> <span class="o">:</span> <span class="kt">int</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="k">type</span> <span class="n">anExampleAlgebriacDatatype</span> <span class="o">=</span>
+    <span class="o">|</span> <span class="nc">Circle</span> <span class="k">of</span> <span class="kt">float</span>
+    <span class="o">|</span> <span class="nc">Rectangle</span> <span class="k">of</span> <span class="kt">float</span>
+<span class="kd">let</span> <span class="n">myCircle</span> <span class="o">:</span> <span class="n">anExampleAlgebriacDatatype</span> <span class="o">=</span> <span class="nc">Circle</span> <span class="mi">3</span><span class="o">.</span><span class="mi">0</span>
+<span class="kd">let</span> <span class="n">myRectangle</span> <span class="o">:</span> <span class="n">anExampleAlgebriacDatatype</span> <span class="o">=</span> <span class="nc">Rectangle</span> <span class="o">(</span><span class="mi">3</span><span class="o">.</span><span class="mi">0</span><span class="o">,</span> <span class="mi">4</span><span class="o">.</span><span class="mi">0</span><span class="o">)</span>
+
+<span class="kd">let</span> <span class="n">anExampleOptionValue1</span> <span class="o">:</span> <span class="n">option</span> <span class="kt">int</span> <span class="o">=</span> <span class="nc">Some</span> <span class="mi">42</span>
+<span class="kd">let</span> <span class="n">anExampleOptionValue2</span> <span class="o">:</span> <span class="n">option</span> <span class="kt">int</span> <span class="o">=</span> <span class="nc">None</span>
+
+<span class="k">type</span> <span class="n">anExampleResultValue</span> <span class="k">'</span><span class="n">a</span> <span class="k">'</span><span class="n">e</span> <span class="o">=</span>
+    <span class="o">|</span> <span class="nc">Ok</span> <span class="k">of</span> <span class="k">'</span><span class="n">a</span>
+    <span class="o">|</span> <span class="nc">Error</span> <span class="k">of</span> <span class="k">'</span><span class="n">e</span>
+<span class="kd">let</span> <span class="n">successful</span> <span class="o">:</span> <span class="n">anExampleResultValue</span> <span class="kt">int</span> <span class="kt">string</span> <span class="o">=</span> <span class="nc">Ok</span> <span class="mi">42</span>
+<span class="kd">let</span> <span class="n">failed</span> <span class="o">:</span> <span class="n">anExampleResultValue</span> <span class="kt">int</span> <span class="kt">string</span> <span class="o">=</span> <span class="nc">Error</span> <span class="s2">"Something went wrong"</span>
+
+<span class="k">type</span> <span class="n">anExampleVariantValue</span> <span class="o">=</span>
+    <span class="o">|</span> <span class="nc">IntValue</span> <span class="k">of</span> <span class="kt">int</span>
+    <span class="o">|</span> <span class="nc">StringValue</span> <span class="k">of</span> <span class="kt">string</span>
+    <span class="o">|</span> <span class="nc">BoolValue</span> <span class="k">of</span> <span class="kt">bool</span>
+<span class="kd">let</span> <span class="n">variantExample</span> <span class="o">:</span> <span class="n">anExampleVariantValue</span> <span class="o">=</span> <span class="nc">IntValue</span> <span class="mi">42</span>
+</code></pre></div>
+
+<h2>Functions</h2>
+<div class="codehilite"><pre><span></span><code><span class="c">// ----- FUNCTION -----</span>
+    <span class="c">// functions in F* are first-class citizens, allowing for the creation of higher-order functions, a hallmark of the functional paradigm</span>
+    <span class="c">// similar to many other functional languages, F* functions also feature implicit return of the last expression within the function</span>
+    <span class="c">// as previously mentioned above, F* features an extremely strong type system, seem below in the multiple function annotations within a single function definition</span>
+    <span class="c">// let &lt;functionAnnotation1&gt; &lt;functionName&gt; ( &lt;functionParameterName(s)&gt; : &lt;functionParamterDatatype(s)&gt; ) : &lt;functionAnnotation2&gt; &lt;returnValueDatatype&gt; = &lt;functionDefinitionBody&gt; =&gt; declaration and definition of a named function</span>
+
+<span class="c">// --- FUNCTION ANNOTATION ---</span>
+
+<span class="c">// FUNCTION ANNOTATION 1</span>
+    <span class="c">// rec =&gt; specifies that a given function contains a recursive call</span>
+    <span class="c">// ghost =&gt; specifies that a given function is intended for verification purposes only and should not be used in proper runtime execution</span>
+    <span class="c">// lemma =&gt; specifies that a given function is meant as an intermediate step in a formal proof and should not be used in proper runtime execution</span>
+
+<span class="c">// FUNCTION PARAMETER DATATYPE</span>
+    <span class="c">// Decrease =&gt; within recursive function calls, function parameter datatypes(s) can sometimes be specified as "Decrease" where a metric decreases with each recursive call, ensuring further guarantee of termination of a recursive function</span>
+        <span class="c">// in these cases, the function annotation 2 of the function would be "Tot" since there is certainty of termination of the function with no possibility of an infinite occuring</span>
+
+<span class="c">// FUNCTION ANNOTATION 2</span>
+    <span class="c">// Tot =&gt; specifies that a given function will terminate with the specified return datatype and will not enter an infinite loop</span>
+    <span class="c">// !Tot =&gt; specifies that a given function might not terminate and resultingly might not produce a result for certain inputs</span>
+    <span class="c">// Erased =&gt; specifies that a given function should be ignored and erased during compilation of the F* file, meaning it does not have any runtime representation and thus is used for static checks and proofs only</span>
+
+<span class="kd">let</span> <span class="n">add</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">(</span><span class="n">y</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">div_by_zero</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="o">!</span><span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="mi">1</span> <span class="o">/</span> <span class="o">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="o">)</span>
+
+<span class="kd">let</span> <span class="n">ghost</span> <span class="n">function_for_verification</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="kd">let</span> <span class="n">lemma</span> <span class="n">example_lemma</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="kd">let</span> <span class="kd">rec</span> <span class="n">factorial</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">(</span><span class="n">decr</span><span class="o">:</span><span class="nc">Decrease</span> <span class="n">x</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Tot</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">then</span> 
+        <span class="mi">1</span>
+    <span class="k">else</span> 
+        <span class="n">x</span> <span class="o">*</span> <span class="n">factorial</span> <span class="o">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="o">)</span> <span class="o">(</span><span class="n">decr</span> <span class="n">x</span><span class="o">)</span>
+
+<span class="kd">let</span> <span class="n">erased_function</span> <span class="o">(</span><span class="n">x</span><span class="o">:</span><span class="kt">int</span><span class="o">)</span> <span class="o">:</span> <span class="nc">Erased</span> <span class="kt">int</span> <span class="o">=</span>
+    <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>
+</code></pre></div>
+
+<h2>More on</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://fstar-lang.org/">F* documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://fstar-lang.org/tutorial/">learn F* through example</a></li>
+<li><a target="_blank" rel="noopener" href="https://fstar-lang.org/tutorial/proof-oriented-programming-in-fstar.pdf">proof-oriented programming in F*</a></li>
+</ul>
