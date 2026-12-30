@@ -34,6 +34,7 @@
     } catch (error) {}
   </script>
   {% include "page-transitions.html" %}
+  {% if active_section == 'home' %}<link rel="preload" href="{{ root_path }}/fonts/latin/fraunces-300.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
   <link rel="stylesheet" href="{{ root_path }}/content.css?v=11-images">
   <link rel="stylesheet" href="{{ root_path }}/style.css?v=12-cord4">
   <script src="{{ root_path }}/site.js?v=12-cord4" defer></script>
