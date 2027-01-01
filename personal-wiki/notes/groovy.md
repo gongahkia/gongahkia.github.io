@@ -163,5 +163,5 @@ println myFunc('Groovy')
 ## More on
 
 * [Groovy Documentation](https://groovy-lang.org/documentation.html)
-* [Groovy vs. Java](https://www.baeldung.com/groovy-vs-java)
+* [Groovy vs. Java](https://groovy-lang.org/differences.html)
 * [Groovy Tutorial](https://www.tutorialspoint.com/groovy/index.htm)

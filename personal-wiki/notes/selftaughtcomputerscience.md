@@ -184,7 +184,7 @@ Many people on the internet have made awesome resources free and publicly availa
 * [system-design-primer](https://github.com/donnemartin/system-design-primer) Github repository
 * [Computer Science Roadmap](https://roadmap.sh/computer-science) by Developer Roadmaps
 * [Map of Computer Science](https://youtu.be/SzJ46YA_RaA?si=7QolBsoE0ONmkX0W) by Domain of Science
-* [40 Key Computer Science Concepts Explained In Layman’s Terms](https://carlcheo.com/compsci) by carlcheo.com
+* [Computer Science](https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo) by CrashCourse
 * [regexhq](https://github.com/regexhq) Github organisation
 * [Time, Clocks and the Ordering of Events in a Distributed System](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fum%2Fpeople%2Flamport%2Fpubs%2Ftime-clocks.pdf) by Leslie Lamport
 * [There is No Now: *Problems with simultaneity in distributed systems*](https://queue.acm.org/detail.cfm?id=2745385) by Justin Sheehy

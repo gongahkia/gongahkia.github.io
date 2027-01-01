@@ -260,4 +260,4 @@ node(c).
 * [learn common lisp in y minutes](https://learnxinyminutes.com/docs/common-lisp/)
 * [learn ruby in y minutes](https://learnxinyminutes.com/docs/ruby/)
 * [datalog documentation](https://clojure.github.io/clojure-contrib/doc/datalog.html)
-* [curry documentation](https://www-ps.informatik.uni-kiel.de/currywiki/)
+* [curry documentation](https://curry-lang.org/documentation/learn_more/)

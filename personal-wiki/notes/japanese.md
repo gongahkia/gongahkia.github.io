@@ -1659,7 +1659,7 @@ Here is a summary of the more commonly used demonstratives.
 * [how do i start learning japanese?](https://www.reddit.com/r/languagelearning/comments/7rhc1y/how_do_i_start_in_learning_japanese/)
 * [r/LearnJapanese](https://www.reddit.com/r/LearnJapanese/)
 * [how to use minna no nihongo to study](https://www.reddit.com/r/LearnJapanese/comments/p5d3fj/how_do_you_use_minna_no_nihonho_for_self_study/)
-* [why Genki is good](https://www.thejapanguy.com/ultimate-genki-textbook-review/)
+* [why Genki is good](https://www.tofugu.com/reviews/genki-textbook/)
 * [iamcheyan/fudoki](https://github.com/iamcheyan/fudoki)
 
 ### Prerequisite knowledge

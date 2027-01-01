@@ -58,7 +58,7 @@ Then choose a library from below.
 
 #### C++
 
-* [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page)
+* [Eigen](https://libeigen.gitlab.io/)
 * [dlib](http://dlib.net/)
 * [TensorFlow core](https://www.tensorflow.org/api_docs/cc)
 
@@ -127,7 +127,7 @@ In 2024, there are many existing LLM implementations to choose from. The more pr
 * [OpenAssistant](https://huggingface.co/OpenAssistant)
   * LAION-developed
   * conversational assistant for interactive AI dialogue capabilities
-* [Dolly V2](https://huggingface.co/databricks/dolly-v2-12b)
+* [Dolly V2](https://github.com/databrickslabs/dolly)
   * Databricks-developed
   * high-performance commercial model for instruction-following tasks
 * [StableLM](https://github.com/Stability-AI/StableLM)

@@ -85,7 +85,7 @@ a{2,4}        # this matches "aa", "aaa", or "aaaa"
 ## More on
 
 * [RegExr: Learn, Build & Test RegEx](https://regexr.com/)
-* [RexEgg: The world's most tyrannosaurical regex tutorial](https://www.rexegg.com/regex-quickstart.php)
+* [Regular Expressions Quick Start](https://www.regular-expressions.info/quickstart.html) by Regular-Expressions.info
 * [regular expressions 101](https://regex101.com/)
 * [Regular Expressions (Regex)](https://www3.ntu.edu.sg/home/ehchua/programming/howto/Regexe.html) by NTU
-* [Regular Expressions Cheat Sheet](https://cheatography.com/davechild/cheat-sheets/regular-expressions/) by DaveChild
+* [Regular Expressions Cheat Sheet](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet) by MDN

@@ -275,5 +275,5 @@ section .data
 * [learn MIPS assembly in y minutes](https://learnxinyminutes.com/docs/mips/)
 * [PowerPC assembly documentation](https://www.ibm.com/docs/kk/aix/7.3?topic=reference-appendix-f-powerpc-instructions)
 * [SPARC assembly documentation](https://docs.oracle.com/cd/E19641-01/802-1947/802-1947.pdf)
-* [AVR assembly documentation](https://ww1.microchip.com/downloads/en/devicedoc/atmel-0856-avr-instruction-set-manual.pdf)
+* [AVR assembly documentation](https://ww1.microchip.com/downloads/en/DeviceDoc/AVR-InstructionSet-Manual-DS40002198.pdf)
 * [PIC assembly documentation](https://ww1.microchip.com/downloads/en/DeviceDoc/MPLAB%20XC8%20PIC%20Assembler%20User%27s%20Guide%2050002974A.pdf)

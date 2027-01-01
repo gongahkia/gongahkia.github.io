@@ -124,7 +124,7 @@ Then the sample Jupyter notebook which will be executed via Papermill will look 
 * [papermill.io](https://papermill.io/#why-papermill)
 * [papermill](https://github.com/nteract/papermill) Github repository
 * [Papermill documentation](https://papermill.readthedocs.io/en/latest/)
-* [Introduction to Papermill](https://towardsdatascience.com/introduction-to-papermill-2c61f66bea30) by Gabriel dos Santos Gonçalves
+* [Batch Processing Jupyter Notebooks with Papermill](https://ncar.github.io/esds/posts/2022/batch-processing-notebooks-with-papermill/) by NCAR
 * [Automating Jupyter notebooks with Papermill](https://medium.com/y-data-stories/automating-jupyter-notebooks-with-papermill-4b8543ece92f) by Gleb Ivashkevich
 * [Papermill strengths and weaknesses](https://docs.nersc.gov/jobs/workflow/papermill/) by National Energy Research Scientific Computing Center
 * [Notebooks as Functions with Papermill | Netflix](https://youtu.be/3FmBJ847_y8?si=qzoQtZlfx4vbwxJD) by Data Council

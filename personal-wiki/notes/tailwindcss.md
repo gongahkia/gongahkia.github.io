@@ -113,7 +113,7 @@ Powerful inline styling with CSS classes.
 * [nextui](https://nextui.org/)
 * [rsuitejs](https://rsuitejs.com/)
 * [blueprintjs](https://blueprintjs.com/)
-* [parkui](https://park-ui.com/)
+* [parkui](https://github.com/chakra-ui/park-ui)
 * [grommet](https://v2.grommet.io/)
 * [plumeui](https://plumeui.com/)
 * [tremor](https://tremor.so/)
