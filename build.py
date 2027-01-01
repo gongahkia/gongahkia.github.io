@@ -19,7 +19,7 @@ from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
 from site_validation import verify_seo_output
 from math_pipeline import render_static_math
-from html_optimizations import optimize_site_html
+from html_optimizations import optimize_html, optimize_site_html
 
 
 ROOT = Path(__file__).resolve().parent
@@ -161,13 +161,18 @@ def build_desk_pages(output: Path) -> None:
         target = output / "pages" / kind
         target.mkdir(parents=True)
         for source in sorted((SOURCE_ROOT / folder).glob("*.md")):
-            body, slug = v9.parse_frontmatter(source.read_text(encoding="utf-8"))[1], source.stem
+            metadata, body = v9.parse_frontmatter(source.read_text(encoding="utf-8"))
+            title, slug = metadata.get("title"), source.stem
             if kind == "wiki":
                 title, body = v9.split_md_title(body)
                 body, slug = v9.process_wikilinks(strip_duplicate_wiki_title(body, title), source.parent), slug.lower()
             content = render_markdown(body, source)
             if kind == "wiki":
                 content = rewrite_wiki_markdown_links(content, source.parent)
+            # Headings get the ids they have on the full page, so links within an article land.
+            start = f'<body data-heading-anchors><h1 data-toc>{html.escape(str(title))}</h1><section class="prose">'
+            content = optimize_html(start + content + "</section></body>", BASE_URL)
+            content = content.split('<section class="prose">', 1)[1].removesuffix("</section></body>")
             (target / f"{slug}.txt").write_text(desk_fragment(content, kind), encoding="utf-8")
 
 
