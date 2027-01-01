@@ -587,6 +587,13 @@ def render_wiki_note(
     return rendered
 
 
+def wiki_category(meta: dict, source: Path) -> str:
+    category = str(meta.get("category") or "General").strip().lower() or "general"
+    if category not in ("general", "tech"):
+        raise ValueError(f"{source}: unknown wiki category {category!r}, use General or Tech")
+    return category
+
+
 def build_wiki(output_dir: Path) -> list[dict]:
     """Build wiki pages and index into the output directory."""
     notes_dir = ROOT / "personal-wiki" / "notes"
@@ -627,9 +634,7 @@ def build_wiki(output_dir: Path) -> list[dict]:
             has_math=html_uses_mathjax(html_content),
             has_mermaid=html_uses_mermaid(html_content),
         )
-        category = str(meta.get("category", "General")).strip().lower() or "general"
-        if category not in ("general", "tech"):
-            category = "general"
+        category = wiki_category(meta, md_file)
         notes_info.append(
             {
                 "title": title,

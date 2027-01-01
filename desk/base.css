@@ -1,0 +1,46 @@
+@font-face{font-family:Fraunces;src:url(fonts/latin/fraunces-300.woff2);font-weight:300}
+@font-face{font-family:Fraunces;src:url(fonts/latin/fraunces-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/latin/inter-400.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/latin/inter-600.woff2);font-weight:600}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,sans-serif;--accent:var(--ink)}a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0;font:inherit;list-style:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:fixed;top:8px;left:8px;z-index:60;padding:10px 16px;background:var(--ink);color:var(--bg);transform:translateY(-200%)}.skip:focus{transform:none}
+i.e{font-style:normal;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:.86em;margin-left:.12em}
+#click-container{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}.click-animation{position:absolute;translate:-50% -50%;color:var(--ink);font:400 13px/1 Fraunces,serif;animation:cf 1s ease-out forwards}@keyframes cf{0%{opacity:0;transform:translate3d(0,6px,0)}15%{opacity:1}100%{opacity:0;transform:translate3d(var(--click-drift,0),-26px,0) rotate(var(--click-tilt,0deg))}}
+/* the pull cord, copied from the live style.css */
+.pull {position:absolute;top:0;right:0;z-index:30;overflow:hidden;pointer-events:none}
+.pull-art {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pull-shadow {fill:rgb(60 45 20 / 13%)}
+.pull-rope-shadow {fill:none;stroke:rgb(60 45 20 / 12%);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.pull-box-body {stroke:#cbc6b8;stroke-width:.75}
+.pull-box-nozzle {fill:#ebe8df;stroke:#c3bdaf;stroke-width:.75}
+.pull-rope-edge,.pull-rope,.pull-rope-twist,.pull-rope-shine {fill:none;stroke-linejoin:round}
+.pull-rope-edge {stroke:#a59d8b;stroke-width:2.8;stroke-linecap:round}
+.pull-rope {stroke:#ece5d6;stroke-width:1.8;stroke-linecap:round}
+.pull-rope-twist {stroke:#d3c9b5;stroke-width:1.8;stroke-dasharray:.55 1.25}
+.pull-rope-shine {stroke:#fffdf8;stroke-width:.55;stroke-opacity:.85;stroke-linecap:round}
+.pull-connector rect {stroke:#6f7378;stroke-width:.5}
+.pull-connector line {stroke:#7d8186;stroke-width:.5}
+.pull-acorn-body {stroke:#4e2c12;stroke-width:.6}
+.pull-acorn-cap {stroke:#3f230d;stroke-width:.6}
+.pull-acorn-neck {stroke:#6f7378;stroke-width:.4}
+.pull-acorn-groove {fill:none;stroke:#5a3417;stroke-opacity:.55;stroke-width:.6}
+.pull-acorn-shine {fill:none;stroke:#fff;stroke-opacity:.4;stroke-width:1.1;stroke-linecap:round}
+.pull-acorn-glow {fill:#fff3df;opacity:0;transition:opacity .2s}
+.pull:has(.pull-knob:hover) .pull-acorn-glow,.pull.held .pull-acorn-glow {opacity:.16}
+.pull-knob {position:absolute;left:0;top:0;width:44px;height:40px;padding:0;margin:0;border:0;background:none;
+  pointer-events:auto;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.pull.held .pull-knob {cursor:grabbing}
+.pull-knob:focus-visible {outline:2px solid var(--accent);outline-offset:-4px}
+/* With the lights off, the switch box and cord sit in shadow. */
+/* the same parts at 72% brightness, as colours rather than a filter (cheap to redraw). */
+:root[data-palette="dark"] .pull-box-0 {stop-color:#b8b8b8}
+:root[data-palette="dark"] .pull-box-1 {stop-color:#afaea8}
+:root[data-palette="dark"] .pull-box-2 {stop-color:#a3a098}
+:root[data-palette="dark"] .pull-box-body {stroke:#928f84}
+:root[data-palette="dark"] .pull-box-nozzle {fill:#a9a7a1;stroke:#8c887e}
+:root[data-palette="dark"] .pull-rope-edge {stroke:#777164}
+:root[data-palette="dark"] .pull-rope {stroke:#aaa59a}
+:root[data-palette="dark"] .pull-rope-twist {stroke:#989182}
+:root[data-palette="dark"] .pull-rope-shine {stroke:#b8b6b3}
+:root[data-palette="dark"] .pull-shadow {fill:rgb(0 0 0 / 35%)}
+:root[data-palette="dark"] .pull-rope-shadow {stroke:rgb(0 0 0 / 32%)}

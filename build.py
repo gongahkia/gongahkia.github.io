@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Build version 11 of the site from the repository's root content sources."""
+"""Build version 14 of the site from the repository's root content sources."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
+import json
 import re
 import shutil
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote
 
 import content_pipeline as v9
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -27,6 +28,7 @@ DEFAULT_OUTPUT = ROOT / "dist"
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT
 HOME_SOURCE = ROOT / "content" / "home.html"
+DESK = ROOT / "desk"
 BASE_URL = v9.BASE_URL.rstrip("/")
 PERSON_ID = f"{BASE_URL}/#person"
 DEFAULT_SOCIAL_IMAGE_URL = f"{BASE_URL}/asset/portrait/gong-2-og.png"
@@ -43,7 +45,7 @@ env = Environment(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build version 11 of the site from the root content sources."
+        description="Build version 14 of the site from the root content sources."
     )
     parser.add_argument(
         "--output",
@@ -81,31 +83,92 @@ def copy_static_files(output: Path) -> None:
         source = SOURCE_ROOT / section / "asset"
         if source.exists():
             copy_tree(source, output / section / "asset")
-    for filename in ("style.css", "content.css", "site.js"):
-        shutil.copy2(STATIC / filename, output / filename)
-    # Keep the editable SVG sources, but remove network waits on first hover.
-    stylesheet = (output / "style.css").read_text(encoding="utf-8")
-    # Later unicode-range faces serve small Latin fonts. The original full faces
-    # remain the fallback for Greek, Cyrillic, and all other supported glyphs.
-    stylesheet += "\n" + (STATIC / "fonts/latin/faces.css").read_text(encoding="utf-8")
-    stylesheet = re.sub(
-        r'url\("(assets/underlines/[a-z-]+\.svg)"\)',
-        lambda match: 'url("data:image/svg+xml,'
-        + quote((STATIC / match[1]).read_text(encoding="utf-8").strip(), safe="") + '")',
-        stylesheet,
-    )
-    (output / "style.css").write_text(stylesheet, encoding="utf-8")
     for filename in ("mermaid.js", "robots.txt", "CNAME"):
         shutil.copy2(SOURCE_ROOT / filename, output / filename)
     copy_tree(STATIC / "fonts", output / "fonts")
     copy_tree(STATIC / "assets", output / "assets")
-    append_tiempos_faces(output)
     # social crawlers need the image referenced by every page's metadata.
     portrait = output / "asset" / "portrait"
     portrait.mkdir(exist_ok=True)
     shutil.copy2(SOURCE_ROOT / "asset" / "portrait" / "gong-2-og.png", portrait / "gong-2-og.png")
     (output / "asset" / "favicon-dark.svg").unlink(missing_ok=True)
     (output / ".nojekyll").write_text("", encoding="utf-8")
+
+
+def plain(value) -> str:
+    return html.unescape(" ".join(re.sub(r"<[^>]+>", "", str(value)).split()))
+
+
+def desk_data(works: list[dict]) -> str:
+    """The facts the desk shows, as a script: works, post and note titles, and the profile."""
+    posts, notes, profile = [], [], {}
+    for source in (SOURCE_ROOT / "blog" / "posts").glob("*.md"):
+        metadata, body = v9.parse_frontmatter(source.read_text(encoding="utf-8"))
+        posts.append({"title": metadata["title"], "iso": v9.parse_date_to_iso(metadata["date"]),
+                      "words": len(body.split()), "url": f"/blog/posts/{source.stem}.html"})
+    posts.sort(key=lambda post: (post["iso"], post["url"]), reverse=True)
+    for source in sorted((SOURCE_ROOT / "personal-wiki" / "notes").glob("*.md")):
+        metadata, body = v9.parse_frontmatter(source.read_text(encoding="utf-8"))
+        notes.append({"title": v9.split_md_title(body)[0].strip("` "), "category": v9.wiki_category(metadata, source).title(),
+                      "url": f"/personal-wiki/pages/{source.stem.lower()}.html"})
+    for key in ("education", "experience", "awards"):
+        profile[key] = []
+        for entry in load_profile_entries(key.title()):
+            link = re.search(r'href="([^"]+)"', entry["title"])
+            profile[key].append({"title": plain(entry["title"]), "href": link[1] if link else None, "date": entry["date"],
+                                 "details": [plain(detail) for detail in entry["details"]]})
+    data = {"works": [{"slug": work["slug"], "title": work["title"], "date": str(work["date"]), "summary": work["summary"],
+                       "href": work["href"], "prose": render_markdown(work["content"], work["source_path"])} for work in works],
+            "posts": posts, "notes": notes, **profile}
+    return "window.SITE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+
+
+def build_desk(output: Path, works: list[dict]) -> None:
+    """Ship the desk as one stylesheet and one script, each linked with a hash of its content."""
+    styles = "\n".join((DESK / f"{name}.css").read_text(encoding="utf-8") for name in ("base", "desk", "code"))
+    site, *parts = [(DESK / f"{name}.js").read_text(encoding="utf-8") for name in ("site", "shared", "copy", "app", "desk", "bell", "hand")]
+    script = "\n;\n".join([site, desk_data(works), *parts])
+    for name, content in (("desk.css", styles), ("desk.js", script)):
+        (output / name).write_text(content, encoding="utf-8")
+        env.globals[name.replace(".", "_")] = f"/{name}?v={hashlib.sha256(content.encode()).hexdigest()[:10]}"
+
+
+def simple_math(match: re.Match[str]) -> str:
+    text = re.sub(r"\\(log|ln|sin|cos)", r"\1", match[1])
+    text = re.sub(r"\^\{?(\w+)\}?", r"<sup>\1</sup>", text)
+    if "\\" in text:
+        raise ValueError(f"the desk can only set simple sums, not: {match[1]}")
+    return f"<i>{text}</i>"
+
+
+def desk_fragment(content: str, kind: str) -> str:
+    """Point an article's links to this site at the desk, and open the rest in a new tab."""
+    def link(match: re.Match[str]) -> str:
+        note = re.fullmatch(r"(?:\./|(?:\.\./)*personal-wiki/pages/)?([\w-]+)\.html(?:#.*)?", match[1])
+        if note and kind == "wiki":
+            return f'href="#wiki/{note[1].lower()}"'
+        own = re.fullmatch(re.escape(BASE_URL) + r"/(blog/posts|personal-wiki/pages)/([\w-]+)\.html", match[1])
+        return f'href="#{"writing" if own[1] == "blog/posts" else "wiki"}/{own[2]}"' if own else match[0]
+    content = re.sub(r'(?<![\w-])href="([^"]*)"', link, content)
+    content = re.sub(r'<a (?=[^>]*href="http)', '<a target="_blank" rel="noopener" ', content)
+    content = re.sub(r'<span class="arithmatex">\\\((.*?)\\\)</span>', simple_math, content)
+    return content.replace("<img ", '<img loading="lazy" ')
+
+
+def build_desk_pages(output: Path) -> None:
+    """Write each article as a bare fragment: .txt, so the sitemap and crawlers see only real pages."""
+    for kind, folder in (("writing", "blog/posts"), ("wiki", "personal-wiki/notes")):
+        target = output / "pages" / kind
+        target.mkdir(parents=True)
+        for source in sorted((SOURCE_ROOT / folder).glob("*.md")):
+            body, slug = v9.parse_frontmatter(source.read_text(encoding="utf-8"))[1], source.stem
+            if kind == "wiki":
+                title, body = v9.split_md_title(body)
+                body, slug = v9.process_wikilinks(strip_duplicate_wiki_title(body, title), source.parent), slug.lower()
+            content = render_markdown(body, source)
+            if kind == "wiki":
+                content = rewrite_wiki_markdown_links(content, source.parent)
+            (target / f"{slug}.txt").write_text(desk_fragment(content, kind), encoding="utf-8")
 
 
 def load_profile_entries(section_name):
@@ -132,52 +195,13 @@ def load_profile_entries(section_name):
     return entries
 
 
-def append_tiempos_faces(output: Path):
-    """Prefer supplied web/desktop fonts, then installed faces, without remote loads.
-
-    The faces go at the end of style.css, which saves a render-blocking request.
-    """
-    faces = [
-        ("Complete", "Headline", "Regular", "400", "normal"),
-        ("Headline", "Headline", "Light", "300 400", "normal"),
-        ("Headline", "Headline", "LightItalic", "300 400", "italic"),
-        ("Text", "Text", "Regular", "400", "normal"),
-        ("Text", "Text", "RegularItalic", "400", "italic"),
-        ("Text", "Text", "Semibold", "600", "normal"),
-        ("Text", "Text", "SemiboldItalic", "600", "italic"),
-        ("Text", "Text", "Bold", "700", "normal"),
-        ("Text", "Text", "BoldItalic", "700", "italic"),
-    ]
-    rules = []
-    for alias, family, style, weight, font_style in faces:
-        candidates = [
-            (f"Tiempos{family}Web-{style}.woff2", "woff2"),
-            (f"Tiempos{family}-{style}.otf", "opentype"),
-        ]
-        if alias != "Complete":
-            candidates.append((f"TestTiempos{family}-{style}.otf", "opentype"))
-        sources = []
-        for filename, font_format in candidates:
-            if (STATIC / "fonts" / "tiempos" / filename).is_file():
-                sources.append(f'url("fonts/tiempos/{filename}") format("{font_format}")')
-        sources.extend([
-            f'local("Tiempos {family} {style}")',
-            f'local("Tiempos{family}-{style}")',
-        ])
-        rules.append(
-            f'@font-face {{font-family:"V11 Tiempos {alias}";'
-            f'src:{",".join(sources)};font-weight:{weight};font-style:{font_style};font-display:swap;}}'
-        )
-    with (output / "style.css").open("a", encoding="utf-8") as stylesheet:
-        stylesheet.write("\n" + "\n".join(rules) + "\n")
-
-
 def display_date(value):
     parsed = sort_date(value)
     return f"{parsed:%B} {parsed.day}, {parsed.year}" if parsed.year > 1 else str(value)
 
 
 env.filters["display_date"] = display_date
+env.globals["year"] = datetime.now().year
 env.filters["iso_date"] = v9.parse_date_to_iso
 
 def page_context(
@@ -553,14 +577,13 @@ def build_wiki(output: Path) -> dict[str, list[Path]]:
         rendered = rendered.replace("__FILE_SIZE__", format_file_size(target.stat().st_size))
         rendered = rendered.replace("__LINE_COUNT__", str(len(rendered.splitlines())))
         target.write_text(rendered, encoding="utf-8")
-        category = str(metadata.get("category", "General")).strip().lower()
         notes.append(
             {
                 "title": title,
                 "filename": filename,
                 "size": format_file_size(target.stat().st_size),
                 "loc": len(rendered.splitlines()),
-                "category": category if category in {"general", "tech"} else "general",
+                "category": v9.wiki_category(metadata, source),
             }
         )
 
@@ -618,6 +641,7 @@ def build_site(output: Path) -> None:
     clean_output(output)
     copy_static_files(output)
     works = load_works()
+    build_desk(output, works)
     sitemap_sources = build_home(output)
     sitemap_sources.update(build_portfolio(output, works))
     sitemap_sources.update(build_blog(output))
@@ -629,8 +653,9 @@ def build_site(output: Path) -> None:
     verify_build_output(output, sitemap_sources)
     verify_seo_output(output, BASE_URL)
     build_not_found_page(output)
+    build_desk_pages(output)
     print(
-        f"built v11 site: {len(works)} projects on /work/, "
+        f"built v14 site: {len(works)} projects on /work/, "
         f"{len(list((SOURCE_ROOT / 'blog' / 'posts').glob('*.md')))} posts, "
         f"{len(list((SOURCE_ROOT / 'personal-wiki' / 'notes').glob('*.md')))} notes"
     )

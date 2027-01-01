@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-font="editorial" data-palette="paper" data-theme="light" data-intro="writeup" data-corners="soft" data-accent="moss" data-motion="true" data-sticky="false" data-highlights="true" data-emojis="true" data-logos="true" data-navigation="minimal">
+<html lang="en" data-palette="paper" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   <meta name="twitter:creator" content="@gongahkia">
   {% block structured_data %}{% endblock %}
   <title>{{ page_title }}</title>
-  <link rel="icon" href="{{ root_path }}/asset/favicon.svg?v=11-light" type="image/svg+xml">
+  <link rel="icon" href="/asset/favicon.svg?v=11-light" type="image/svg+xml">
   <script>
     /* Lights off is dark mode: apply it before the page is drawn, so it never flashes light. */
     try {
@@ -33,32 +33,41 @@
       }
     } catch (error) {}
   </script>
-  {% include "page-transitions.html" %}
-  {% if active_section == 'home' %}<link rel="preload" href="{{ root_path }}/fonts/latin/fraunces-300.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
-  <link rel="stylesheet" href="{{ root_path }}/content.css?v=11-images">
-  <link rel="stylesheet" href="{{ root_path }}/style.css?v=12-cord4">
-  <script src="{{ root_path }}/site.js?v=12-cord4" defer></script>
-  {% if has_mermaid %}<script src="{{ root_path }}/mermaid.js" defer></script>{% endif %}
+  {% if not static_only %}
+  <script>
+    /* The desk lives at one address: old links open there, and without scripts they stay pages. */
+    (function () {
+      var path = location.pathname.replace(/index\.html$/, ""), old = location.hash.slice(1), to = null, m;
+      if ((m = path.match(/^\/blog\/posts\/([^/]+)\.html$/))) to = "writing/" + m[1];
+      else if ((m = path.match(/^\/personal-wiki\/pages\/([^/]+)\.html$/))) to = "wiki/" + m[1];
+      else if (path === "/work/") { to = "work"; window.PROJECT = old.replace(/^project-/, ""); }
+      else if (path === "/blog/") to = "writing";
+      else if (path === "/personal-wiki/") to = "wiki";
+      else if (/^(education|experience|awards)$/.test(old)) to = "about";
+      if (to) history.replaceState(null, "", "/" + location.search + "#" + to);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  {% endif %}
+  <link rel="preload" href="/fonts/latin/fraunces-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ desk_css }}">
+  {% if not static_only %}<script src="{{ desk_js }}" defer onerror="document.documentElement.classList.remove('js')"></script>{% endif %}
   {% if has_math %}
-  <!-- build:math-css -->
+  <noscript><!-- build:math-css --></noscript>
   {% endif %}
 </head>
-<body{% if reading_page %} class="reading-page"{% endif %}{% if toc_enabled %} data-heading-anchors="true"{% endif %} data-root="{{ root_path }}">
+<body{% if toc_enabled %} data-heading-anchors="true"{% endif %}>
+  {% if not static_only %}
+  <div id="desk" tabindex="0" role="img" aria-label="My desk, drawn in pixels. Drag it, scroll, or use the left and right arrow keys to turn it."><canvas id="px"></canvas><div id="tags"></div></div>
+  <header><h1>Hi! I’m Gabriel <canvas id="hand" aria-hidden="true"></canvas></h1></header>
+  <footer><p id="say" aria-live="polite"></p><nav class="sr" aria-label="On my desk" id="nav"></nav></footer>
+  <section id="panel" aria-labelledby="ptitle"></section>
   <div id="click-container" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-nav">
-    <div class="nav-shell">
-    <a class="wordmark" href="{{ root_path }}/" aria-label="Gabriel Ong, Engineer — home"{% if active_section == 'home' %} aria-current="page"{% endif %}>Gabriel Ong, Engineer</a>
-    <nav aria-label="Primary">
-      <a href="{{ root_path }}/work/"{% if active_section == 'work' %} aria-current="location"{% endif %}>Work<span class="nav-current" aria-hidden="true">*</span></a>
-      <a href="{{ root_path }}/blog/"{% if active_section == 'blog' %} aria-current="location"{% endif %}>Writing<span class="nav-current" aria-hidden="true">*</span></a>
-      <a href="{{ root_path }}/personal-wiki/"{% if active_section == 'personal-wiki' %} aria-current="location"{% endif %}>Wiki<span class="nav-current" aria-hidden="true">*</span></a>
-    </nav>
-    </div>
-  </header>
-  <main id="main" class="page-shell" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="page-footer">
-    <p>© 2023–<span id="current-year">2026</span> Gabriel Ong.</p>
-  </footer>
+  {% endif %}
+  <main id="static">
+    <nav aria-label="Primary"><a href="/">Gabriel Ong</a> <a href="/work/">Work</a> <a href="/blog/">Writing</a> <a href="/personal-wiki/">Wiki</a></nav>
+    {% block content %}{% endblock %}
+    <p>© 2023–{{ year }} Gabriel Ong.</p>
+  </main>
 </body>
 </html>
