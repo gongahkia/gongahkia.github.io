@@ -603,6 +603,7 @@
     else if (V.id ? V.k < 1 : V.k > 0) { V.k = calm.matches ? +!!V.id : clamp(V.k + (V.id ? dt : -dt) / 1.25, 0, 1); S.trace = busy = true; if (V.id && V.k === 1) { if (V.id === "work") swap(true); dispatchEvent(new CustomEvent("deskin", {detail: V.id})); } }
     else if (S.table && S.mix < 1) { near(S, "mix", 1, dt / 0.6); S.draw = busy = true; if (S.mix === 1) S.trace = true; }
     if (!S.table && past()) { const on = !!V.id && !!V.read && !V.leave; if (near(V, "p", +on, dt / 1.05)) S.trace = busy = true; if (near(V, "o", +(on && !V.next), dt / (V.next ? 0.45 : 1.15))) S.trace = busy = true; poseBook(); if (!V.o && V.next) { poseBook(); V.read = V.next; V.next = null; V.read.print(); S.trace = busy = true; } if (!on && !V.p && !V.o) { V.read = V.shut = null; V.leave = false; } }
+    if (V.read && V.o > 0.9 && !V.leave) document.body.classList.add("paged");   // on a phone the page covers the book, once it has opened
     edge(); if (!V.id && !V.k && !V.p && !V.o) V.was = null;   // a room is only left once its book has shut
     if (S.wipe) { spill(calm.matches ? 0 : Math.max(0, spilt - dt * 30)); if (!spilt) { S.wipe = false; point(-1); } S.trace = busy = true; }
     else if (S.hot === G.climbing && !sealed && !V.k && !act && !calm.matches ? spilt < heap.length : spilt % 1) { spill(Math.min(spilt + dt * 2.2, S.hot === G.climbing && !sealed && !act ? heap.length : Math.ceil(spilt))); S.trace = busy = true; }
